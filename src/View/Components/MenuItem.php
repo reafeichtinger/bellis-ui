@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -30,7 +30,7 @@ class MenuItem extends Component
         public ?bool $disabled = false,
         public ?bool $exact = false
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function spinnerTarget(): ?string
@@ -70,7 +70,7 @@ class MenuItem extends Component
             return true;
         }
 
-        return ! $this->exact && $this->link != '/' && Str::startsWith($route, $link);
+        return !$this->exact && $this->link != '/' && Str::startsWith($route, $link);
     }
 
     public function render(): View|Closure|string
@@ -87,7 +87,7 @@ class MenuItem extends Component
                         {{
                             $attributes->class([
                                 "my-0.5 py-1.5 px-4 hover:text-inherit whitespace-nowrap",
-                                "mary-active-menu $activeBgColor" => ($active || ($activateByRoute && $routeMatches()))
+                                "bellis-active-menu $activeBgColor" => ($active || ($activateByRoute && $routeMatches()))
                             ])
                         }}
 
@@ -115,12 +115,12 @@ class MenuItem extends Component
 
                         @if($icon)
                             <span class="block py-0.5" @if($spinner) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
-                                <x-mary-icon :name="$icon" @class(['mb-0.5', $iconClasses]) />
+                                <c-icon :name="$icon" @class(['mb-0.5', $iconClasses]) />
                             </span>
                         @endif
 
                         @if($title || $slot->isNotEmpty())
-                        <span @class(["mary-hideable whitespace-nowrap", "truncate" => !$horizontal])>
+                        <span @class(["bellis-hideable whitespace-nowrap", "truncate" => !$horizontal])>
                             @if($title)
                                 {{ $title }}
 

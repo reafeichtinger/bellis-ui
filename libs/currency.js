@@ -5,8 +5,8 @@
  *
  * NOTE:
  *  - This file was manually published on JsDelivery CDN.
- *  - This code is not "built-in" inside maryUI.
- *  - All the functions are provided on a "global" window scope to make currency features work on `x-input` component.
+ *  - This code is not "built-in" inside bellis-ui.
+ *  - All the functions are provided on a "global" window scope to make currency features work on `c-input` component.
  */
 class Currency {
     unmaskedValue = 0
@@ -28,7 +28,7 @@ class Currency {
 
         // Add fraction on initial value if missing
         const parts = String(input.value).split('.')
-        
+
         input.value = parts.length === 1
             ? `${parts.shift()}.00`
             : `${parts.shift()}.${parts.pop().padEnd(2, '0')}`

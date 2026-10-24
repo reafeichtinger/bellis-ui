@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -22,9 +22,9 @@ class DatePicker extends Component
         public ?bool $clearable = false,
         public ?array $config = [],
 
-	    // Popover
+        // Popover
         public ?string $popover = null,
-        public ?string $popoverIcon = "o-question-mark-circle",
+        public ?string $popoverIcon = 'o-question-mark-circle',
         public ?string $popoverTriggerClass = '',
         public ?string $popoverContentClass = '',
 
@@ -38,7 +38,7 @@ class DatePicker extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string
@@ -64,10 +64,10 @@ class DatePicker extends Component
     public function setup(): string
     {
         // Handle `wire:model.live` for `range` dates
-        if (isset($this->config["mode"]) && $this->config["mode"] == "range" && $this->attributes->wire('model')->hasModifier('live')) {
+        if (isset($this->config['mode']) && $this->config['mode'] == 'range' && $this->attributes->wire('model')->hasModifier('live')) {
             $this->attributes->setAttributes([
                 'wire:model' => $this->modelName(),
-                'live' => true
+                'live' => true,
             ]);
         }
 
@@ -75,17 +75,17 @@ class DatePicker extends Component
             'dateFormat' => 'Y-m-d H:i',
             'altInput' => true,
             'altInputClass' => ' ',
-            'clickOpens' => ! $this->attributes->has('readonly') || $this->attributes->get('readonly') == false,
+            'clickOpens' => !$this->attributes->has('readonly') || $this->attributes->get('readonly') == false,
             'defaultDate' => '#model#',
             'plugins' => ['#plugins#'],
             'disable' => ['#disable#'],
-        ], Arr::except($this->config, ["plugins"])));
+        ], Arr::except($this->config, ['plugins'])));
 
         // Plugins
-        $plugins = "";
+        $plugins = '';
 
         foreach (Arr::get($this->config, 'plugins', []) as $plugin) {
-            $plugins .= "new " . key($plugin) . "( " . json_encode(current($plugin)) . " ),";
+            $plugins .= 'new ' . key($plugin) . '( ' . json_encode(current($plugin)) . ' ),';
         }
 
         $config = str_replace('"#plugins#"', $plugins, $config);
@@ -126,14 +126,14 @@ class DatePicker extends Component
 
                             {{-- INPUT POPOVER --}}
                             @if($popover)
-                                <x-mary-popover offset="5" position="top-start">
+                                <c-popover offset="5" position="top-start">
                                     <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                        <x-mary-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
+                                        <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
                                     </x-slot:trigger>
                                     <x-slot:content class="{{ $popoverContentClass }}">
                                         {{ $popover }}
                                     </x-slot:content>
-                                </x-mary-popover>
+                                </c-popover>
                             @endif
                         </legend>
                     @endif
@@ -234,7 +234,7 @@ class DatePicker extends Component
                              >
                                 {{-- ICON LEFT --}}
                                 @if($icon)
-                                    <x-mary-icon :name="$icon" class="pointer-events-none w-4 h-4 -ms-1 opacity-40" />
+                                    <c-icon :name="$icon" class="pointer-events-none w-4 h-4 -ms-1 opacity-40" />
                                 @endif
 
                                 {{-- PLACEHOLDER --}}
@@ -253,12 +253,12 @@ class DatePicker extends Component
 
                                 {{-- CLEAR ICON --}}
                                 @if($clearable)
-                                    <x-mary-icon @click.prevent="reset()" x-show="!isValueEmpty" name="o-x-mark" class="cursor-pointer w-4 h-4 opacity-40"/>
+                                    <c-icon @click.prevent="reset()" x-show="!isValueEmpty" name="o-x-mark" class="cursor-pointer w-4 h-4 opacity-40"/>
                                 @endif
 
                                 {{-- ICON RIGHT --}}
                                 @if($iconRight)
-                                    <x-mary-icon :name="$iconRight" class="pointer-events-none w-4 h-4 opacity-40" />
+                                    <c-icon :name="$iconRight" class="pointer-events-none w-4 h-4 opacity-40" />
                                 @endif
                             </label>
 

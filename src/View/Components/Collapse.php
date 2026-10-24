@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -23,7 +23,7 @@ class Collapse extends Component
         public mixed $heading = null,
         public mixed $content = null,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function progressTarget(): ?string

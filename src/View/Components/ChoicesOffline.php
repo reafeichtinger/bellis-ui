@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Exception;
@@ -40,12 +40,12 @@ class ChoicesOffline extends Component
         public ?bool $valuesAsString = false,
         public ?bool $escapeValues = false,
         public ?string $height = 'max-h-64',
-        public Collection|array $options = new Collection(),
+        public Collection|array $options = new Collection,
         public ?string $noResultText = 'No results found.',
 
         // Popover
         public ?string $popover = null,
-        public ?string $popoverIcon = "o-question-mark-circle",
+        public ?string $popoverIcon = 'o-question-mark-circle',
         public ?string $popoverTriggerClass = '',
         public ?string $popoverContentClass = '',
 
@@ -61,10 +61,10 @@ class ChoicesOffline extends Component
         public mixed $prepend = null,
         public mixed $append = null
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
 
         if (($this->allowAll || $this->compact) && ($this->single || $this->searchable)) {
-            throw new Exception("`allow-all` and `compact` does not work combined with `single` or `searchable`.");
+            throw new Exception('`allow-all` and `compact` does not work combined with `single` or `searchable`.');
         }
     }
 
@@ -107,7 +107,7 @@ class ChoicesOffline extends Component
             return "'$value'";
         }
 
-        return is_numeric($value) && ! str($value)->startsWith('0') ? $value : "'$value'";
+        return is_numeric($value) && !str($value)->startsWith('0') ? $value : "'$value'";
     }
 
     public function render(): View|Closure|string
@@ -133,7 +133,7 @@ class ChoicesOffline extends Component
                             init() {
                                 // Fix weird issue when navigating back
                                 document.addEventListener('livewire:navigating', () => {
-                                    let elements = document.querySelectorAll('.mary-choices-element');
+                                    let elements = document.querySelectorAll('.bellis-choices-element');
                                     elements.forEach(el =>  el.remove());
                                 });
                             },
@@ -257,14 +257,14 @@ class ChoicesOffline extends Component
 
                                     {{-- INPUT POPOVER --}}
                                     @if($popover)
-                                        <x-mary-popover offset="5" position="top-start">
+                                        <c-popover offset="5" position="top-start">
                                             <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                                <x-mary-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
+                                                <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
                                             </x-slot:trigger>
                                             <x-slot:content class="{{ $popoverContentClass }}">
                                                 {{ $popover }}
                                             </x-slot:content>
-                                        </x-mary-popover>
+                                        </c-popover>
                                     @endif
                                 </legend>
                             @endif
@@ -315,7 +315,7 @@ class ChoicesOffline extends Component
 
                                         {{-- ICON LEFT --}}
                                         @if($icon)
-                                            <x-mary-icon :name="$icon" class="pointer-events-none w-4 h-4 opacity-40" />
+                                            <c-icon :name="$icon" class="pointer-events-none w-4 h-4 opacity-40" />
                                         @endif
 
                                         <div class="w-full py-0.5 min-h-3 content-center text-wrap">
@@ -328,7 +328,7 @@ class ChoicesOffline extends Component
                                                     </div>
                                                 @else
                                                     <template x-for="(option, index) in selectedOptions" :key="index">
-                                                        <span class="mary-choices-element cursor-pointer badge badge-soft m-0.5 !inline-block !h-auto">
+                                                        <span class="bellis-choices-element cursor-pointer badge badge-soft m-0.5 !inline-block !h-auto">
                                                             {{-- SELECTION SLOT --}}
                                                             @if($selection)
                                                                 <span x-html="document.getElementById('selection-{{ $uuid . '-\' + option.'. $optionValue }}).innerHTML"></span>
@@ -337,7 +337,7 @@ class ChoicesOffline extends Component
                                                             @endif
 
                                                             @if(!$isDisabled() && !$isReadonly())
-                                                                <x-mary-icon @click="toggle(option.{{ $optionValue }})" x-show="!isReadonly && !isDisabled && !isSingle" name="o-x-mark" class="w-4 h-4 hover:text-error" />
+                                                                <c-icon @click="toggle(option.{{ $optionValue }})" x-show="!isReadonly && !isDisabled && !isSingle" name="o-x-mark" class="w-4 h-4 hover:text-error" />
                                                             @endif
                                                         </span>
                                                     </template>
@@ -376,12 +376,12 @@ class ChoicesOffline extends Component
 
                                         {{-- CLEAR ICON  --}}
                                         @if($clearable && !$isReadonly() && !$isDisabled())
-                                            <x-mary-icon @click="reset()" x-show="!isSelectionEmpty" name="o-x-mark" class="cursor-pointer w-4 h-4 opacity-40"/>
+                                            <c-icon @click="reset()" x-show="!isSelectionEmpty" name="o-x-mark" class="cursor-pointer w-4 h-4 opacity-40"/>
                                         @endif
 
                                         {{-- ICON RIGHT --}}
                                         @if($iconRight)
-                                            <x-mary-icon :name="$iconRight" class="pointer-events-none w-4 h-4 opacity-40" />
+                                            <c-icon :name="$iconRight" class="pointer-events-none w-4 h-4 opacity-40" />
                                         @endif
 
                                         {{-- SUFFIX --}}
@@ -459,7 +459,7 @@ class ChoicesOffline extends Component
                                                 @if($item)
                                                     {{ $item($option) }}
                                                 @else
-                                                    <x-mary-list-item :item="$option" :value="$optionLabel" :sub-value="$optionSubLabel" :avatar="$optionAvatar" />
+                                                    <c-list-item :item="$option" :value="$optionLabel" :sub-value="$optionSubLabel" :avatar="$optionAvatar" />
                                                 @endif
 
                                                 {{-- SELECTION SLOT --}}

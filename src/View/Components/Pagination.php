@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use ArrayAccess;
 use Closure;
@@ -17,7 +17,7 @@ class Pagination extends Component
         public ?string $id = null,
         public ?array $perPageValues = [10, 20, 50, 100],
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string
@@ -27,13 +27,13 @@ class Pagination extends Component
 
     public function isShowable(): bool
     {
-        return ! empty($this->modelName()) && $this->rows instanceof LengthAwarePaginator && $this->rows->isNotEmpty();
+        return !empty($this->modelName()) && $this->rows instanceof LengthAwarePaginator && $this->rows->isNotEmpty();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'HTML'
-            <div class="mary-table-pagination">
+            <div class="bellis-table-pagination">
                 <div {{ $attributes->class(["mb-4 border-t-[length:var(--border)] border-t-base-content/5"]) }}></div>
                 <div class="justify-between md:flex md:flex-row w-auto md:w-full items-center overflow-y-auto ps-2 pe-2 relative">
                     @if($isShowable())

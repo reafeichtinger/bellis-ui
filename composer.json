@@ -1,15 +1,20 @@
 {
-    "name": "robsontenorio/mary",
-    "description": "Gorgeous UI components for Livewire powered by daisyUI and Tailwind",
+    "name": "reafeichtinger/bellis-ui",
+    "description": "Beautiful interactive UI components for Livewire 4 powered by daisyUI and Tailwindcss",
     "license": "MIT",
     "authors": [
+        {
+            "name": "Rea Feichtinger",
+            "email": "rea@feichtinger.dev",
+            "homepage": "https://github.com/reafeichtinger"
+        },
         {
             "name": "Robson Tenório",
             "email": "rrtenorio@gmail.com",
             "homepage": "https://github.com/robsontenorio"
         }
     ],
-    "homepage": "https://mary-ui.com",
+    "homepage": "https://bellis-ui.com",
     "keywords": [
         "laravel",
         "livewire",
@@ -27,6 +32,7 @@
         "livewire-packages",
         "livewire packages",
         "tailwind",
+        "tailwindcss",
         "components",
         "daisyUI",
         "alpinejs"
@@ -39,25 +45,26 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^10|^11|^12.5.12",
-        "orchestra/testbench": "^8|^9|^10|^11.0"
+        "orchestra/testbench": "^8|^9|^10|^11.0",
+        "laravel/pint": "^1.32"
     },
     "autoload": {
         "psr-4": {
-            "Mary\\": "src/"
+            "Bellis\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Mary\\Tests\\": "tests"
+            "Bellis\\Tests\\": "tests"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Mary\\MaryServiceProvider"
+                "Bellis\\BellisServiceProvider"
             ],
             "aliases": {
-                "Mary": "Mary\\Facades\\Mary"
+                "Bellis": "Bellis\\Facades\\Bellis"
             }
         }
     }

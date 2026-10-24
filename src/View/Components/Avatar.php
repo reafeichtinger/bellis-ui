@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -15,8 +15,11 @@ class Avatar extends Component
      * @param  ?string  $alt  The HTML `alt` attribute
      * @param  ?string  $placeholder  The placeholder of the avatar.
      * @param  ?string  $title  The title text displayed beside the avatar.
+     *
      * @slot  ?string  $title  The title text displayed beside the avatar.
+     *
      * @param  ?string  $subtitle  The subtitle text displayed beside the avatar.
+     *
      * @slot  ?string  $subtitle The subtitle text displayed beside the avatar.
      */
     public function __construct(
@@ -31,7 +34,7 @@ class Avatar extends Component
         public ?string $subtitle = null
 
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string

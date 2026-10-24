@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -15,7 +15,7 @@ class Pin extends Component
         public ?string $id = null,
         public ?bool $numeric = false,
         public ?bool $hide = false,
-        public ?string $hideType = "disc",
+        public ?string $hideType = 'disc',
         public ?bool $noGap = false,
 
         // Validations
@@ -25,7 +25,7 @@ class Pin extends Component
         public ?bool $firstErrorOnly = false,
 
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string

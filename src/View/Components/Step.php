@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -20,12 +20,12 @@ class Step extends Component
         public ?string $dataContent = null,
 
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function iconHTML(): ?string
     {
-        return Blade::render("<x-mary-icon name='" . $this->icon . "' class='w-4 w-4' />");
+        return Blade::render("<c-icon name='" . $this->icon . "' class='w-4 w-4' />");
     }
 
     public function render(): View|Closure|string

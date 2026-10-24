@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\Console\Commands;
+namespace Bellis\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
@@ -8,24 +8,23 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 use RuntimeException;
+
 use function Laravel\Prompts\select;
 
-class MaryInstallCommand extends Command
+class BellisInstallCommand extends Command
 {
-    protected $signature = 'mary:install
+    protected $signature = 'bellis:install
                             {--yarn : Use yarn as package manager}
                             {--npm : Use npm as package manager}
                             {--bun : Use bun as package manager}
                             {--pnpm : Use pnpm as package manager}
                             {--no-css : Do not place changes on `app.css`}';
-
     protected $description = 'Command description';
-
     protected $ds = DIRECTORY_SEPARATOR;
 
     public function handle(): void
     {
-        $this->info("❤️  maryUI installer");
+        $this->info('🌼  bellis-ui installer');
 
         // Laravel 12+
         $this->checkForLaravelVersion();
@@ -42,15 +41,12 @@ class MaryInstallCommand extends Command
         // Copy stubs if is brand-new project
         $this->copyStubs();
 
-        // Rename components if Jetstream or Breeze are detected
-        $this->renameComponents();
-
         // Clear view cache
         Artisan::call('view:clear');
 
         $this->info("\n");
-        $this->info("✅  Done!");
-        $this->info("❤️  Sponsor: https://github.com/sponsors/robsontenorio");
+        $this->info('✅  Done!');
+        $this->info('❤️  Sponsor: https://github.com/sponsors/reafeichtinger');
         $this->info("\n");
     }
 
@@ -58,7 +54,7 @@ class MaryInstallCommand extends Command
     {
         $this->info("\nInstalling Livewire...\n");
 
-        Process::run("composer require livewire/livewire", function (string $type, string $output) {
+        Process::run('composer require livewire/livewire', function (string $type, string $output) {
             echo $output;
         })->throw();
     }
@@ -84,11 +80,11 @@ class MaryInstallCommand extends Command
             return;
         }
 
-        $mary = <<<EOT
+        $bellis = <<<EOT
             \n\n
             /**
                 The lines above are intact.
-                The lines below were added by maryUI installer.
+                The lines below were added by bellis-ui installer.
             */
 
             /** daisyUI */
@@ -96,8 +92,8 @@ class MaryInstallCommand extends Command
                 themes: light --default, dark --prefersdark;
             }
 
-            /* maryUI */
-            @source "../../vendor/robsontenorio/mary/src/View/Components/**/*.php";
+            /* bellis-ui */
+            @source "../../vendor/reafeichtinger/bellis-ui/src/View/Components/**/*.php";
 
             /* Theme toggle */
             @custom-variant dark (&:where(.dark, .dark *));
@@ -107,46 +103,18 @@ class MaryInstallCommand extends Command
             * Because Laravel defaults does not match well the design of daisyUI.
             */
 
-            .mary-table-pagination span[aria-current="page"] > span {
+            .bellis-table-pagination span[aria-current="page"] > span {
                 @apply bg-primary text-base-100
             }
 
-            .mary-table-pagination button {
+            .bellis-table-pagination button {
                 @apply cursor-pointer
             }
             EOT;
 
-        $css = str($css)->append($mary);
+        $css = str($css)->append($bellis);
 
         File::put($cssPath, $css);
-    }
-
-    /**
-     * If Jetstream or Breeze are detected we publish config file and add a global prefix to maryUI components,
-     * in order to avoid name collision with existing components.
-     */
-    public function renameComponents(): void
-    {
-        $composerJson = File::get(base_path() . "/composer.json");
-
-        collect(['jetstream', 'breeze', 'livewire/flux'])->each(function (string $target) use ($composerJson) {
-            if (str($composerJson)->contains($target)) {
-                Artisan::call('vendor:publish --force --tag mary.config');
-
-                $path = base_path() . "{$this->ds}config{$this->ds}mary.php";
-                $config = File::get($path);
-                $contents = str($config)->replace("'prefix' => ''", "'prefix' => 'mary-'");
-                File::put($path, $contents);
-
-                $this->warn('---------------------------------------------');
-                $this->warn("🚨`$target` was detected.🚨");
-                $this->warn('---------------------------------------------');
-                $this->warn("A global prefix on maryUI components was added to avoid name collision.");
-                $this->warn("\n * Example: x-mary-button, x-mary-card ...");
-                $this->warn(" * See config/mary.php");
-                $this->warn('---------------------------------------------');
-            }
-        });
     }
 
     /**
@@ -154,7 +122,7 @@ class MaryInstallCommand extends Command
      */
     public function copyStubs(): void
     {
-        $composerJson = File::get(base_path() . "/composer.json");
+        $composerJson = File::get(base_path() . '/composer.json');
         $hasKit = str($composerJson)->contains('jetstream') || str($composerJson)->contains('breeze') || str($composerJson)->contains('livewire/flux');
 
         if ($hasKit) {
@@ -174,19 +142,19 @@ class MaryInstallCommand extends Command
 
         // Blade Brand component
         $this->createDirectoryIfNotExists($appViewComponents);
-        $this->copyFile(__DIR__ . "/../../../stubs/AppBrand.php", "{$appViewComponents}{$this->ds}AppBrand.php");
+        $this->copyFile(__DIR__ . '/../../../stubs/AppBrand.php', "{$appViewComponents}{$this->ds}AppBrand.php");
 
         // Default app layout
         $this->createDirectoryIfNotExists($layoutsPath);
-        $this->copyFile(__DIR__ . "/../../../stubs/app.blade.php", "{$layoutsPath}{$this->ds}app.blade.php");
+        $this->copyFile(__DIR__ . '/../../../stubs/app.blade.php', "{$layoutsPath}{$this->ds}app.blade.php");
 
         // Livewire blade views
         $this->createDirectoryIfNotExists($pagesPath);
 
         // Demo component and its route
         $this->createDirectoryIfNotExists("$pagesPath{$this->ds}users");
-        $this->copyFile(__DIR__ . "/../../../stubs/index.blade.php", "$pagesPath{$this->ds}users{$this->ds}index.blade.php");
-        $this->copyFile(__DIR__ . "/../../../stubs/web.php", "$routes{$this->ds}web.php");
+        $this->copyFile(__DIR__ . '/../../../stubs/index.blade.php', "$pagesPath{$this->ds}users{$this->ds}index.blade.php");
+        $this->copyFile(__DIR__ . '/../../../stubs/web.php', "$routes{$this->ds}web.php");
     }
 
     public function askForPackageInstaller(): string
@@ -239,7 +207,7 @@ class MaryInstallCommand extends Command
         }
 
         if (count($options) == 0) {
-            $this->error("You need `yarn` or `npm` or `bun` or `pnpm` installed.");
+            $this->error('You need `yarn` or `npm` or `bun` or `pnpm` installed.');
 
             exit;
         }
@@ -253,7 +221,7 @@ class MaryInstallCommand extends Command
     public function checkForLaravelVersion(): void
     {
         if (version_compare(app()->version(), '12.0', '<')) {
-            $this->error("❌  Laravel 12 or above required.");
+            $this->error('❌  Laravel 12 or above required.');
 
             exit;
         }
@@ -261,7 +229,7 @@ class MaryInstallCommand extends Command
 
     private function createDirectoryIfNotExists(string $path): void
     {
-        if (! file_exists($path)) {
+        if (!file_exists($path)) {
             mkdir($path, 0777, true);
         }
     }
@@ -271,7 +239,7 @@ class MaryInstallCommand extends Command
         $source = str_replace('/', DIRECTORY_SEPARATOR, $source);
         $destination = str_replace('/', DIRECTORY_SEPARATOR, $destination);
 
-        if (! copy($source, $destination)) {
+        if (!copy($source, $destination)) {
             throw new RuntimeException("Failed to copy {$source} to {$destination}");
         }
     }

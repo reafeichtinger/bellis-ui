@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -10,7 +10,6 @@ use Illuminate\View\Component;
 class ImageLibrary extends Component
 {
     public string $uuid;
-
     public string $mimes = 'image/png, image/jpeg';
 
     public function __construct(
@@ -19,24 +18,24 @@ class ImageLibrary extends Component
         public ?string $hint = null,
         public ?bool $hideErrors = false,
         public ?bool $hideProgress = false,
-        public ?string $changeText = "Change",
-        public ?string $cropText = "Crop",
-        public ?string $removeText = "Remove",
-        public ?string $cropTitleText = "Crop image",
-        public ?string $cropCancelText = "Cancel",
-        public ?string $cropSaveText = "Crop",
-        public ?string $addFilesText = "Add images",
+        public ?string $changeText = 'Change',
+        public ?string $cropText = 'Crop',
+        public ?string $removeText = 'Remove',
+        public ?string $cropTitleText = 'Crop image',
+        public ?string $cropCancelText = 'Cancel',
+        public ?string $cropSaveText = 'Crop',
+        public ?string $addFilesText = 'Add images',
         public ?array $cropConfig = [],
-        public Collection $preview = new Collection(),
+        public Collection $preview = new Collection,
 
-	    // Popover
+        // Popover
         public ?string $popover = null,
-        public ?string $popoverIcon = "o-question-mark-circle",
+        public ?string $popoverIcon = 'o-question-mark-circle',
         public ?string $popoverTriggerClass = '',
         public ?string $popoverContentClass = '',
 
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string
@@ -86,7 +85,7 @@ class ImageLibrary extends Component
                         return this.progress > 0 && this.progress < 100
                     },
                     close() {
-                        $refs.maryCropModal.close()
+                        $refs.bellisCropModal.close()
                         this.cropper?.destroy()
                     },
                     change() {
@@ -100,7 +99,7 @@ class ImageLibrary extends Component
 
                     },
                     crop(id) {
-                        $refs.maryCropModal.showModal()
+                        $refs.bellisCropModal.showModal()
 
                         this.cropper?.destroy()
                         this.croppingId = id.split('-')[1]
@@ -120,7 +119,7 @@ class ImageLibrary extends Component
                         $wire.refreshMediaSources('{{ $modelName() }}', '{{ $libraryName() }}').then(() => this.indeterminate = false)
                     },
                     async save() {
-                        $refs.maryCropModal.close();
+                        $refs.bellisCropModal.close();
                         this.progress = 1
 
                         this.cropper.getCroppedCanvas().toBlob((blob) => {
@@ -151,14 +150,14 @@ class ImageLibrary extends Component
                             
                             {{-- INPUT POPOVER --}}
                             @if($popover)
-                                <x-mary-popover offset="5" position="top-start">
+                                <c-popover offset="5" position="top-start">
                                     <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                        <x-mary-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
+                                        <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
                                     </x-slot:trigger>
                                     <x-slot:content class="{{ $popoverContentClass }}">
                                         {{ $popover }}
                                     </x-slot:content>
-                                </x-mary-popover>
+                                </c-popover>
                             @endif
                         </legend>
                     @endif
@@ -201,8 +200,8 @@ class ImageLibrary extends Component
 
                                     {{-- ACTIONS --}}
                                     <div class="absolute flex flex-col gap-2 top-3 start-3 cursor-pointer  p-2 rounded-lg ignore-drag">
-                                        <x-mary-button @click="removeMedia('{{ $image['uuid'] }}', '{{ $image['url'] }}')" @touchend.prevent="removeMedia('{{ $image['uuid'] }}', '{{ $image['url'] }}')" icon="o-x-circle" :tooltip="$removeText"  class="btn-sm btn-ghost btn-circle" />
-                                        <x-mary-button @click="crop('image-{{ $modelName().'.'.$key  }}-{{ $uuid }}')" @touchend.prevent="crop('image-{{ $modelName().'.'.$key }}-{{ $uuid }}')" icon="o-scissors" :tooltip="$cropText"  class="btn-sm btn-ghost btn-circle" />
+                                        <c-button @click="removeMedia('{{ $image['uuid'] }}', '{{ $image['url'] }}')" @touchend.prevent="removeMedia('{{ $image['uuid'] }}', '{{ $image['url'] }}')" icon="o-x-circle" :tooltip="$removeText"  class="btn-sm btn-ghost btn-circle" />
+                                        <c-button @click="crop('image-{{ $modelName().'.'.$key  }}-{{ $uuid }}')" @touchend.prevent="crop('image-{{ $modelName().'.'.$key }}-{{ $uuid }}')" icon="o-scissors" :tooltip="$cropText"  class="btn-sm btn-ghost btn-circle" />
                                     </div>
                                 </div>
                             @endforeach
@@ -211,13 +210,13 @@ class ImageLibrary extends Component
 
                     {{-- CROP MODAL --}}
                     <div @click.prevent="" x-ref="crop" wire:ignore>
-                        <x-mary-modal id="maryCropModal{{ $uuid }}" x-ref="maryCropModal" :title="$cropTitleText" separator class="backdrop-blur-sm" persistent @keydown.window.esc.prevent="" without-trap-focus>
+                        <c-modal id="bellisCropModal{{ $uuid }}" x-ref="bellisCropModal" :title="$cropTitleText" separator class="backdrop-blur-sm" persistent @keydown.window.esc.prevent="" without-trap-focus>
                             <img src="#" crossOrigin="Anonymous" />
                             <x-slot:actions>
-                                <x-mary-button :label="$cropCancelText" @click="close()" />
-                                <x-mary-button :label="$cropSaveText" class="btn-primary" @click="save()" />
+                                <c-button :label="$cropCancelText" @click="close()" />
+                                <c-button :label="$cropSaveText" class="btn-primary" @click="save()" />
                             </x-slot:actions>
-                        </x-mary-modal>
+                        </c-modal>
                     </div>
 
                     {{-- PROGRESS BAR  --}}
@@ -239,7 +238,7 @@ class ImageLibrary extends Component
 
                     {{-- ADD FILES --}}
                     <div @click="$refs.files.click()" class="btn btn-block" :class="(processing || indeterminate) && 'opacity-50 pointer-events-none'">
-                        <x-mary-icon name="o-plus-circle" label="{{ $addFilesText }}" />
+                        <c-icon name="o-plus-circle" label="{{ $addFilesText }}" />
                     </div>
 
                     {{-- MAIN FILE INPUT --}}

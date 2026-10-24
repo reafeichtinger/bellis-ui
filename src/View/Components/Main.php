@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -22,7 +22,7 @@ class Main extends Component
         public ?string $collapseIcon = 'o-bars-3-bottom-right',
         public ?bool $collapsible = false,
     ) {
-        $this->url = route('mary.toogle-sidebar', absolute: false);
+        $this->url = route('bellis.toogle-sidebar', absolute: false);
     }
 
     public function render(): View|Closure|string
@@ -44,7 +44,7 @@ class Main extends Component
                         @if($sidebar)
                             <div
                                 x-data="{
-                                    collapsed: {{ session('mary-sidebar-collapsed', 'false') }},
+                                    collapsed: {{ session('bellis-sidebar-collapsed', 'false') }},
                                     collapseText: '{{ $collapseText }}',
                                     toggle() {
                                         this.collapsed = !this.collapsed;
@@ -61,14 +61,14 @@ class Main extends Component
                                 {{-- SIDEBAR CONTENT  --}}
                                 <div
                                     :class="collapsed
-                                        ? '!w-[62px] [&>*_summary::after]:!hidden [&_.mary-hideable]:!hidden [&_.display-when-collapsed]:!block [&_.hidden-when-collapsed]:!hidden'
-                                        : '!w-[270px] [&>*_summary::after]:!block [&_.mary-hideable]:!block [&_.hidden-when-collapsed]:!block [&_.display-when-collapsed]:!hidden'"
+                                        ? '!w-[62px] [&>*_summary::after]:!hidden [&_.bellis-hideable]:!hidden [&_.display-when-collapsed]:!block [&_.hidden-when-collapsed]:!hidden'
+                                        : '!w-[270px] [&>*_summary::after]:!block [&_.bellis-hideable]:!block [&_.hidden-when-collapsed]:!block [&_.display-when-collapsed]:!hidden'"
 
                                     {{
                                         $sidebar->attributes->class([
                                             "flex flex-col !transition-all !duration-100 ease-out overflow-x-hidden overflow-y-auto h-screen",
-                                            "w-[62px] [&>*_summary::after]:hidden [&_.mary-hideable]:hidden [&_.display-when-collapsed]:block [&_.hidden-when-collapsed]:hidden" => session('mary-sidebar-collapsed') == 'true',
-                                            "w-[270px] [&>*_summary::after]:block [&_.mary-hideable]:block [&_.hidden-when-collapsed]:block [&_.display-when-collapsed]:hidden" => session('mary-sidebar-collapsed') != 'true',
+                                            "w-[62px] [&>*_summary::after]:hidden [&_.bellis-hideable]:hidden [&_.display-when-collapsed]:block [&_.hidden-when-collapsed]:hidden" => session('bellis-sidebar-collapsed') == 'true',
+                                            "w-[270px] [&>*_summary::after]:block [&_.bellis-hideable]:block [&_.hidden-when-collapsed]:block [&_.display-when-collapsed]:hidden" => session('bellis-sidebar-collapsed') != 'true',
                                             "lg:h-[calc(100vh-65px)]" => $withNav
                                         ])
                                      }}
@@ -79,12 +79,12 @@ class Main extends Component
 
                                      {{-- SIDEBAR COLLAPSE  --}}
                                     @if($sidebar->attributes['collapsible'])
-                                    <x-mary-menu class="hidden lg:block">
-                                        <x-mary-menu-item
+                                    <c-menu class="hidden lg:block">
+                                        <c-menu-item
                                             @click="toggle"
                                             icon="{{ $sidebar->attributes['collapse-icon'] ?? $collapseIcon }}"
                                             title="{{ $sidebar->attributes['collapse-text'] ?? $collapseText }}" />
-                                    </x-mary-menu>
+                                    </c-menu>
                                     @endif
                                 </div>
                             </div>

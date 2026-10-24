@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,9 +17,9 @@ class Textarea extends Component
         public ?string $hintClass = 'fieldset-label',
         public ?bool $inline = false,
 
-		// Popover
+        // Popover
         public ?string $popover = null,
-        public ?string $popoverIcon = "o-question-mark-circle",
+        public ?string $popoverIcon = 'o-question-mark-circle',
         public ?string $popoverTriggerClass = '',
         public ?string $popoverContentClass = '',
 
@@ -29,7 +29,7 @@ class Textarea extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string
@@ -63,14 +63,14 @@ class Textarea extends Component
 
                             {{-- INPUT POPOVER --}}
                             @if($popover)
-                                <x-mary-popover offset="5" position="top-start">
+                                <c-popover offset="5" position="top-start">
                                     <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                        <x-mary-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
+                                        <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
                                     </x-slot:trigger>
                                     <x-slot:content class="{{ $popoverContentClass }}">
                                         {{ $popover }}
                                     </x-slot:content>
-                                </x-mary-popover>
+                                </c-popover>
                             @endif
                         </legend>
                     @endif

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -19,7 +19,7 @@ class MenuSub extends Component
         public ?bool $hidden = false,
         public ?bool $disabled = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -32,7 +32,7 @@ class MenuSub extends Component
                 @aware(['horizontal' => false, 'activeBgColor' => 'bg-base-300'])
 
                 @php
-                    $submenuActive = Str::contains($slot, 'mary-active-menu');
+                    $submenuActive = Str::contains($slot, 'bellis-active-menu');
                 @endphp
 
                 @if ($slot->isNotEmpty())
@@ -65,13 +65,13 @@ class MenuSub extends Component
                             @if($horizontal) x-ref="sub" @endif
                         >
                             @if($icon)
-                                <x-mary-icon :name="$icon" @class(['inline-flex my-0.5', $iconClasses]) />
+                                <c-icon :name="$icon" @class(['inline-flex my-0.5', $iconClasses]) />
                             @endif
 
-                            <span class="mary-hideable whitespace-nowrap truncate">{{ $title }}</span>
+                            <span class="bellis-hideable whitespace-nowrap truncate">{{ $title }}</span>
                         </summary>
 
-                        <ul @class(["mary-hideable",  "z-10 mt-1" => $horizontal]) @if($horizontal) x-anchor.bottom-start="$refs.sub" @endif>
+                        <ul @class(["bellis-hideable",  "z-10 mt-1" => $horizontal]) @if($horizontal) x-anchor.bottom-start="$refs.sub" @endif>
                             {{ $slot }}
                         </ul>
                     </details>

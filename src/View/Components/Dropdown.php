@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -22,7 +22,7 @@ class Dropdown extends Component
         // Slots
         public mixed $trigger = null
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -49,7 +49,7 @@ class Dropdown extends Component
                     <!-- DEFAULT TRIGGER -->
                     <summary x-ref="button" @click.prevent="open = !open" {{ $attributes->class(["btn"]) }}>
                         {{ $label }}
-                        <x-mary-icon :name="$icon" />
+                        <c-icon :name="$icon" />
                     </summary>
                 @endif
 

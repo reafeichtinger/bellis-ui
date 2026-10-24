@@ -1,18 +1,16 @@
 <?php
 
-namespace Mary\Facades;
+namespace Bellis\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
-class Mary extends Facade
+class Bellis extends Facade
 {
     /**
      * Get the registered name of the component.
-     *
-     * @return string
      */
     protected static function getFacadeAccessor(): string
     {
-        return 'mary';
+        return 'bellis';
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use ArrayAccess;
 use Closure;
@@ -14,7 +14,6 @@ use Illuminate\View\Component;
 class Table extends Component
 {
     public string $uuid;
-
     public mixed $loop = null;
 
     public function __construct(
@@ -52,7 +51,7 @@ class Table extends Component
 
     ) {
         if ($this->selectable && $this->expandable) {
-            throw new Exception("You can not combine `expandable` with `selectable`.");
+            throw new Exception('You can not combine `expandable` with `selectable`.');
         }
 
         // Temp
@@ -66,7 +65,7 @@ class Table extends Component
         unset($this->headers);
 
         // Serialize
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
 
         // Put them back
         $this->rowDecoration = $rowDecoration;
@@ -101,7 +100,7 @@ class Table extends Component
     {
         $format = $header['format'] ?? null;
 
-        if (! $format) {
+        if (!$format) {
             return $field;
         }
 
@@ -139,7 +138,7 @@ class Table extends Component
     // Handle header sort
     public function getSort(mixed $header): mixed
     {
-        if (! $this->isSortable($header)) {
+        if (!$this->isSortable($header)) {
             return false;
         }
 
@@ -167,7 +166,7 @@ class Table extends Component
 
         // Replace tokens by actual row values
         $tokens->each(function (string $token) use ($row, &$link) {
-            $link = Str::of($link)->replace("{" . $token . "}", data_get($row, $token))->toString();
+            $link = Str::of($link)->replace('{' . $token . '}', data_get($row, $token))->toString();
         });
 
         return $link;
@@ -201,14 +200,14 @@ class Table extends Component
 
     public function selectableModifier(): string
     {
-        return is_string($this->getAllIds()[0] ?? null) ? "" : ".number";
+        return is_string($this->getAllIds()[0] ?? null) ? '' : '.number';
     }
 
     public function getKeyValue($row, $key): mixed
     {
         $value = data_get($row, $this->$key);
 
-        return is_numeric($value) && ! str($value)->startsWith('0') ? $value : "'$value'";
+        return is_numeric($value) && !str($value)->startsWith('0') ? $value : "'$value'";
     }
 
     public function render(): View|Closure|string
@@ -317,7 +316,7 @@ class Table extends Component
                                         {{ isset(${"header_".$temp_key}) ? ${"header_".$temp_key}($header) : $header['label'] }}
 
                                         @if($isSortable($header))
-                                            <x-mary-icon :name="$isSortedBy($header) ? $getSort($header)['direction'] == 'asc' ? 'o-chevron-down' : 'o-chevron-up' : 'o-chevron-up-down'"  class="size-3! mb-1 ms-1" />
+                                            <c-icon :name="$isSortedBy($header) ? $getSort($header)['direction'] == 'asc' ? 'o-chevron-down' : 'o-chevron-up' : 'o-chevron-up-down'"  class="size-3! mb-1 ms-1" />
                                         @endif
                                     </th>
                                 @endforeach
@@ -356,7 +355,7 @@ class Table extends Component
                                     @if($expandable)
                                         <td class="w-1 pe-0 py-0">
                                             @if(data_get($row, $expandableCondition))
-                                                <x-mary-icon
+                                                <c-icon
                                                     name="o-chevron-down"
                                                     ::class="isExpanded({{ $getKeyValue($row, 'expandableKey') }}) || 'ltr:-rotate-90 rtl:rotate-90 !text-current'"
                                                     class="cursor-pointer p-2 w-8 h-8 bg-base-300 rounded-lg"
@@ -445,9 +444,9 @@ class Table extends Component
                     <!-- Pagination -->
                     @if($withPagination)
                         @if($perPage)
-                            <x-mary-pagination :rows="$rows" :per-page-values="$perPageValues" wire:model.live="{{ $perPage }}" />
+                            <c-pagination :rows="$rows" :per-page-values="$perPageValues" wire:model.live="{{ $perPage }}" />
                         @else
-                            <x-mary-pagination :rows="$rows" :per-page-values="$perPageValues" />
+                            <c-pagination :rows="$rows" :per-page-values="$perPageValues" />
                         @endif
                     @endif
                 </div>

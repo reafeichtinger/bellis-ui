@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,7 +17,7 @@ class Errors extends Component
         public ?string $icon = 'o-x-circle',
         public ?array $only = [],
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -29,7 +29,7 @@ class Errors extends Component
                             <div class="grid gap-3">
                                 <div class="flex gap-2">
                                     @if($title)
-                                        <x-mary-icon :name="$icon" class="w-6 h-6 mt-0.5" />
+                                        <c-icon :name="$icon" class="w-6 h-6 mt-0.5" />
                                     @endif
                                     <div>
                                         @if($title)

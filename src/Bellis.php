@@ -1,8 +1,8 @@
 <?php
 
-namespace Mary;
+namespace Bellis;
 
-class Mary
+class Bellis
 {
     public static function hello(): string
     {

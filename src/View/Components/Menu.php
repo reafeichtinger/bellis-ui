@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -20,7 +20,7 @@ class Menu extends Component
         public ?string $activeBgColor = 'bg-base-300',
         public ?bool $horizontal = false
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -32,7 +32,7 @@ class Menu extends Component
                             <div class="flex items-center gap-2">
 
                                 @if($icon)
-                                    <x-mary-icon :name="$icon" @class(['inline-flex', $iconClasses])  />
+                                    <c-icon :name="$icon" @class(['inline-flex', $iconClasses])  />
                                 @endif
 
                                 {{ $title }}

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -9,7 +9,6 @@ use Illuminate\View\Component;
 class Editor extends Component
 {
     public string $uuid;
-
     public string $uploadUrl;
 
     public function __construct(
@@ -22,9 +21,9 @@ class Editor extends Component
         public ?bool $gplLicense = false,
         public ?array $config = [],
 
-	    // Popover
+        // Popover
         public ?string $popover = null,
-        public ?string $popoverIcon = "o-question-mark-circle",
+        public ?string $popoverIcon = 'o-question-mark-circle',
         public ?string $popoverTriggerClass = '',
         public ?string $popoverContentClass = '',
 
@@ -34,8 +33,8 @@ class Editor extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
-        $this->uploadUrl = route('mary.upload', absolute: false);
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->uploadUrl = route('bellis.upload', absolute: false);
     }
 
     public function modelName(): ?string
@@ -64,7 +63,7 @@ class Editor extends Component
 
         $setup['plugins'] = str('advlist autolink lists link image table quickbars ')->append($this->config['plugins'] ?? '');
 
-        return str(json_encode($setup))->trim('{}')->replace("\"", "'")->toString();
+        return str(json_encode($setup))->trim('{}')->replace('"', "'")->toString();
     }
 
     public function render(): View|Closure|string
@@ -88,14 +87,14 @@ class Editor extends Component
                             
                             {{-- INPUT POPOVER --}}
                             @if($popover)
-                                <x-mary-popover offset="5" position="top-start">
+                                <c-popover offset="5" position="top-start">
                                     <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                        <x-mary-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
+                                        <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
                                     </x-slot:trigger>
                                     <x-slot:content class="{{ $popoverContentClass }}">
                                         {{ $popover }}
                                     </x-slot:content>
-                                </x-mary-popover>
+                                </c-popover>
                             @endif
                         </legend>
                     @endif

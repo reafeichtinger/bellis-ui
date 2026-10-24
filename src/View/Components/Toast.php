@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -10,14 +10,13 @@ class Toast extends Component
 {
     public function __construct(
         public string $position = 'toast-top toast-end',
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {
         return <<<'HTML'
             <div>
-                @persist('mary-toaster')
+                @persist('bellis-toaster')
                 <div
                     x-cloak
                     x-data="{
@@ -111,7 +110,7 @@ class Toast extends Component
                             this.interval = null;
                         }
                     }"
-                    @mary-toast.window="start($event.detail.toast)"
+                    @bellis-toast.window="start($event.detail.toast)"
                 >
                     <div
                         class="toast !whitespace-normal rounded-box fixed cursor-pointer z-[999] overflow-hidden"
@@ -141,7 +140,7 @@ class Toast extends Component
 
                 <script>
                     window.toast = function(payload){
-                        window.dispatchEvent(new CustomEvent('mary-toast', {detail: payload}))
+                        window.dispatchEvent(new CustomEvent('bellis-toast', {detail: payload}))
                     }
 
                     document.addEventListener('livewire:init', () => {

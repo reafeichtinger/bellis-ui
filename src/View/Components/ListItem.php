@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -24,7 +24,7 @@ class ListItem extends Component
         // Slots
         public mixed $actions = null,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -69,7 +69,7 @@ class ListItem extends Component
                     @endif
 
                     <!-- CONTENT -->
-                    <div class="flex-1 overflow-hidden whitespace-nowrap text-ellipsis truncate mary-hideable">
+                    <div class="flex-1 overflow-hidden whitespace-nowrap text-ellipsis truncate bellis-hideable">
                         @if($link)
                             <a href="{{ $link }}" wire:navigate>
                         @endif
@@ -94,7 +94,7 @@ class ListItem extends Component
                         @if($link && !Str::of($actions)->contains([':click', '@click' , 'href']))
                             <a href="{{ $link }}" wire:navigate>
                         @endif
-                            <div {{ $actions->attributes->class(["flex items-center gap-3 mary-hideable"]) }}>
+                            <div {{ $actions->attributes->class(["flex items-center gap-3 bellis-hideable"]) }}>
                                     {{ $actions }}
                             </div>
 

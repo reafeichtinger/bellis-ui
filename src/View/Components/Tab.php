@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -8,8 +8,6 @@ use Illuminate\View\Component;
 
 class Tab extends Component
 {
-
-
     public function __construct(
         public ?string $id = null,
         public ?string $name = null,
@@ -19,9 +17,7 @@ class Tab extends Component
         public bool $hidden = false,
         public ?string $badge = null,
         public ?string $badgeClass = null,
-    ) {
-
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {
@@ -43,13 +39,13 @@ class Tab extends Component
                                 >
 
                                     @if($icon)
-                                      <x-mary-icon :name="$icon"  />
+                                      <c-icon :name="$icon"  />
                                     @endif
 
                                     {{ $label }}
 
                                     @if ($badge)
-                                        <x-mary-badge :value="$badge" @class(["badge-sm badge-soft", $badgeClass]) />
+                                        <c-badge :value="$badge" @class(["badge-sm badge-soft", $badgeClass]) />
                                     @endif
                                 </label>
                             </template>

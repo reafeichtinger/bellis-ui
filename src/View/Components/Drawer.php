@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -25,7 +25,7 @@ class Drawer extends Component
         //Slots
         public ?string $actions = null
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function id(): string
@@ -87,7 +87,7 @@ class Drawer extends Component
                         @endif
 
                         <!-- Content -->
-                        <x-mary-card
+                        <c-card
                             :title="$title"
                             :subtitle="$subtitle"
                             :separator="$separator"
@@ -96,7 +96,7 @@ class Drawer extends Component
                         >
                             @if($withCloseButton)
                                 <x-slot:menu>
-                                    <x-mary-button icon="o-x-mark" class="btn-ghost btn-sm btn-circle" @click="close()" />
+                                    <c-button icon="o-x-mark" class="btn-ghost btn-sm btn-circle" @click="close()" />
                                 </x-slot:menu>
                             @endif
 
@@ -107,7 +107,7 @@ class Drawer extends Component
                                     {{ $actions }}
                                 </x-slot:actions>
                             @endif
-                        </x-mary-card>
+                        </c-card>
                     </div>
                 </div>
             HTML;

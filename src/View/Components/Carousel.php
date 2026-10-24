@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\View\Component;
@@ -25,7 +25,7 @@ class Carousel extends Component
         // Slots
         public mixed $content = null,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -76,14 +76,14 @@ class Carousel extends Component
 
                 @if(!$withoutArrows)
                     <!-- previous button -->
-                    <x-mary-button
+                    <c-button
                         icon="o-chevron-left"
                         aria-label="Previous image"
                         @click="previous()"
                         class="absolute cursor-pointer left-5 top-1/2 z-[2] btn-circle btn-sm"
                     />
                     <!-- next button -->
-                    <x-mary-button
+                    <c-button
                         icon="o-chevron-right"
                         aria-label="Next image"
                         @click="next()"

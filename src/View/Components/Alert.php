@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -11,11 +11,12 @@ class Alert extends Component
     public string $uuid;
 
     /**
-     * @param ?string  $title  The title of the alert, displayed in bold.
-     * @param ?string  $icon  The icon displayed at the beginning of the alert.
-     * @param ?string  $description  A short description under the title.
-     * @param ?bool  $shadow  Whether to apply a shadow effect to the alert.
-     * @param ?bool  $dismissible  Whether the alert can be dismissed by the user.
+     * @param  ?string  $title  The title of the alert, displayed in bold.
+     * @param  ?string  $icon  The icon displayed at the beginning of the alert.
+     * @param  ?string  $description  A short description under the title.
+     * @param  ?bool  $shadow  Whether to apply a shadow effect to the alert.
+     * @param  ?bool  $dismissible  Whether the alert can be dismissed by the user.
+     *
      * @slot  mixed  $actions  Slots for actionable elements like buttons or links.
      */
     public function __construct(
@@ -29,7 +30,7 @@ class Alert extends Component
         // Slots
         public mixed $actions = null
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -42,7 +43,7 @@ class Alert extends Component
                     x-data="{ show: true }" x-show="show"
                 >
                     @if($icon)
-                        <x-mary-icon :name="$icon" class="self-center" />
+                        <c-icon :name="$icon" class="self-center" />
                     @endif
 
                     @if($title)
@@ -59,7 +60,7 @@ class Alert extends Component
                     </div>
 
                     @if($dismissible)
-                        <x-mary-button icon="o-x-mark" @click="show = false" class="btn-xs btn-circle btn-ghost static self-start end-0" />
+                        <c-button icon="o-x-mark" @click="show = false" class="btn-xs btn-circle btn-ghost static self-start end-0" />
                     @endif
                 </div>
             BLADE;

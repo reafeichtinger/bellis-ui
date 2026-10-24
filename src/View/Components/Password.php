@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Exception;
@@ -23,7 +23,7 @@ class Password extends Component
         public ?bool $inline = false,
         public ?bool $clearable = false,
         public ?string $popover = null,
-        public ?string $popoverIcon = "o-question-mark-circle",
+        public ?string $popoverIcon = 'o-question-mark-circle',
 
         // Password
         public ?string $passwordIcon = 'o-eye-slash',
@@ -42,16 +42,16 @@ class Password extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
 
         // Cannot use a left icon when password toggle should be shown on the left side.
-        if (($this->icon && ! $this->right) && ! $this->onlyPassword) {
-            throw new Exception("Cannot use `icon` without providing `right` or `onlyPassword`.");
+        if (($this->icon && !$this->right) && !$this->onlyPassword) {
+            throw new Exception('Cannot use `icon` without providing `right` or `onlyPassword`.');
         }
 
         // Cannot use a right icon when password toggle should be shown on the right side.
-        if (($this->iconRight && $this->right) && ! $this->onlyPassword) {
-            throw new Exception("Cannot use `iconRight` when providing `right` and not providing `onlyPassword`.");
+        if (($this->iconRight && $this->right) && !$this->onlyPassword) {
+            throw new Exception('Cannot use `iconRight` when providing `right` and not providing `onlyPassword`.');
         }
     }
 
@@ -67,12 +67,12 @@ class Password extends Component
 
     public function placeToggleLeft(): bool
     {
-        return (! $this->icon && ! $this->right) && ! $this->onlyPassword;
+        return (!$this->icon && !$this->right) && !$this->onlyPassword;
     }
 
     public function placeToggleRight(): bool
     {
-        return (! $this->iconRight && $this->right) && ! $this->onlyPassword;
+        return (!$this->iconRight && $this->right) && !$this->onlyPassword;
     }
 
     public function render(): View|Closure|string
@@ -96,14 +96,14 @@ class Password extends Component
 
                             {{-- INPUT POPOVER --}}
                             @if($popover)
-                                <x-mary-popover offset="5" position="top-start">
+                                <c-popover offset="5" position="top-start">
                                     <x-slot:trigger>
-                                        <x-mary-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
+                                        <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
                                     </x-slot:trigger>
                                     <x-slot:content>
                                         {{ $popover }}
                                     </x-slot:content>
-                                </x-mary-popover>
+                                </c-popover>
                             @endif
                         </legend>
                     @endif
@@ -146,16 +146,16 @@ class Password extends Component
 
                                 {{-- ICON LEFT / TOGGLE INPUT TYPE --}}
                                 @if($icon)
-                                    <x-mary-icon :name="$icon" class="pointer-events-none w-4 h-4 opacity-40" />
+                                    <c-icon :name="$icon" class="pointer-events-none w-4 h-4 opacity-40" />
                                 @elseif($placeToggleLeft())
-                                    <x-mary-button
+                                    <c-button
                                         x-on:click="hidden = !hidden"
                                         class="btn-ghost btn-xs btn-circle -m-1"
                                         :tabindex="$passwordIconTabindex ? null : -1"
                                     >
-                                        <x-mary-icon name="{{ $passwordIcon }}" x-show="hidden" class="w-4 h-4 opacity-40" />
-                                        <x-mary-icon name="{{ $passwordVisibleIcon }}" x-show="!hidden" x-cloak class="w-4 h-4 opacity-40" />
-                                    </x-mary-button>
+                                        <c-icon name="{{ $passwordIcon }}" x-show="hidden" class="w-4 h-4 opacity-40" />
+                                        <c-icon name="{{ $passwordVisibleIcon }}" x-show="!hidden" x-cloak class="w-4 h-4 opacity-40" />
+                                    </c-button>
                                 @endif
 
                                 {{-- INPUT --}}
@@ -173,21 +173,21 @@ class Password extends Component
 
                                 {{-- CLEAR ICON  --}}
                                 @if($clearable)
-                                    <x-mary-icon x-on:click="$wire.set('{{ $modelName() }}', '', {{ json_encode($attributes->wire('model')->hasModifier('live')) }})"  name="o-x-mark" class="cursor-pointer w-4 h-4 opacity-40"/>
+                                    <c-icon x-on:click="$wire.set('{{ $modelName() }}', '', {{ json_encode($attributes->wire('model')->hasModifier('live')) }})"  name="o-x-mark" class="cursor-pointer w-4 h-4 opacity-40"/>
                                 @endif
 
                                 {{-- ICON RIGHT / TOGGLE INPUT TYPE --}}
                                 @if($iconRight)
-                                    <x-mary-icon :name="$iconRight" @class(["pointer-events-none w-4 h-4 opacity-40", "!end-10" => $clearable]) />
+                                    <c-icon :name="$iconRight" @class(["pointer-events-none w-4 h-4 opacity-40", "!end-10" => $clearable]) />
                                 @elseif($placeToggleRight())
-                                    <x-mary-button
+                                    <c-button
                                         x-on:click="hidden = !hidden"
                                         @class(["btn-ghost btn-xs btn-circle -m-1", "!end-9" => $clearable])
                                         :tabindex="$passwordIconTabindex ? null : -1"
                                     >
-                                        <x-mary-icon name="{{ $passwordIcon }}" x-show="hidden" class="w-4 h-4 opacity-40" />
-                                        <x-mary-icon name="{{ $passwordVisibleIcon }}" x-show="!hidden" x-cloak class="w-4 h-4 opacity-40" />
-                                    </x-mary-button>
+                                        <c-icon name="{{ $passwordIcon }}" x-show="hidden" class="w-4 h-4 opacity-40" />
+                                        <c-icon name="{{ $passwordVisibleIcon }}" x-show="!hidden" x-cloak class="w-4 h-4 opacity-40" />
+                                    </c-button>
                                 @endif
 
                                 {{-- SUFFIX --}}

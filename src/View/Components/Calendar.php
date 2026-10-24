@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Carbon\CarbonPeriod;
 use Closure;
@@ -21,7 +21,7 @@ class Calendar extends Component
         public ?array $config = [],
         public ?array $events = [],
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function setup(): string
@@ -40,7 +40,7 @@ class Calendar extends Component
                 'calendar' => 'vc w-fit',
                 'grid' => 'vc-grid justify-center',
                 'column' => 'vc-column !min-w-fit !max-w-fit',
-            ]
+            ],
         ], $this->config));
 
         return $config;
@@ -73,7 +73,7 @@ class Calendar extends Component
                 return [
                     $date => [
                         'modifier' => $event['css'],
-                        'html' => $buffer[$date]
+                        'html' => $buffer[$date],
                     ],
                 ];
             });

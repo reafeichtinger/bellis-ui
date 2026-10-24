@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\Exceptions;
+namespace Bellis\Exceptions;
 
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -10,23 +10,14 @@ use Illuminate\Support\Facades\Blade;
 class ToastException extends Exception
 {
     protected string $type = 'info';
-
     protected ?string $title = null;
-
     protected ?string $description = null;
-
     protected string $position = 'toast-top toast-end';
-
     protected string $icon = 'o-information-circle';
-
     protected string $css = 'alert-info';
-
     protected int $timeout = 3000;
-
     protected bool $preventDefault = true;
-
     protected bool $noProgress = false;
-
     protected ?string $progressClass = null;
 
     public static function typedMessage(
@@ -164,14 +155,14 @@ class ToastException extends Exception
                     'description' => $this->description,
 
                     'position' => $this->position,
-                    'icon' => Blade::render("<x-mary-icon class='w-7 h-7' name='" . $this->icon . "' />"),
+                    'icon' => Blade::render("<c-icon class='w-7 h-7' name='" . $this->icon . "' />"),
                     'css' => $this->css,
                     'timeout' => $this->timeout,
 
                     'noProgress' => $this->noProgress,
                     'progressClass' => $this->progressClass,
                 ],
-                'prevent_default' => $this->preventDefault
+                'prevent_default' => $this->preventDefault,
             ], $this->getCode());
         }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,7 +17,7 @@ class Badge extends Component
         public ?string $iconRight = null,
 
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
@@ -26,7 +26,7 @@ class Badge extends Component
                 <div {{ $attributes->class(["badge"])}}>
                     <!-- ICON -->
                     @if($icon)
-                        <x-mary-icon :name="$icon" class="h-4 w-4" />
+                        <c-icon :name="$icon" class="h-4 w-4" />
                     @endif
 
                     <!-- VALUE / SLOT -->
@@ -34,7 +34,7 @@ class Badge extends Component
                     
                     <!-- ICON RIGHT -->
                     @if($iconRight)
-                        <x-mary-icon :name="$iconRight" class="h-4 w-4" />
+                        <c-icon :name="$iconRight" class="h-4 w-4" />
                     @endif
                 </div>
             HTML;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,16 +17,16 @@ class File extends Component
         public ?string $hintClass = 'fieldset-label',
         public ?bool $hideProgress = false,
         public ?bool $cropAfterChange = false,
-        public ?string $changeText = "Change",
-        public ?string $cropTitleText = "Crop image",
-        public ?string $cropCancelText = "Cancel",
-        public ?string $cropSaveText = "Crop",
+        public ?string $changeText = 'Change',
+        public ?string $cropTitleText = 'Crop image',
+        public ?string $cropCancelText = 'Cancel',
+        public ?string $cropSaveText = 'Crop',
         public ?array $cropConfig = [],
-        public ?string $cropMimeType = "image/png",
+        public ?string $cropMimeType = 'image/png',
 
-	    // Popover
+        // Popover
         public ?string $popover = null,
-        public ?string $popoverIcon = "o-question-mark-circle",
+        public ?string $popoverIcon = 'o-question-mark-circle',
         public ?string $popoverTriggerClass = '',
         public ?string $popoverContentClass = '',
 
@@ -37,7 +37,7 @@ class File extends Component
         public ?bool $firstErrorOnly = false,
 
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string
@@ -55,7 +55,7 @@ class File extends Component
         return json_encode(array_merge([
             'autoCropArea' => 1,
             'viewMode' => 1,
-            'dragMode' => 'move'
+            'dragMode' => 'move',
         ], $this->cropConfig));
     }
 
@@ -88,7 +88,7 @@ class File extends Component
                             return this.progress > 0 && this.progress < 100
                         },
                         close() {
-                            $refs.maryCrop.close()
+                            $refs.bellisCrop.close()
                             this.cropper?.destroy()
                         },
                         change() {
@@ -108,7 +108,7 @@ class File extends Component
                             }
                         },
                         crop() {
-                            $refs.maryCrop.showModal()
+                            $refs.bellisCrop.showModal()
                             this.cropper?.destroy()
 
                             this.cropper = new Cropper(this.imageCrop, {{ $cropSetup() }});
@@ -119,7 +119,7 @@ class File extends Component
                              })
                         },
                         async save() {
-                            $refs.maryCrop.close();
+                            $refs.bellisCrop.close();
 
                             this.progress = 1
                             this.justCropped = true
@@ -154,14 +154,14 @@ class File extends Component
                                 
                                 {{-- INPUT POPOVER --}}
                                 @if($popover)
-                                    <x-mary-popover offset="5" position="top-start">
+                                    <c-popover offset="5" position="top-start">
                                         <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                            <x-mary-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
+                                            <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
                                         </x-slot:trigger>
                                         <x-slot:content class="{{ $popoverContentClass }}">
                                             {{ $popover }}
                                         </x-slot:content>
-                                    </x-mary-popover>
+                                    </c-popover>
                                 @endif
                             </legend>
                         @endif
@@ -216,13 +216,13 @@ class File extends Component
 
                             <!-- CROP MODAL -->
                             <div @click.prevent="" x-ref="crop" wire:ignore>
-                                <x-mary-modal id="maryCrop{{ $uuid }}" x-ref="maryCrop" :title="$cropTitleText" separator class="backdrop-blur-sm" persistent @keydown.window.esc.prevent="" without-trap-focus>
+                                <c-modal id="bellisCrop{{ $uuid }}" x-ref="bellisCrop" :title="$cropTitleText" separator class="backdrop-blur-sm" persistent @keydown.window.esc.prevent="" without-trap-focus>
                                     <img src="" />
                                     <x-slot:actions>
-                                        <x-mary-button :label="$cropCancelText" @click="close()" />
-                                        <x-mary-button :label="$cropSaveText" class="btn-primary" @click="save()" ::disabled="processing" />
+                                        <c-button :label="$cropCancelText" @click="close()" />
+                                        <c-button :label="$cropSaveText" class="btn-primary" @click="save()" ::disabled="processing" />
                                     </x-slot:actions>
-                                </x-mary-modal>
+                                </c-modal>
                             </div>
                         @endif
 

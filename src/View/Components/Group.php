@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -18,7 +18,7 @@ class Group extends Component
         public ?string $hintClass = 'fieldset-label',
         public ?string $optionValue = 'id',
         public ?string $optionLabel = 'name',
-        public Collection|array $options = new Collection(),
+        public Collection|array $options = new Collection,
 
         // Validations
         public ?string $errorField = null,
@@ -26,7 +26,7 @@ class Group extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string

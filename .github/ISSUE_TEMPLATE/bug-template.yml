@@ -3,9 +3,9 @@ description: File a bug report
 labels: [ "bug", "triage" ]
 body:
   - type: input
-    id: mary-version
+    id: bellis-version
     attributes:
-      label: maryUI version
+      label: bellis-ui version
       description: You can see number on your `composer.json` file.
       placeholder: "example: 2.7.0"
     validations:

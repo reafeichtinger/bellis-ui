@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -10,7 +10,6 @@ use Illuminate\View\Component;
 class Header extends Component
 {
     public string $anchor = '';
-
     public string $titleTag = 'div';
 
     public function __construct(
@@ -18,7 +17,7 @@ class Header extends Component
         public ?string $subtitle = null,
         public ?bool $separator = false,
         public ?string $progressIndicator = null,
-        public string $progressIndicatorClass = "progress-primary",
+        public string $progressIndicatorClass = 'progress-primary',
         public ?bool $withAnchor = false,
         public ?string $size = 'text-2xl',
         public ?string $weight = 'font-extrabold',
@@ -48,7 +47,7 @@ class Header extends Component
     public function render(): View|Closure|string
     {
         return <<<'HTML'
-                <div id="{{ $anchor }}" {{ $attributes->class(["mb-10", "mary-header-anchor" => $withAnchor]) }}>
+                <div id="{{ $anchor }}" {{ $attributes->class(["mb-10", "bellis-header-anchor" => $withAnchor]) }}>
                     <div class="flex flex-wrap gap-5 justify-between items-center">
                         <div>
                             {!! "<{$titleTag}" !!} @class(["flex", "items-center", "$size $weight", is_string($title) ? '' : $title?->attributes->get('class') ]) >
@@ -57,7 +56,7 @@ class Header extends Component
                                 @endif
 
                                 @if($icon)
-                                    <x-mary-icon name="{{ $icon }}" class="{{ $iconClasses }}" />
+                                    <c-icon name="{{ $icon }}" class="{{ $iconClasses }}" />
                                 @endif
 
                                 <span @class(["ml-2" => $icon])>{{ $title }}</span>

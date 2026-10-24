@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,12 +17,12 @@ class Tabs extends Component
         public ?string $contentClass = null,
         public string $tabsClass = 'scrollbar-none flex-nowrap overflow-x-auto',
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function uuid(): string
     {
-        return $this->uuid.$this->attributes->wire('model')->value();
+        return $this->uuid . $this->attributes->wire('model')->value();
     }
 
     public function render(): View|Closure|string

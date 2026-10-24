@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,13 +17,13 @@ class Code extends Component
         public string $language = 'javascript',
         public ?string $lightTheme = 'github_light_default',
         public ?string $darkTheme = 'github_dark',
-        public ?string $lightClass = "light",
-        public ?string $darkClass = "dark",
+        public ?string $lightClass = 'light',
+        public ?string $darkClass = 'dark',
         public string $height = '200px',
         public string $lineHeight = '2',
         public bool $printMargin = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function modelName(): ?string
@@ -45,7 +45,7 @@ class Code extends Component
                         x-data="{
                             editor: null,
                             modelValue: @entangle($attributes->wire('model')),
-                            class: $persist(window.matchMedia('(prefers-color-scheme: dark)').matches ? '{{ $darkClass }}' : '{{ $lightClass }}').as('mary-class'),
+                            class: $persist(window.matchMedia('(prefers-color-scheme: dark)').matches ? '{{ $darkClass }}' : '{{ $lightClass }}').as('bellis-class'),
                             init() {
                                 ace.require('ace/ext/language_tools');
                                 this.editor = ace.edit($refs.editor);

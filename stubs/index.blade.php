@@ -1,9 +1,8 @@
 <?php
 
-use App\Models\User;
 use Illuminate\Support\Collection;
 use Livewire\Component;
-use Mary\Traits\Toast;
+use Bellis\Traits\Toast;
 
 new class extends Component {
     use Toast;
@@ -42,14 +41,14 @@ new class extends Component {
      * For demo purpose, this is a static collection.
      *
      * On real projects you do it with Eloquent collections.
-     * Please, refer to maryUI docs to see the eloquent examples.
+     * Please, refer to bellis-ui docs to see the eloquent examples.
      */
     public function users(): Collection
     {
         return collect([
-            ['id' => 1, 'name' => 'Mary', 'email' => 'mary@mary-ui.com', 'age' => 23],
-            ['id' => 2, 'name' => 'Giovanna', 'email' => 'giovanna@mary-ui.com', 'age' => 7],
-            ['id' => 3, 'name' => 'Marina', 'email' => 'marina@mary-ui.com', 'age' => 5],
+            ['id' => 1, 'name' => 'Bellis', 'email' => 'rea@bellis-ui.com', 'age' => 23],
+            ['id' => 2, 'name' => 'Giovanna', 'email' => 'giovanna@bellis-ui.com', 'age' => 7],
+            ['id' => 3, 'name' => 'Marina', 'email' => 'marina@bellis-ui.com', 'age' => 5],
         ])
             ->sortBy([[...array_values($this->sortBy)]])
             ->when($this->search, function (Collection $collection) {

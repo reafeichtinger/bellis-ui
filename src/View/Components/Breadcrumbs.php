@@ -1,6 +1,6 @@
 <?php
 
-namespace Mary\View\Components;
+namespace Bellis\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -13,23 +13,23 @@ class Breadcrumbs extends Component
     /**
      * @param  array  $items  The steps that should be displayed. Each element supports the keys 'label', 'link', 'icon' and 'tooltip'.
      * @param  string  $separator  Any supported icon name, 'o-slash' by default.
-     * @param ?string  $linkItemClass  The classes that should be applied to each item with a link.
-     * @param ?string  $textItemClass  The classes that should be applied to each item without a link.
-     * @param ?string  $iconClass  The classes that should be applied to each items icon.
-     * @param ?string  $separatorClass  The classes that should be applied to each separator.
-     * @param ?bool  $noWireNavigate  If true, the component will not use wire:navigate on links.
+     * @param  ?string  $linkItemClass  The classes that should be applied to each item with a link.
+     * @param  ?string  $textItemClass  The classes that should be applied to each item without a link.
+     * @param  ?string  $iconClass  The classes that should be applied to each items icon.
+     * @param  ?string  $separatorClass  The classes that should be applied to each separator.
+     * @param  ?bool  $noWireNavigate  If true, the component will not use wire:navigate on links.
      */
     public function __construct(
         public ?string $id = null,
         public array $items = [],
         public string $separator = 'o-chevron-right',
-        public ?string $linkItemClass = "hover:underline text-sm",
-        public ?string $textItemClass = "text-sm",
-        public ?string $iconClass = "h-4 w-4",
-        public ?string $separatorClass = "h-3 w-3 mx-1 text-base-content/40",
+        public ?string $linkItemClass = 'hover:underline text-sm',
+        public ?string $textItemClass = 'text-sm',
+        public ?string $iconClass = 'h-4 w-4',
+        public ?string $separatorClass = 'h-3 w-3 mx-1 text-base-content/40',
         public ?bool $noWireNavigate = false,
     ) {
-        $this->uuid = "mary" . md5(serialize($this)) . $id;
+        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function tooltip(array $element): ?string
@@ -70,7 +70,7 @@ class Breadcrumbs extends Component
 
                                 {{-- Icon --}}
                                 @if($element['icon'] ?? null)
-                                    <x-mary-icon :name="$element['icon']" @class(["mb-0.5", $iconClass]) />
+                                    <c-icon :name="$element['icon']" @class(["mb-0.5", $iconClass]) />
                                 @endif
 
                                 {{-- Text --}}
@@ -96,7 +96,7 @@ class Breadcrumbs extends Component
                                 "sm:!block" => !$loop->last && $loop->count > 1
                              ])
                         >
-                            <x-mary-icon :name="$separator" @class([$separatorClass]) />
+                            <c-icon :name="$separator" @class([$separatorClass]) />
                         </span>
                     @endforeach
                 </ul>
