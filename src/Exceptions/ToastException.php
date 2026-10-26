@@ -13,7 +13,7 @@ class ToastException extends Exception
     protected ?string $title = null;
     protected ?string $description = null;
     protected string $position = 'toast-top toast-end';
-    protected string $icon = 'o-information-circle';
+    protected string $icon = 'info';
     protected string $css = 'alert-info';
     protected int $timeout = 3000;
     protected bool $preventDefault = true;
@@ -25,7 +25,7 @@ class ToastException extends Exception
         string $title,
         ?string $description = null,
         string $position = 'toast-top toast-end',
-        string $icon = 'o-information-circle',
+        string $icon = 'info',
         string $css = 'alert-info',
         int $timeout = 3000,
         bool $noProgress = false,
@@ -50,7 +50,7 @@ class ToastException extends Exception
         string $title,
         ?string $description = null,
         string $position = 'toast-top toast-end',
-        string $icon = 'o-information-circle',
+        string $icon = 'info',
         string $css = 'alert-info',
         int $timeout = 3000,
         bool $noProgress = false,
@@ -73,7 +73,7 @@ class ToastException extends Exception
         string $title,
         ?string $description = null,
         string $position = 'toast-top toast-end',
-        string $icon = 'o-check-circle',
+        string $icon = 'check-circle',
         string $css = 'alert-success',
         int $timeout = 3000,
         bool $noProgress = false,
@@ -96,7 +96,7 @@ class ToastException extends Exception
         string $title,
         ?string $description = null,
         string $position = 'toast-top toast-end',
-        string $icon = 'o-x-circle',
+        string $icon = 'x-circle',
         string $css = 'alert-error',
         int $timeout = 3000,
         bool $noProgress = false,
@@ -119,7 +119,7 @@ class ToastException extends Exception
         string $title,
         ?string $description = null,
         string $position = 'toast-top toast-end',
-        string $icon = 'o-exclamation-triangle',
+        string $icon = 'exclamation-triangle',
         string $css = 'alert-warning',
         int $timeout = 3000,
         bool $noProgress = false,

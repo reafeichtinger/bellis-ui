@@ -61,4 +61,4 @@ composer require reafeichtinger/bellis-ui
 
 <a name="license"></a>
 
-BellisUI is open-sourced software licensed under the [MIT license](/license.md).
+bellis-ui is open-sourced software licensed under the [MIT license](/license.md).

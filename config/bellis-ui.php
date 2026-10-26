@@ -19,6 +19,13 @@ return [
     'route_prefix' => '',
 
     /**
+     * Default iconset.
+     *
+     * Find your iconset on https://blade-ui-kit.com/blade-icons.
+     */
+    'iconset' => 'lucide',
+
+    /**
      * Components settings
      */
     'components' => [

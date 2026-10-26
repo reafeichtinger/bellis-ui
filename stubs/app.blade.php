@@ -17,7 +17,7 @@
         </x-slot:brand>
         <x-slot:actions>
             <label for="main-drawer" class="lg:hidden me-3">
-                <x-icon name="o-bars-3" class="cursor-pointer" />
+                <x-icon name="bars-3" class="cursor-pointer" />
             </label>
         </x-slot:actions>
     </x-nav>
@@ -39,18 +39,18 @@
 
                     <x-list-item :item="$user" value="name" sub-value="email" no-separator no-hover class="-mx-2 !-my-2 rounded">
                         <x-slot:actions>
-                            <x-button icon="o-power" class="btn-circle btn-ghost btn-xs" tooltip-left="logoff" no-wire-navigate link="/logout" />
+                            <x-button icon="power" class="btn-circle btn-ghost btn-xs" tooltip-left="logoff" no-wire-navigate link="/logout" />
                         </x-slot:actions>
                     </x-list-item>
 
                     <x-menu-separator />
                 @endif
 
-                <x-menu-item title="Hello" icon="o-sparkles" link="/" />
+                <x-menu-item title="Hello" icon="sparkles" link="/" />
                 
-                <x-menu-sub title="Settings" icon="o-cog-6-tooth">
-                    <x-menu-item title="Wifi" icon="o-wifi" link="####" />
-                    <x-menu-item title="Archives" icon="o-archive-box" link="####" />
+                <x-menu-sub title="Settings" icon="cog-6-tooth">
+                    <x-menu-item title="Wifi" icon="wifi" link="####" />
+                    <x-menu-item title="Archives" icon="archive-box" link="####" />
                 </x-menu-sub>
             </x-menu>
         </x-slot:sidebar>
