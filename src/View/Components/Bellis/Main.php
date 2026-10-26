@@ -28,7 +28,7 @@ class Main extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-                 <main @class(["w-full mx-auto", "max-w-screen-2xl" => !$fullWidth])>
+                 <main {{ $attributes->merge(['class' => 'w-full mx-auto'. ($fullWidth ? '' : 'max-w-screen-2xl')]) }}>
                     <div @class([
                         "drawer lg:drawer-open",
                         "drawer-end" => $sidebar?->attributes['right'],
