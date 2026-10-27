@@ -9,7 +9,7 @@ use Illuminate\View\Component;
 /**
  * This component allows you to swap between two states (true / false) using two elements with animations.
  *
- * @property ?string $id A unique identifier for the button.
+ * @property ?string $id A unique identifier.
  * @property ?string $true The text content of the true state.
  * @property ?string $false The text content of the false state.
  * @property ?string $trueIcon The icon content of true state.

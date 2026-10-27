@@ -9,7 +9,7 @@ use Illuminate\View\Component;
 /**
  * Dropdowns plays nice with the Menu component. Under the hood It uses the Alpine's anchor plugin to control the position.
  *
- * @property ?string $id A unique identifier for the button.
+ * @property ?string $id A unique identifier.
  * @property ?string $label The text content of the button.
  * @property ?string $icon The icon that should be shown on the left side. [default=chevron-down]
  * @property bool $end If the dropdown should be aligned to the end. [default=false]

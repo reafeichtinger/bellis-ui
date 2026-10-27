@@ -6,6 +6,12 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * You can group multiple Collapse components by wrapping it with an Accordion component.
+ *
+ * @property ?string $id A unique identifier.
+ * @property bool $noJoin If enabled each collapse has it's own rounded corners. [default=false]
+ */
 class Accordion extends Component
 {
     public string $uuid;

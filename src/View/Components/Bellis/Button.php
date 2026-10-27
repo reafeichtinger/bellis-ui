@@ -9,7 +9,7 @@ use Illuminate\View\Component;
 /**
  * A versatile button component containing icons, loading-states, badges, tooltips and more.
  *
- * @property ?string $id A unique identifier for the button.
+ * @property ?string $id A unique identifier.
  * @property ?string $label The text content of the button.
  * @property ?string $icon The icon that should be shown on the left side.
  * @property ?string $iconRight The icon that should be shown on the right side.
