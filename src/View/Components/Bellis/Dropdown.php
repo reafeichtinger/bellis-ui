@@ -17,6 +17,8 @@ use Illuminate\View\Component;
  * @property bool $noXAnchor If the dropdown should not contain an alpineJS anchor. [default=false]
  * @property bool $scroll If the dropdown can be scrolled. [default=false]
  * @property ?string $maxHeight The maximum height of the dropdown. [default=max-h-96]
+ *
+ * @slot  ?string  $trigger  Overwrite the button that opens the dropdown with custom html.
  */
 class Dropdown extends Component
 {
