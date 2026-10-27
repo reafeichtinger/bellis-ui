@@ -7,7 +7,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 /**
- * A versatile button component.
+ * A versatile button component containing icons, loading-states, badges, tooltips and more.
  *
  * @property ?string $id A unique identifier for the button.
  * @property ?string $label The text content of the button.
@@ -16,9 +16,9 @@ use Illuminate\View\Component;
  * @property ?string $iconClass The class that should be applied to the icon (both sides).
  * @property ?string $spinner If a spinner should be shown while loading or the target function.
  * @property ?string $link The link of the button. Changes to <a> tag if given.
- * @property ?bool $external If the $link is an external website or not. [default=false]
- * @property ?bool $noWireNavigate Don't use the wire:navigate directive. [default=false]
- * @property ?bool $responsive If true the label will only been shown on lg: or bigger screens. [default=false]
+ * @property bool $external If the $link is an external website or not. [default=false]
+ * @property bool $noWireNavigate Don't use the wire:navigate directive. [default=false]
+ * @property bool $responsive If true the label will only been shown on lg: or bigger screens. [default=false]
  * @property ?string $badge The badge that should be shown at the end of the button.
  * @property ?string $badgeClass The class that should be applied to the badge.
  * @property ?string $tooltip The tooltip on top of the button.
@@ -39,9 +39,9 @@ class Button extends Component
         public ?string $iconClass = null,
         public ?string $spinner = null,
         public ?string $link = null,
-        public ?bool $external = false,
-        public ?bool $noWireNavigate = false,
-        public ?bool $responsive = false,
+        public bool $external = false,
+        public bool $noWireNavigate = false,
+        public bool $responsive = false,
         public ?string $badge = null,
         public ?string $badgeClass = null,
         public ?string $tooltip = null,
@@ -94,19 +94,19 @@ class Button extends Component
                     @endif
                 >
 
-                    <!-- SPINNER LEFT -->
+                    {{-- SPINNER LEFT --}}
                     @if($spinner && !$iconRight)
                         <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner w-5 h-5"></span>
                     @endif
 
-                    <!-- ICON -->
+                    {{-- ICON --}}
                     @if($icon)
                         <span class="block" @if($spinner) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
                             <c-icon :name="$icon" @class($iconClass) />
                         </span>
                     @endif
 
-                    <!-- LABEL / SLOT -->
+                    {{-- LABEL / SLOT --}}
                     @if($label)
                         <span @class(["hidden lg:block" => $responsive ])>
                             {{ $label }}
@@ -118,14 +118,14 @@ class Button extends Component
                         {{ $slot }}
                     @endif
 
-                    <!-- ICON RIGHT -->
+                    {{-- ICON RIGHT --}}
                     @if($iconRight)
                         <span class="block" @if($spinner) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
                             <c-icon :name="$iconRight" @class($iconClass) />
                         </span>
                     @endif
 
-                    <!-- SPINNER RIGHT -->
+                    {{-- SPINNER RIGHT --}}
                     @if($spinner && $iconRight)
                         <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner w-5 h-5"></span>
                     @endif
