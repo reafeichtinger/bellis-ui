@@ -7,8 +7,14 @@ use Illuminate\View\Component;
 use Illuminate\View\View;
 
 /**
- * Inspired by Penguin UI.
- * Thank you.
+ * An image carousel inspired by penguin UI.
+ *
+ * @property array $slides The image urls contained in the carousel.
+ * @property ?string $id A unique identifier.
+ * @property bool $withoutIndicators If the dot indicators should be hidden or not. [default=false]
+ * @property bool $withoutArrows If the arrow buttons should be hidden or not. [default=false]
+ * @property bool $autoplay If the images should automatically loop. [default=false]
+ * @property ?int $interval How long (ms) to show each image for when $autoplay is enabled. [default=2000]
  */
 class Carousel extends Component
 {
@@ -30,7 +36,7 @@ class Carousel extends Component
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
+        return <<<'BLADE'
             <div x-data="{
                 slides: @js($slides),
                 withoutIndicators: {{ json_encode($withoutIndicators) }},
@@ -75,28 +81,28 @@ class Carousel extends Component
             }" class="relative w-full overflow-hidden">
 
                 @if(!$withoutArrows)
-                    <!-- previous button -->
+                    {{-- Previous button --}}
                     <c-button
                         icon="chevron-left"
                         aria-label="Previous image"
-                        @click="previous()"
-                        class="absolute cursor-pointer left-5 top-1/2 z-[2] btn-circle btn-sm"
+                        x-on:click="previous()"
+                        class="absolute cursor-pointer left-5 top-1/2 z-10 btn-circle btn-sm"
                     />
-                    <!-- next button -->
+                    {{-- Next button --}}
                     <c-button
                         icon="chevron-right"
                         aria-label="Next image"
-                        @click="next()"
-                        class="absolute cursor-pointer right-5 top-1/2 z-[2] btn-circle btn-sm"
+                        x-on:click="next()"
+                        class="absolute cursor-pointer right-5 top-1/2 z-10 btn-circle btn-sm"
                     />
                 @endif
 
-                <!-- slides -->
+                {{-- Slides --}}
                 <div
-                     @touchstart="handleTouchStart($event)" @touchmove="handleTouchMove($event)" @touchend="handleTouchEnd()"
+                     x-on:touchstart="handleTouchStart($event)" x-on:touchmove="handleTouchMove($event)" x-on:touchend="handleTouchEnd()"
                     {{ $attributes->class(["relative h-64 w-full rounded-box overflow-hidden"]) }}
                 >
-                    <!-- Slot content -->
+                    {{-- Slot content --}}
                     @foreach($slides as $index => $slide)
                         <div
                             x-cloak
@@ -104,15 +110,15 @@ class Carousel extends Component
                             x-transition.opacity.duration.500ms
                             @class(["absolute inset-0", "cursor-pointer" => data_get($slide, 'url') ])
                             @if(data_get($slide, 'url'))
-                                @click="window.location = '{{ data_get($slide, 'url') }}'"
+                                x-on:click="window.location = '{{ data_get($slide, 'url') }}'"
                             @endif
                         >
-                            <!-- Custom content -->
+                            {{-- Custom content --}}
                             @if($content)
-                                <div class="absolute inset-0 z-[1]">
+                                <div class="absolute inset-0 z-1">
                                      {{ $content($slide) }}
                                 </div>
-                            <!-- Default content -->
+                            {{-- Default content --}}
                             @else
                                   <div
                                       @class([
@@ -120,20 +126,20 @@ class Carousel extends Component
                                            "bg-gradient-to-t from-slate-900/85" => data_get($slide, 'urlText') || data_get($slide, 'title') || data_get($slide, 'description')
                                       ])
                                 >
-                                    <!-- Title -->
+                                    {{-- Title --}}
                                     <h3 class="w-full text-2xl lg:text-3xl font-bold text-white">{{ data_get($slide, 'title') }}</h3>
 
-                                    <!-- Description -->
+                                    {{-- Description --}}
                                     <div class="w-full text-sm text-white mb-5">{{ data_get($slide, 'description') }}</div>
 
-                                    <!-- Button-->
+                                    {{-- Button--}}
                                     @if(data_get($slide, 'urlText'))
                                         <a href="{{ data_get($slide, 'url') }}" class="btn btn-sm btn-outline text-white border-white hover:bg-transparent my-3 hover:scale-105">{{ data_get($slide, 'urlText') }}</a>
                                     @endif
                                 </div>
                             @endif
 
-                            <!-- Image -->
+                            {{-- Image --}}
                             <img
                                 class="w-full h-full inset-0 object-cover"
                                 src="{{ data_get($slide, 'image') }}"
@@ -144,20 +150,21 @@ class Carousel extends Component
                         </div>
                     @endforeach
                 </div>
-                <!-- indicators -->
+
+                {{-- Indicators --}}
                 @if(! $withoutIndicators)
-                    <div class="absolute rounded-xl bottom-3 md:bottom-5 left-1/2 z-[2] flex -translate-x-1/2 gap-4 md:gap-5 bg-base-300 px-1.5 py-1 md:px-2" role="group" aria-label="slides" >
+                    <div class="absolute rounded-xl bottom-3 md:bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-4 md:gap-5 bg-base-300 px-1.5 py-1 md:px-2" role="group" aria-label="slides" >
                         <template x-for="(slide, index) in slides">
                             <button
                                 class="size-2.5 cursor-pointer rounded-full transition hover:scale-125"
                                 :aria-label="'Image ' + (index+1)"
-                                @click="currentSlideIndex = index + 1"
+                                x-on:click="currentSlideIndex = index + 1"
                                 :class="[currentSlideIndex === index + 1 ? 'bg-base-content' : 'bg-base-content/30']">
                             </button>
                         </template>
                     </div>
                 @endif
             </div>
-        HTML;
+        BLADE;
     }
 }
