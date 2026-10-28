@@ -6,6 +6,21 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * A card for quickly showing data or providing interaction.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $title The title the card.
+ * @property ?string $subtitle The subtitle the card.
+ * @property bool $separator If a separator should be shown. [default=false]
+ * @property ?string $progressIndicator If the separator should also act as a progress-indicator.
+ * @property bool $shadow If the card should have a shadow. [default=false]
+ * @property ?string $bodyClass The class to apply to the cards body.
+ *
+ * @slot  mixed  $menu  Shown to the right of the title.
+ * @slot  mixed  $actions  Shown at the bottom of the card.
+ * @slot  mixed  $figure  Shown at the top of the card.
+ */
 class Card extends Component
 {
     public string $uuid;
@@ -17,12 +32,12 @@ class Card extends Component
         public ?bool $separator = false,
         public ?bool $shadow = false,
         public ?string $progressIndicator = null,
+        public ?string $bodyClass = null,
 
         // Slots
         public mixed $menu = null,
         public mixed $actions = null,
         public mixed $figure = null,
-        public ?string $bodyClass = 'null'
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -38,12 +53,12 @@ class Card extends Component
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
+        return <<<'BLADE'
                 <div
                     {{
                         $attributes
                             ->merge(['wire:key' => $uuid ])
-                            ->class(['card bg-base-100 p-5', 'shadow-xs' => $shadow])
+                            ->class(['card bg-base-100 p-5', 'shadow' => $shadow])
                     }}
                 >
                     @if($figure)
@@ -55,7 +70,7 @@ class Card extends Component
                     @if($title || $subtitle)
                         <div class="pb-5">
                             <div class="flex gap-3 justify-between items-center w-full">
-                                <div class="grow-1">
+                                <div class="grow">
                                     @if($title)
                                         <div @class(["text-xl font-bold", is_string($title) ? '' : $title?->attributes->get('class') ]) >
                                             {{ $title }}
@@ -74,7 +89,7 @@ class Card extends Component
                             </div>
 
                             @if($separator)
-                                <hr class="mt-3 border-t-[length:var(--border)] border-base-content/10" />
+                                <hr class="mt-3 border-t-(length:--border) border-base-content/10" />
 
                                 @if($progressIndicator)
                                     <div class="h-0.5 -mt-4 mb-4">
@@ -97,7 +112,7 @@ class Card extends Component
 
                     @if($actions)
                         @if($separator)
-                            <hr class="mt-5 border-t-[length:var(--border)] border-base-content/10" />
+                            <hr class="mt-5 border-t-(length:--border) border-base-content/10" />
                         @else
                             <div></div>
                         @endif
@@ -107,6 +122,6 @@ class Card extends Component
                         </div>
                     @endif
                 </div>
-            HTML;
+            BLADE;
     }
 }

@@ -27,9 +27,11 @@ class Accordion extends Component
     {
         return <<<'BLADE'
                 <div
-                    x-data="{ model: @entangle($attributes->wire('model')) }"
-                    {{ $attributes->whereDoesntStartWith('wire:model')->merge(['class' => ($noJoin ? '' : 'join join-vertical w-full')]) }}
-                    wire:key="accordion-{{ $uuid }}"
+                    x-data="{ model: $wire.entangle($attributes->wire('model')) }"
+                    {{ $attributes->whereDoesntStartWith('wire:model')->merge([
+                        'id' => $uuid,
+                        'class' => ($noJoin ? '' : 'join join-vertical w-full')
+                    ]) }}
                 >
                         {{ $slot }}
                 </div>

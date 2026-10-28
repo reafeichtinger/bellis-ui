@@ -6,33 +6,31 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * A circular image, usually used to show profile pictures.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $image The URL of the avatar image.
+ * @property ?string $alt The HTML `alt` attribute
+ * @property ?string $placeholder The placeholder of the avatar.
+ * @property ?string $title The title text displayed beside the avatar.
+ *
+ * @slot  ?string  $title  The title text displayed beside the avatar.
+ * @slot  ?string  $subtitle  The subtitle text displayed beside the avatar.
+ */
 class Avatar extends Component
 {
     public string $uuid;
 
-    /**
-     * @param  ?string  $image  The URL of the avatar image.
-     * @param  ?string  $alt  The HTML `alt` attribute
-     * @param  ?string  $placeholder  The placeholder of the avatar.
-     * @param  ?string  $title  The title text displayed beside the avatar.
-     *
-     * @slot  ?string  $title  The title text displayed beside the avatar.
-     *
-     * @param  ?string  $subtitle  The subtitle text displayed beside the avatar.
-     *
-     * @slot  ?string  $subtitle The subtitle text displayed beside the avatar.
-     */
     public function __construct(
         public ?string $id = null,
-        public ?string $image = '',
-        public ?string $alt = '',
-        public ?string $placeholder = '',
+        public ?string $image = null,
+        public ?string $alt = null,
+        public ?string $placeholder = null,
         public ?string $fallbackImage = null,
-
         // Slots
         public ?string $title = null,
         public ?string $subtitle = null
-
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -44,7 +42,7 @@ class Avatar extends Component
                 <div class="avatar @if(empty($image)) avatar-placeholder @endif">
                     <div {{ $attributes->class(["w-7 rounded-full", "bg-neutral text-neutral-content" => empty($image)]) }}>
                         @if(empty($image))
-                            <span class="text-xs" alt="{{ $alt }}">{{ $placeholder }}</span>
+                            <span class="text-xs font-bold" alt="{{ $alt }}">{{ $placeholder }}</span>
                         @else
                             <img src="{{ $image }}" alt="{{ $alt }}" @if($fallbackImage) onerror="this.src='{{ $fallbackImage }}'" @endif />
                         @endif
@@ -65,6 +63,6 @@ class Avatar extends Component
                 </div>
                 @endif
             </div>
-            BLADE;
+        BLADE;
     }
 }

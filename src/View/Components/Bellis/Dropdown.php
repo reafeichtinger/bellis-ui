@@ -54,13 +54,13 @@ class Dropdown extends Component
                     'dropdown-bottom' => $noXAnchor,
                 ])
             >
-                {{-- CUSTOM TRIGGER --}}
+                {{-- Custom trigger --}}
                 @if($trigger)
                     <summary x-ref="button" @click.prevent="open = !open" {{ $trigger->attributes->class(['list-none']) }}>
                         {{ $trigger }}
                     </summary>
                 @else
-                    {{-- DEFAULT TRIGGER --}}
+                    {{-- Default trigger --}}
                     <summary x-ref="button" @click.prevent="open = !open" {{ $attributes->class(["btn"]) }}>
                         {{ $label }}
                         <c-icon :name="$icon" />
