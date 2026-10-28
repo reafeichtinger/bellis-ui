@@ -6,6 +6,15 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * This component can be used for showing and hiding content.
+ *
+ * @property ?string $id A unique identifier.
+ * @property bool $name When used inside of an Accordion this will define the select value.
+ * @property bool $withoutArrows If the arrow buttons should be hidden or not. [default=false]
+ * @property bool $autoplay If the images should automatically loop. [default=false]
+ * @property ?int $interval How long (ms) to show each image for when $autoplay is enabled. [default=2000]
+ */
 class Collapse extends Component
 {
     public string $uuid;
@@ -37,7 +46,7 @@ class Collapse extends Component
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
+        return <<<'BLADE'
                 @aware(['noJoin' => null])
 
                 <div
@@ -49,10 +58,9 @@ class Collapse extends Component
                             'collapse-plus' => $collapsePlusMinus && !$noIcon,
                         ])->except(['open'])
                     }}
-
                     wire:key="collapse-{{ $uuid }}"
                 >
-                        <!-- Detects if it is inside an accordion.  -->
+                        {{-- Detects if it is inside an accordion.  --}}
                         @if(isset($noJoin))
                             <input id="radio-{{ $uuid }}" type="radio" value="{{ $name }}" x-model="model" />
                         @else
@@ -60,16 +68,16 @@ class Collapse extends Component
                         @endif
 
                         <div
-                            {{ $heading->attributes->merge(["class" => "collapse-title font-semibold"]) }}
+                            {{ is_string($heading) ? 'class=collapse-title font-semibold' : $heading->attributes->merge(["class" => "collapse-title font-semibold"]) }}
 
                             @if(isset($noJoin))
                                 :class="model == '{{ $name }}' && 'z-10'"
-                                @click="if (model == '{{ $name }}') model = null"
+                                x-on:click="if (model == '{{ $name }}') model = null"
                             @endif
                         >
                             {{ $heading }}
                         </div>
-                        <div {{ $content->attributes->merge(["class" => "collapse-content"]) }} wire:key="content-{{ $uuid }}">
+                        <div {{ is_string($content) ? 'class=collapse-content' :  $content->attributes->merge(["class" => "collapse-content"]) }} wire:key="content-{{ $uuid }}">
                             @if($separator)
                                 <hr class="mb-3 border-t-(length:--border) border-base-content/15" />
 
@@ -89,6 +97,6 @@ class Collapse extends Component
                             {{ $content }}
                         </div>
                 </div>
-            HTML;
+            BLADE;
     }
 }

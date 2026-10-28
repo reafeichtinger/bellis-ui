@@ -5,6 +5,7 @@ namespace Bellis\View\Components\Bellis;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Livewire\WireDirective;
 
 /**
  * You can group multiple Collapse components by wrapping it with an Accordion component.
@@ -23,11 +24,16 @@ class Accordion extends Component
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
+    public function entangle(?WireDirective $model = null): string
+    {
+        return "\$wire.entangle('{$model->value}')" . (str_contains($model->directive, 'live') ? '.live' : '');
+    }
+
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
                 <div
-                    x-data="{ model: $wire.entangle($attributes->wire('model')) }"
+                    x-data="{ model: {{ $entangle($attributes->wire('model')) }} }"
                     {{ $attributes->whereDoesntStartWith('wire:model')->merge([
                         'id' => $uuid,
                         'class' => ($noJoin ? '' : 'join join-vertical w-full')
