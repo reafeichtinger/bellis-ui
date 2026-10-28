@@ -322,7 +322,7 @@ class Choices extends Component
                                                     </div>
                                                 @else
                                                     <template x-for="(option, index) in selectedOptions" :key="index">
-                                                        <span class="bellis-choices-element cursor-pointer badge badge-soft m-0.5 !inline-block !h-auto">
+                                                        <span class="bellis-choices-element cursor-pointer badge badge-soft m-0.5 inline-block! h-auto!">
                                                             {{-- SELECTION SLOT --}}
                                                             @if($selection)
                                                                 <span x-html="document.getElementById('selection-{{ $uuid . '-\' + option.'. $optionValue }}).innerHTML"></span>
@@ -349,7 +349,7 @@ class Choices extends Component
                                                 @input="focus(); resize();"
                                                 @keydown.arrow-down.prevent="focus()"
                                                 :required="isRequired && isSelectionEmpty"
-                                                class="w-1 !inline-block outline-hidden"
+                                                class="w-1 inline-block! outline-hidden"
 
                                                 {{ $attributes->whereStartsWith('@') }}
 
@@ -413,7 +413,7 @@ class Choices extends Component
                         <div x-cloak x-show="focused" class="relative" wire:key="options-list-main-{{ $uuid }}">
                             <div
                                 wire:key="options-list-{{ $uuid }}"
-                                class="{{ $height }} w-full absolute z-10 shadow-xl bg-base-100 border border-base-content/10 rounded-lg cursor-pointer overflow-y-auto"
+                                class="{{ $height }} w-full absolute z-10 shadow-xl bg-base-100 border border-base-content/15 rounded-lg cursor-pointer overflow-y-auto"
                                 x-anchor.bottom-start="$refs.container"
                             >
 
@@ -426,7 +426,7 @@ class Choices extends Component
                                @if($allowAll)
                                    <div
                                         wire:key="allow-all-{{ rand() }}"
-                                        class="font-bold   border border-s-4 border-s-base-content/10 border-base-200 hover:bg-base-200"
+                                        class="font-bold border border-s-4 border-s-base-content/15 border-base-200 hover:bg-base-200"
                                    >
                                         <div x-show="!isAllSelected" @click="selectAll()" class="p-3 underline decoration-wavy decoration-info">{{ $allowAllText }}</div>
                                         <div x-show="isAllSelected" @click="reset()" class="p-3 underline decoration-wavy decoration-error">{{ $removeAllText }}</div>
@@ -448,7 +448,7 @@ class Choices extends Component
                                         @click="toggle({{ $getOptionValue($option) }}, true)"
                                         @keydown.enter="toggle({{ $getOptionValue($option) }}, true)"
                                         :class="isActive({{ $getOptionValue($option) }}) && 'border-s-4 border-s-base-content'"
-                                        class="border-s-4 border-base-content/10 focus:bg-base-200 focus:outline-none"
+                                        class="border-s-4 border-base-content/15 focus:bg-base-200 focus:outline-none"
                                         tabindex="0"
                                     >
                                         {{-- ITEM SLOT --}}

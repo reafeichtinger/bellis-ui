@@ -43,7 +43,7 @@ class Collapse extends Component
                 <div
                     {{
                         $attributes->class([
-                            'collapse border-[length:var(--border)] border-base-content/10',
+                            'collapse border-[length:var(--border)] border-base-content/15',
                             'join-item' => !$noJoin,
                             'collapse-arrow' => !$collapsePlusMinus && !$noIcon,
                             'collapse-plus' => $collapsePlusMinus && !$noIcon,
@@ -71,7 +71,7 @@ class Collapse extends Component
                         </div>
                         <div {{ $content->attributes->merge(["class" => "collapse-content"]) }} wire:key="content-{{ $uuid }}">
                             @if($separator)
-                                <hr class="mb-3 border-t-[length:var(--border)] border-base-content/10" />
+                                <hr class="mb-3 border-t-(length:--border) border-base-content/15" />
 
                                 @if($progressIndicator)
                                     <div class="h-0.5 -mt-6.5 mb-6.5">

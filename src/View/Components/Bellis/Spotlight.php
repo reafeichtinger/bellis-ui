@@ -157,8 +157,8 @@ class Spotlight extends Component
                             </div>
 
                             <!-- PROGRESS  -->
-                            <div class="h-[1px]">
-                                <progress class="progress hidden h-[1px]" :class="elapsed > elapsedMax && '!h-[2px] !block'"></progress>
+                            <div class="h-px">
+                                <progress class="progress hidden h-px" :class="elapsed > elapsedMax && 'h-0.5! block!'"></progress>
                             </div>
 
                             <!-- SLOT -->
@@ -168,7 +168,7 @@ class Spotlight extends Component
 
                             <!-- NO RESULTS -->
                             <template x-if="searchedWithNoResults && value != ''">
-                                <div class="text-base-content/50 p-3 border-t-[length:var(--border)] border-t-base-content/10 bellis-spotlight-element">{{ $noResultsText }}</div>
+                                <div class="text-base-content/50 p-3 border-t-(length:--border) border-t-base-content/15 bellis-spotlight-element">{{ $noResultsText }}</div>
                             </template>
 
                             <!-- RESULTS  -->
@@ -176,7 +176,7 @@ class Spotlight extends Component
                                 <template x-for="(item, index) in results" :key="index">
                                     <!-- ITEM -->
                                     <a x-bind:href="item.link" class="bellis-spotlight-element" @if(!$noWireNavigate) wire:navigate @endif tabindex="0">
-                                        <div class="p-3 hover:bg-base-200 border-t-[length:var(--border)] border-t-base-content/10" >
+                                        <div class="p-3 hover:bg-base-200 border-t-(length:--border) border-t-base-content/15" >
                                             <div class="flex gap-3 items-center">
                                                 <!-- ICON -->
                                                 <template x-if="item.icon">

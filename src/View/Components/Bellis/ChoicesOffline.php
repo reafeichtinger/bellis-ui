@@ -419,7 +419,7 @@ class ChoicesOffline extends Component
                         <div x-cloak x-show="focused" class="relative" wire:key="options-list-main-{{ $uuid }}" >
                                 <div
                                     wire:key="options-list-{{ $uuid }}"
-                                    class="{{ $height }} w-full absolute z-10 shadow-xl bg-base-100 border border-base-content/10 rounded-lg cursor-pointer overflow-y-auto"
+                                    class="{{ $height }} w-full absolute z-10 shadow-xl bg-base-100 border border-base-content/15 rounded-lg cursor-pointer overflow-y-auto"
                                     x-anchor.bottom-start="$refs.container"
                                 >
 
@@ -452,7 +452,7 @@ class ChoicesOffline extends Component
                                                 @keydown.enter="toggle({{ $getOptionValue($option) }}, true)"
                                                 :class="isActive({{ $getOptionValue($option) }}) && 'border-s-4 border-s-base-content'"
                                                 search-value="{{ data_get($option, $optionLabel) }}"
-                                                class="border-s-4 border-base-content/10 focus:bg-base-200 focus:outline-none"
+                                                class="border-s-4 border-base-content/15 focus:bg-base-200 focus:outline-none"
                                                 tabindex="0"
                                             >
                                                 {{-- ITEM SLOT --}}

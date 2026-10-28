@@ -21,9 +21,9 @@ class Nav extends Component
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
-                    <div {{ $attributes->class(["bg-base-100 border-base-content/10 border-b-[length:var(--border)]", "sticky top-0 z-10" => $sticky]) }}>
-                        <div @class(["flex items-center px-6 py-3",  "max-w-screen-2xl mx-auto" => !$fullWidth])>
+        return <<<'BLADE'
+                    <div {{ $attributes->class(["bg-base-100 border-base-content/15 border-b-[length:var(--border)]", "sticky top-0 z-10" => $sticky]) }}>
+                        <div @class(["flex items-center p-3",  "max-w-screen-2xl mx-auto" => !$fullWidth])>
                             <div {{ $brand?->attributes->class(["flex-1 flex items-center"]) }}>
                                 {{ $brand }}
                             </div>
@@ -32,6 +32,6 @@ class Nav extends Component
                             </div>
                         </div>
                     </div>
-                HTML;
+                BLADE;
     }
 }

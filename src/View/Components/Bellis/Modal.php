@@ -34,7 +34,7 @@ class Modal extends Component
                     @else
                         x-data="{open: @entangle($attributes->wire('model')).live }"
                         x-init="$watch('open', value => { if (!value){ $dispatch('close') }else{ $dispatch('open') } })"
-                        :class="{'modal-open !animate-none': open}"
+                        :class="{'modal-open animate-none!': open}"
                         :open="open"
                         @if(!$persistent)
                             @keydown.escape.window = "$wire.{{ $attributes->wire('model')->value() }} = false"
@@ -49,15 +49,15 @@ class Modal extends Component
                         @if(!$persistent)
                             <form method="dialog" tabindex="-1">
                                 @if ($id)
-                                    <c-button class="btn-circle btn-sm btn-ghost absolute end-2 top-2 z-[999]" icon="x" type="submit" tabindex="-1" />
+                                    <c-button class="btn-circle btn-sm btn-ghost absolute end-2 top-2 z-999" icon="x" type="submit" tabindex="-1" />
                                 @else
-                                    <c-button class="btn-circle btn-sm btn-ghost absolute end-2 top-2 z-[999]" icon="x" @click="$wire.{{ $attributes->wire('model')->value() }} = false" tabindex="-1" />
+                                    <c-button class="btn-circle btn-sm btn-ghost absolute end-2 top-2 z-999" icon="x" @click="$wire.{{ $attributes->wire('model')->value() }} = false" tabindex="-1" />
                                 @endif
                             </form>
                         @endif
 
                         @if($title)
-                            <c-header :title="$title" :subtitle="$subtitle" size="text-xl" :separator="$separator" class="!mb-5" />
+                            <c-header :title="$title" :subtitle="$subtitle" size="text-xl" :separator="$separator" class="mb-5!" />
                         @endif
 
                         <div>
@@ -65,7 +65,7 @@ class Modal extends Component
                         </div>
 
                         @if($separator && $actions)
-                            <hr class="border-t-[length:var(--border)] border-base-content/10 mt-5" />
+                            <hr class="border-t-(length:--border) border-base-content/15 mt-5" />
                         @endif
 
                         @if($actions)

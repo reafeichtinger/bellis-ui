@@ -46,7 +46,7 @@ class Header extends Component
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
+        return <<<'BLADE'
                 <div id="{{ $anchor }}" {{ $attributes->class(["bellis-header-anchor" => $withAnchor]) }}>
                     <div class="flex flex-wrap gap-5 justify-between items-center">
                         <div>
@@ -89,12 +89,12 @@ class Header extends Component
                     </div>
 
                     @if($separator)
-                        <hr class="border-t-[length:var(--border)] border-base-content/10 mt-3" />
+                        <hr class="border-t-(length:--border) border-base-content/15 mt-3" />
 
                         @if($progressIndicator)
                             <div class="h-0.5 -mt-4 mb-4">
                                 <progress
-                                    class="progress {{ $progressIndicatorClass }} w-full h-[var(--border)]"
+                                    class="progress {{ $progressIndicatorClass }} w-full h-(--border)"
                                     wire:loading
 
                                     @if($progressTarget())
@@ -104,6 +104,6 @@ class Header extends Component
                         @endif
                     @endif
                 </div>
-                HTML;
+                BLADE;
     }
 }

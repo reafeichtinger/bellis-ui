@@ -13,6 +13,7 @@ class MockupBrowser extends Component
     public function __construct(
         public ?string $id = null,
         public ?string $url = null,
+        public ?string $toolbarClass = null,
         public ?string $containerClass = null,
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
@@ -21,8 +22,8 @@ class MockupBrowser extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div @class(["mockup-browser border border-base-300 w-full", $containerClass])>
-                <div class="mockup-browser-toolbar">
+            <div @class(["mockup-browser border-(length:--border) border-base-300 w-full", $containerClass])>
+                <div @class(['mockup-browser-toolbar', $toolbarClass])>
                     @if ($url && is_string($url))
                         <div class="input">{{ $url }}</div>
                     @elseif($url)

@@ -52,7 +52,7 @@ class Tab extends Component
                         </div>
                         <div
                             x-show="selected == '{{ $name }}'"
-                            {{ $attributes->class(["tab-content py-5 px-3 border-t-base-content/10 block rounded-none", $contentClass]) }}
+                            {{ $attributes->class(["tab-content py-5 px-3 border-t-base-content/15 block rounded-none", $contentClass]) }}
                          >
                             {{ $slot }}
                         </div>

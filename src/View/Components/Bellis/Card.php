@@ -89,7 +89,7 @@ class Card extends Component
                             </div>
 
                             @if($separator)
-                                <hr class="mt-3 border-t-(length:--border) border-base-content/10" />
+                                <hr class="mt-3 border-t-(length:--border) border-base-content/15" />
 
                                 @if($progressIndicator)
                                     <div class="h-0.5 -mt-4 mb-4">
@@ -112,7 +112,7 @@ class Card extends Component
 
                     @if($actions)
                         @if($separator)
-                            <hr class="mt-5 border-t-(length:--border) border-base-content/10" />
+                            <hr class="mt-5 border-t-(length:--border) border-base-content/15" />
                         @else
                             <div></div>
                         @endif
