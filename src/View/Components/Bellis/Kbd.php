@@ -6,25 +6,33 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * A component to show keyboard shortcuts.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $label The content of the kbd.
+ */
 class Kbd extends Component
 {
     public string $uuid;
 
     public function __construct(
         public ?string $id = null,
+        public ?string $label = null,
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
-                <kbd
-                    wire:key="{{ $uuid }}"
-                    {{ $attributes->merge(["class" => "kbd"]) }}
+        return <<<'BLADE'
+                <kbd {{ $attributes->merge([
+                        'id' => $uuid,
+                        "class" => "kbd"
+                    ]) }}
                 >
-                    {{ $slot }}
+                    {{ $label ?? $slot }}
                 </kbd>
-            HTML;
+            BLADE;
     }
 }
