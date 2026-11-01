@@ -8,7 +8,7 @@ use Illuminate\View\Component;
 use Livewire\WireDirective;
 
 /**
- * The container for steps.
+ * The container for horizontal steps.
  *
  * @property ?string $id A unique identifier.
  * @property ?string $stepClass The class to apply to the step. [default="step-neutral"]
