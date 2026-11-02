@@ -7,103 +7,102 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
+/**
+ * A flexible header component using semantic tags.
+ *
+ * @property ?string $title The title of the header.
+ * @property ?string $titleClass The class to apply to the title.
+ * @property ?string $subtitle The subtitle of the header.
+ * @property ?string $subtitleClass The class to apply to the subtitle.
+ * @property ?string $containerClass The class to apply to the outer container.
+ * @property null|bool|string $anchor If bool use title as link, otherwise use this as link. No link if null.
+ * @property ?string $level The header level to use. This is the html tag name.
+ * @property bool $divider If a divider should be shown below the header.
+ * @property ?string $dividerClass The class to apply to the divider.
+ * @property null|bool|string $progress If a progress bar should be shown on load or the target.
+ * @property ?string $progressClass The class to apply to the progress bar.
+ * @property ?string $icon The icon that is rendered in front of the header.
+ * @property ?string $iconClass The class to apply to the icon.
+ *
+ * @slot mixed $end This slot is rendered at the end of the header row before the divider.
+ */
 class Header extends Component
 {
-    public string $anchor = '';
-    public string $titleTag = 'div';
-
     public function __construct(
         public ?string $title = null,
+        public ?string $titleClass = null,
         public ?string $subtitle = null,
-        public ?bool $separator = false,
-        public ?string $progressIndicator = null,
-        public string $progressIndicatorClass = 'progress-primary',
-        public ?bool $withAnchor = false,
-        public ?string $size = 'text-2xl',
-        public ?string $weight = 'font-extrabold',
+        public ?string $subtitleClass = null,
+        public ?string $containerClass = null,
+        public null|bool|string $anchor = false,
         public ?string $level = null,
-
+        public ?bool $divider = false,
+        public ?string $dividerClass = null,
+        public null|bool|string $progress = null,
+        public ?string $progressClass = null,
         // Icon
         public ?string $icon = null,
         public ?string $iconClass = null,
-
         // Slots
-        public mixed $middle = null,
-        public mixed $actions = null,
+        public mixed $end = null,
     ) {
-        $this->anchor = Str::slug($title);
-        $this->titleTag = $level ?? 'div';
+        $this->titleClass = $titleClass ?? 'text-base sm:text-lg font-medium';
+        $this->subtitle = $subtitle;
+        $this->subtitleClass = $subtitleClass ?? 'text-sm text-base-content/65 mt-1';
+        $this->containerClass = $containerClass;
+        $this->anchor = $anchor;
+        $this->level = $level ?? 'div';
+        $this->divider = $divider;
+        $this->dividerClass = $dividerClass;
+        $this->progress = $progress;
+        $this->progressClass = $progressClass ?? 'progress-primary';
+        // Icon
+        $this->icon = $icon;
+        $this->iconClass = $iconClass;
+        // Slots
+        $this->end = $end;
     }
 
-    public function progressTarget(): ?string
+    public function getAnchor(): string
     {
-        if ($this->progressIndicator == 1) {
-            return $this->attributes->whereStartsWith('progress-indicator')->first();
-        }
-
-        return $this->progressIndicator;
+        return $this->anchor === true ? Str::slug($this->title) : ($this->anchor ?? $this->attributes->get('id'));
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-                <div id="{{ $anchor }}" {{ $attributes->class(["bellis-header-anchor" => $withAnchor]) }}>
-                    <div class="flex flex-wrap gap-5 justify-between items-center">
-                        <div>
-                            {!! "<{$titleTag}" !!} @class(["flex", "items-center", "$size $weight", is_string($title) ? '' : $title?->attributes->get('class') ]) >
-                                @if($withAnchor)
-                                    <a href="#{{ $anchor }}">
-                                @endif
-
-                                @if($icon)
-                                    <c-icon name="{{ $icon }}" class="{{ $iconClass }}" />
-                                @endif
-
-                                <span @class(["ml-2" => $icon])>{{ $title }}</span>
-
-                                @if($withAnchor)
-                                    </a>
-                                @endif
-                            {!! "</{$titleTag}>" !!}
-
-                            @if($subtitle)
-                                <div @class(["text-base-content/50 text-sm mt-1", is_string($subtitle) ? '' : $subtitle?->attributes->get('class') ]) >
-                                    {{ $subtitle }}
-                                </div>
-                            @endif
-                        </div>
-
-                        @if($middle)
-                            <div @class(["flex items-center justify-center gap-3 grow order-last sm:order-none", is_string($middle) ? '' : $middle?->attributes->get('class')])>
-                                <div class="w-full lg:w-auto">
-                                    {{ $middle }}
-                                </div>
-                            </div>
-                        @endif
-
-                        @if($actions)
-                            <div @class(["flex items-center gap-3", is_string($actions) ? '' : $actions?->attributes->get('class') ]) >
-                                {{ $actions }}
+            <div @class([$containerClass])>
+                <div class="flex flex-wrap justify-between">
+                    <div class="flex flex-col">
+                        {!! "<{$level}" !!} {{ $attributes->merge(['id' => $getAnchor(), 'class' => 'flex items-center justify-between']) }}>
+                            @if($anchor) <a href="#{{ $getAnchor() }}" @else <div @endif class="flex items-center gap-2">
+                            @if($icon && is_string($icon)) <c-icon name="{{ $icon }}" @class([$iconClass]) /> @elseif($icon) {{ $icon }} @endif
+                            <span @if(is_string($title)) @class([$titleClass]) @else {{ $title->attributes->merge(['class' => $titleClass]) }} @endif>{{ $title }}</span>
+                            @if($anchor) </a> @else </div> @endif
+                        {!! "</{$level}>" !!}
+                        @if($subtitle)
+                            <div @class([$subtitleClass, is_string($subtitle) ? '' : $subtitle->attributes->get('class') ]) >
+                                {{ $subtitle }}
                             </div>
                         @endif
                     </div>
-
-                    @if($separator)
-                        <hr class="border-t-(length:--border) border-base-content/15 mt-3" />
-
-                        @if($progressIndicator)
-                            <div class="h-0.5 -mt-4 mb-4">
-                                <progress
-                                    class="progress {{ $progressIndicatorClass }} w-full h-(--border)"
-                                    wire:loading
-
-                                    @if($progressTarget())
-                                        wire:target="{{ $progressTarget() }}"
-                                     @endif></progress>
-                            </div>
-                        @endif
+                    @if($end)
+                        <div @class(["flex items-center gap-3 order-last sm:order-auto", is_string($end) ? '' : $end->attributes->get('class') ]) >
+                            {{ $end }}
+                        </div>
                     @endif
                 </div>
-                BLADE;
+                @if ($divider || $progress)
+                    <div class="relative w-full flex flex-col mt-2">
+                        @if($divider) <hr @class(["absolute inset-0 w-full col-span-full inline-flex mbs-0 border-none h-(--border) bg-base-content/15 rounded-(--border)", $dividerClass])/> @endif
+                        @if($progress)
+                            <progress wire:loading @if(is_string($progress)) wire:target="{{ $progress }}" @endif
+                                @class(["progress h-(--border) absolute inset-0 w-full col-span-full inline-flex mbs-0", $progressClass])>
+                            </progress>
+                        @endif
+                    </div>
+                @endif
+            </div>
+        BLADE;
     }
 }

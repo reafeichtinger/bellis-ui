@@ -6,6 +6,19 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * A special input used to select and preview colors.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $label The label for the input.
+ * @property ?string $icon The icon on the left side of the input.
+ * @property ?string $iconRight The icon on the right side of the input.
+ * @property ?string $description A description placed below input.
+ * @property ?string $prefix 
+ * @property ?string $suffix
+ * @property bool $inline If the label should be shown in inline style. [default=false]
+ * @property bool $clearable If a button to clear the value should be shown. [default=false]
+ */
 class Colorpicker extends Component
 {
     public string $uuid;
@@ -15,8 +28,8 @@ class Colorpicker extends Component
         public ?string $label = null,
         public ?string $icon = '',
         public ?string $iconRight = null,
-        public ?string $hint = null,
-        public ?string $hintClass = 'fieldset-label',
+        public ?string $description = null,
+        public ?string $descriptionClass = 'fieldset-label',
         public ?string $prefix = null,
         public ?string $suffix = null,
         public ?bool $inline = false,
@@ -107,7 +120,7 @@ class Colorpicker extends Component
                              {{-- COLOR PICKER --}}
                              <label
                                 x-on:click="$refs.colorpicker.click()"
-                                :class="!$wire.{{ $modelName() }} && 'bg-[repeating-linear-gradient(45deg,_#ddd_0px,_#ddd_1px,_transparent_1px,_transparent_5px)]'"
+                                :class="!$wire.{{ $modelName() }} && 'bg-[repeating-linear-gradient(45deg,#ddd_0px,#ddd_1px,transparent_1px,transparent_5px)]'"
                                 :style="{ backgroundColor: $wire.{{ $modelName() }} }"
                                 @class(["input join-item w-12 p-0", "border border-dashed" => $isReadonly()])
                              >
@@ -177,12 +190,12 @@ class Colorpicker extends Component
                         @endforeach
                     @endif
 
-                    {{-- HINT --}}
-                    @if($hint)
-                        <div class="{{ $hintClass }}" x-classes="fieldset-label">{{ $hint }}</div>
+                    {{-- description --}}
+                    @if($description)
+                        <div class="{{ $descriptionClass }}" x-classes="fieldset-label">{{ $description }}</div>
                     @endif
                 </fieldset>
             </div>
-            BLADE;
+        BLADE;
     }
 }

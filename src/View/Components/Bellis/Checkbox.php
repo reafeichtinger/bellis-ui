@@ -6,6 +6,19 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * A checkbox component, usually used in forms.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $label The label of the checkbox.
+ * @property ?string $description The description of the checkbox.
+ * @property ?string $descriptionClass The class to apply to the description.
+ * @property bool $right If the checkbox should be placed on the right. [default=false]
+ * @property ?string $errorField The field to show validation errors for – wire:model value by default
+ * @property ?string $errorClass The class to apply to the validation errors.
+ * @property bool $omitError If the validation errors should be hidden. [default=false]
+ * @property bool $firstErrorOnly If only the first validation error should be shown. [default=false]
+ */
 class Checkbox extends Component
 {
     public string $uuid;
@@ -13,9 +26,9 @@ class Checkbox extends Component
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
+        public ?string $description = null,
+        public ?string $descriptionClass = 'fieldset-label',
         public ?bool $right = false,
-        public ?string $hint = null,
-        public ?string $hintClass = 'fieldset-label',
 
         // Validations
         public ?string $errorField = null,
@@ -42,20 +55,20 @@ class Checkbox extends Component
             <div>
                 <fieldset class="fieldset">
                     <div class="w-full">
-                        <label @class(["flex gap-3 items-center cursor-pointer", "justify-between" => $right, "!items-start" => $hint])>
+                        <label @class(["flex gap-3 items-center cursor-pointer", "justify-between" => $right, "!items-start" => $description])>
 
-                            {{-- CHECKBOX --}}
+                            {{-- Checkbox --}}
                             <input
                                 id="{{ $uuid }}"
                                 type="checkbox"
                                 {{
                                     $attributes->whereDoesntStartWith("id")
                                         ->class(["order-2" => $right])
-                                        ->merge(["class" => "checkbox"])
+                                        ->merge(["class" => "checkbox checked:checkbox-primary"])
                                  }}
                             />
 
-                            {{-- LABEL --}}
+                            {{-- Label --}}
                              <div @class(["order-1" => $right])>
                                 <div class="text-sm font-medium">
                                     {{ $label }}
@@ -65,15 +78,15 @@ class Checkbox extends Component
                                     @endif
                                 </div>
 
-                                {{-- HINT --}}
-                                @if($hint)
-                                    <div class="{{ $hintClass }}" x-classes="fieldset-label">{{ $hint }}</div>
+                                {{-- Description --}}
+                                @if($description)
+                                    <div class="{{ $descriptionClass }}" x-classes="fieldset-label">{{ $description }}</div>
                                 @endif
                             </div>
                         </label>
                     </div>
 
-                    {{-- ERROR --}}
+                    {{-- Validation --}}
                     @if(!$omitError && $errors->has($errorFieldName()))
                         @foreach($errors->get($errorFieldName()) as $message)
                             @foreach(Arr::wrap($message) as $line)
@@ -85,6 +98,6 @@ class Checkbox extends Component
                     @endif
                 </fieldset>
             </div>
-            BLADE;
+        BLADE;
     }
 }

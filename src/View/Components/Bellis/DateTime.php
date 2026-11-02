@@ -6,6 +6,17 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * A special input used to select date times.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $label The label of the date time input.
+ * @property ?string $description The description of the date time input.
+ * @property ?string $descriptionClass The class to apply to the stepper container. [default="fieldset-label"]
+ * @property ?string $icon The icon on the left side of the input.
+ * @property ?string $iconRight The icon on the right side of the input.
+ * @property bool $inline If the label should be shown in inline style. [default=false]
+ */
 class DateTime extends Component
 {
     public string $uuid;
@@ -13,10 +24,10 @@ class DateTime extends Component
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
+        public ?string $description = null,
+        public ?string $descriptionClass = 'fieldset-label',
         public ?string $icon = null,
         public ?string $iconRight = null,
-        public ?string $hint = null,
-        public ?string $hintClass = 'fieldset-label',
         public ?bool $inline = false,
 
         // Popover
@@ -148,9 +159,9 @@ class DateTime extends Component
                         @endforeach
                     @endif
 
-                    {{-- HINT --}}
-                    @if($hint)
-                        <div class="{{ $hintClass }}" x-classes="fieldset-label">{{ $hint }}</div>
+                    {{-- description --}}
+                    @if($description)
+                        <div class="{{ $descriptionClass }}" x-classes="fieldset-label">{{ $description }}</div>
                     @endif
                 </fieldset>
             </div>
