@@ -47,19 +47,18 @@ class Icon extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-                @if(strlen($label ?? '') > 0)
-                    <div class="inline-flex items-center gap-1">
-                @endif
-                    <x-icon
-                        :name="$icon()"
-                        {{ $attributes->class(['inline flex-shrink-0', 'w-5 h-5' => !Str::contains($attributes->get('class') ?? '', ['w-', 'h-']) ]) }}
-                    />
-                @if(strlen($label ?? '') > 0)
-                        <div class="{{ $labelClasses() }}" {{ $attributes->whereStartsWith('@') }}>
-                            {{ $label }}
-                        </div>
+            @if(strlen($label ?? '') > 0)
+                <div class="inline-flex items-center gap-1">
+            @endif
+                <x-icon :name="$icon()"
+                    {{ $attributes->class(['inline flex-shrink-0', 'w-5 h-5' => !Str::contains($attributes->get('class') ?? '', ['w-', 'h-']) ]) }}
+                />
+            @if(strlen($label ?? '') > 0)
+                    <div @class([$labelClasses()]) {{ $attributes->whereStartsWith('@') }}>
+                        {{ $label }}
                     </div>
-                @endif
-            BLADE;
+                </div>
+            @endif
+        BLADE;
     }
 }

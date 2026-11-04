@@ -7,6 +7,27 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
+/**
+ * A menu item for use in menues.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $title The text content of the component.
+ * @property ?string $icon An icon to display before the title.
+ * @property ?string $iconClass The class to apply to the icon.
+ * @property ?string $activeIcon An icon to display before the title if the menu item is active.
+ * @property ?string $activeIconClass The class to apply to the active icon.
+ * @property ?string $badge A badge to display after the title.
+ * @property ?string $badgeClass The class to apply to the badge.
+ * @property ?string $spinner If a spinner should be shown while loading or the target function.
+ * @property ?string $link The link of the menu item.
+ * @property bool $external If the $link is an external website or not. [default=false]
+ * @property ?string $route The route name to link to. Overwrites $link.
+ * @property ?array $routeParams The params to pass to the $route if used.
+ * @property bool $noWireNavigate Don't use the wire:navigate directive. [default=false]
+ * @property bool $active If the item should be active. [default=false]
+ * @property bool $hidden If the item should be hidden. [default=false]
+ * @property bool $disabled If the item should be disabled. [default=false]
+ */
 class MenuItem extends Component
 {
     public string $uuid;
@@ -15,20 +36,20 @@ class MenuItem extends Component
         public ?string $id = null,
         public ?string $title = null,
         public ?string $icon = null,
-        public ?string $iconClasses = null,
+        public ?string $iconClass = null,
+        public ?string $activeIcon = null,
+        public ?string $activeIconClass = null,
+        public ?string $badge = null,
+        public ?string $badgeClass = null,
         public ?string $spinner = null,
         public ?string $link = null,
+        public ?bool $external = false,
         public ?string $route = null,
         public ?array $routeParams = [],
-        public ?bool $external = false,
         public ?bool $noWireNavigate = false,
-        public ?string $badge = null,
-        public ?string $badgeClasses = null,
         public ?bool $active = false,
-        public ?bool $separator = false,
         public ?bool $hidden = false,
         public ?bool $disabled = false,
-        public ?bool $exact = false
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -45,17 +66,15 @@ class MenuItem extends Component
     public function getHref(): ?string
     {
         if ($this->route) {
-            return route($this->route, $this->routeParams);
+            return route($this->route, $this->routeParams ?? []);
         }
 
         return $this->link;
     }
 
-    public function routeMatches(): bool
+    public function routeMatches(bool $exact): bool
     {
-        $href = $this->getHref();
-
-        if ($href == null) {
+        if ($this->getHref() == null) {
             return false;
         }
 
@@ -64,76 +83,53 @@ class MenuItem extends Component
         }
 
         $link = url($this->link ?? '');
-        $route = url(request()->url());
+        $currentRoute = url(request()->url());
 
-        if ($link == $route) {
+        if ($link == $currentRoute) {
             return true;
         }
 
-        return !$this->exact && $this->link != '/' && Str::startsWith($route, $link);
+        return !$exact && $this->link != '/' && Str::startsWith($currentRoute, $link);
     }
 
     public function render(): View|Closure|string
     {
         if ($this->hidden === true) {
-            return '';
+            return "<li id=\"{$this->uuid}\" class=\"hidden\"></li>";
         }
 
         return <<<'BLADE'
-                @aware(['horizontal' => false, 'activateByRoute' => false, 'activeBgColor' => 'bg-base-300'])
-
-                <li @class(['menu-disabled' => $disabled])>
-                    <a
-                        {{
-                            $attributes->class([
-                                "my-0.5 py-1.5 px-4 hover:text-inherit whitespace-nowrap",
-                                "bellis-active-menu $activeBgColor" => ($active || ($activateByRoute && $routeMatches()))
-                            ])
-                        }}
-
-                        @if($getHref())
-                            href="{{ $getHref() }}"
-
-                            @if($external)
-                                target="_blank"
-                            @endif
-
-                            @if(!$external && !$noWireNavigate)
-                                {{ $attributes->wire('navigate')->value() ? $attributes->wire('navigate') : 'wire:navigate' }}
-                            @endif
+            @aware(['horizontal' => false, 'activeByRoute' => false, 'exact' => false, 'activeClass' => 'bg-base-300'])
+            <li id="{{ $uuid }}" @class(['menu-disabled' => $disabled])>
+                <a {{ $attributes->class([
+                            "my-0.5 py-1.5 px-4 hover:text-inherit whitespace-nowrap",
+                            "bellis-active-menu $activeClass" => ($active || ($activeByRoute && $routeMatches($exact)))
+                    ]) }}
+                    @if($getHref())
+                        href="{{ $getHref() }}"
+                        @if($external) target="_blank" @endif
+                        @if(!$external && !$noWireNavigate) {{ $attributes->wire('navigate')->value() ? $attributes->wire('navigate') : 'wire:navigate' }} @endif
+                    @endif
+                    @if($spinner) wire:target="{{ $spinnerTarget() }}" wire:loading.attr="disabled" @endif
+                >
+                    @if($spinner)
+                        <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner loading-xs w-5 h-5 @if($icon) my-1 @endif"></span>
+                    @endif
+                    @if(($active || ($activeByRoute && $routeMatches($exact))) && $activeIcon)
+                        <c-icon :name="$activeIcon" @class(["-my-px", $activeIconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />
+                    @elseif($icon)
+                        <c-icon :name="$icon" @class(["-my-px", $iconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />
+                    @endif
+                    <span @class(["bellis-hideable whitespace-nowrap", "truncate" => !$horizontal])>
+                        @if($title)
+                            {{ $title }}
+                        @else
+                            {{ $slot }}
                         @endif
-
-                        @if($spinner)
-                            wire:target="{{ $spinnerTarget() }}"
-                            wire:loading.attr="disabled"
-                        @endif
-                    >
-                        {{-- SPINNER --}}
-                        @if($spinner)
-                            <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner loading-xs w-5 h-5 @if($icon) my-1 @endif"></span>
-                        @endif
-
-                        @if($icon)
-                            <span class="block py-0.5" @if($spinner) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
-                                <c-icon :name="$icon" @class(['mb-0.5', $iconClasses]) />
-                            </span>
-                        @endif
-
-                        @if($title || $slot->isNotEmpty())
-                        <span @class(["bellis-hideable whitespace-nowrap", "truncate" => !$horizontal])>
-                            @if($title)
-                                {{ $title }}
-
-                                @if($badge)
-                                    <span class="badge badge-sm {{ $badgeClasses }}">{{ $badge }}</span>
-                                @endif
-                            @else
-                                {{ $slot }}
-                            @endif
-                        </span>
-                        @endif
-                    </a>
-                </li>
-            BLADE;
+                        @if($badge) <span @class(['badge badge-sm', $badgeClass])>{{ $badge }}</span> @endif
+                    </span>
+                </a>
+            </li>
+        BLADE;
     }
 }

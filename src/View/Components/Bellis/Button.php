@@ -111,11 +111,12 @@ class Button extends Component
                         <span @class(["hidden lg:block" => $responsive ])>
                             {{ $label }}
                         </span>
-                        @if(strlen($badge ?? '') > 0)
-                            <span class="badge badge-sm {{ $badgeClass }}">{{ $badge }}</span>
-                        @endif
                     @else
                         {{ $slot }}
+                    @endif
+
+                    @if(strlen($badge ?? '') > 0)
+                        <span class="badge badge-sm {{ $badgeClass }}">{{ $badge }}</span>
                     @endif
 
                     {{-- ICON RIGHT --}}
