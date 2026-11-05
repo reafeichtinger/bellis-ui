@@ -27,19 +27,16 @@ class Tabs extends Component
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
-                    <div
-                        x-data="{ selected: @entangle($attributes->wire('model')) }"
-                        x-class="scrollbar-none flex-nowrap overflow-x-auto"
-                    >
-                        <!-- TABS -->
-                         <div id="{{ $uuid() }}-labels" wire:ignore {{ $attributes->except(['wire:model', 'wire:model.live'])->class(["tabs tabs-border", $tabsClass]) }}></div>
-
-                        <!-- ORIGINAL DATA -->
-                         <div>
-                            {{ $slot }}
-                         </div>
-                    </div>
-                HTML;
+        return <<<'BLADE'
+            <div
+                x-data="{ selected: $wire.entangle($attributes->wire('model')) }"
+                x-class="scrollbar-none flex-nowrap overflow-x-auto"
+            >
+                {{-- Tabs --}}
+                 <div id="{{ $uuid() }}-labels" wire:ignore {{ $attributes->except(['wire:model', 'wire:model.live'])->class(["tabs tabs-border", $tabsClass]) }}></div>
+                {{-- ORIGINAL DATA --}}
+                 <div>{{ $slot }}</div>
+            </div>
+        BLADE;
     }
 }

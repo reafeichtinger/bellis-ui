@@ -11,7 +11,6 @@ class Main extends Component
     public string $url;
 
     public function __construct(
-
         // Slots
         public mixed $sidebar = null,
         public mixed $content = null,

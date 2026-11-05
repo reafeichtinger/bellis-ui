@@ -102,7 +102,7 @@ class MenuItem extends Component
             @aware(['horizontal' => false, 'activeByRoute' => false, 'exact' => false, 'activeClass' => 'bg-base-300'])
             <li id="{{ $uuid }}" @class(['menu-disabled' => $disabled])>
                 <a {{ $attributes->class([
-                            "my-0.5 py-1.5 px-4 hover:text-inherit whitespace-nowrap",
+                            "py-1.5 px-3 hover:text-inherit whitespace-nowrap",
                             "bellis-active-menu $activeClass" => ($active || ($activeByRoute && $routeMatches($exact)))
                     ]) }}
                     @if($getHref())

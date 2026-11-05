@@ -87,7 +87,7 @@ class Header extends Component
                         @endif
                     </div>
                     @if($end)
-                        <div @class(["flex items-center gap-3 order-last sm:order-auto", is_string($end) ? '' : $end->attributes->get('class') ]) >
+                        <div @class(["flex items-center gap-2 order-last sm:order-auto", is_string($end) ? '' : $end->attributes->get('class') ]) >
                             {{ $end }}
                         </div>
                     @endif
