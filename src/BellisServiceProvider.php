@@ -28,6 +28,8 @@ use Bellis\View\Components\Bellis\Drawer;
 use Bellis\View\Components\Bellis\Dropdown;
 use Bellis\View\Components\Bellis\Editor;
 use Bellis\View\Components\Bellis\Errors;
+use Bellis\View\Components\Bellis\Fab;
+use Bellis\View\Components\Bellis\FabItem;
 use Bellis\View\Components\Bellis\File;
 use Bellis\View\Components\Bellis\Form;
 use Bellis\View\Components\Bellis\Group;
@@ -129,6 +131,8 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.dropdown', Dropdown::class);
         Blade::component('bellis.editor', Editor::class);
         Blade::component('bellis.errors', Errors::class);
+        Blade::component('bellis.fab', Fab::class);
+        Blade::component('bellis.fab-item', FabItem::class);
         Blade::component('bellis.file', File::class);
         Blade::component('bellis.form', Form::class);
         Blade::component('bellis.select-group', SelectGroup::class);
