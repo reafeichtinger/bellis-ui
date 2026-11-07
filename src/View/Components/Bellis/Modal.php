@@ -4,87 +4,82 @@ namespace Bellis\View\Components\Bellis;
 
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
+/**
+ * A Modal is used to show a dialog or a box.
+ *
+ * @property string $name A unique name, used to derive event names and $id. [required]
+ * @property ?string $title A header title.
+ * @property ?string $titleClass The class to apply to the header title.
+ * @property ?string $subtitle A header subtitle.
+ * @property ?string $subtitleClass The class to apply to the header subtitle.
+ * @property ?string $containerClass The class to apply to the wrapping dialog. Usefull for backdrop blur.
+ * @property bool $persist If clicking outside the modal should keep it open. [default=false]
+ * @property bool $divider If a divider shoud be shown after the header.
+ *
+ * @slot mixed $top Content before the header, usefull for adding an `x` button for closing.
+ * @slot mixed $actions Content at the bottom of the modal for action buttons.
+ */
 class Modal extends Component
 {
     public function __construct(
-        public ?string $id = '',
+        public string $name = 'modal',
         public ?string $title = null,
+        public ?string $titleClass = null,
         public ?string $subtitle = null,
-        public ?string $boxClass = null,
-        public ?bool $separator = false,
-        public ?bool $persistent = false,
-        public ?bool $withoutTrapFocus = false,
-
+        public ?string $subtitleClass = null,
+        public ?string $containerClass = null,
+        public bool $persist = false,
+        public bool $divider = false,
         // Slots
-        public ?string $actions = null
+        public ?string $top = null,
+        public ?string $actions = null,
     ) {
         //
     }
 
+    public function getId(bool $kebab = false): string
+    {
+        return $kebab ?
+            Str::kebab(Str::replace('_', '-', $this->name)) :
+            Str::snake(Str::replace('-', '_', $this->name));
+    }
+
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
-                <dialog
-                    {{ $attributes->except('wire:model')->class(["modal"]) }}
+        return <<<'BLADE'
+            <dialog id="{{ $getId() }}" wire:ignore.self wire:key="{{ $getId() }}" 
+                @class(['modal', $containerClass]) x-data="{
+                    show() { {{ $getId() }}.showModal(); },
+                    close() { {{ $getId() }}.close(); },
+                    toggle() { {{ $getId() }}.open ? this.close() : this.show(); },
+                }"
+                x-on:show-{{ $getId(true) }}.window="show();"
+                x-on:close-{{ $getId(true) }}.window="close();"
+                x-on:toggle-{{ $getId(true) }}.window="toggle();"
+                x-on:close="$dispatch('close-{{ $getId(true) }}');"
+            >
+                <div {{ $attributes->merge(['class' => 'modal-box w-full']) }}>
+                    {{  $top  }}
+                    @if (is_string($title)) <c-header :title="$title" :title-class="$titleClass" :subtitle="$subtitle" :subtitle-class="$subtitleClass" :divider="$divider" /> @else {{ $title }} @endif
 
-                    @if($id)
-                        id="{{ $id }}"
-                    @else
-                        x-data="{open: @entangle($attributes->wire('model')).live }"
-                        x-init="$watch('open', value => { if (!value){ $dispatch('close') }else{ $dispatch('open') } })"
-                        :class="{'modal-open animate-none!': open}"
-                        :open="open"
-                        @if(!$persistent)
-                            @keydown.escape.window = "$wire.{{ $attributes->wire('model')->value() }} = false"
-                        @endif
-                    @endif
+                    <div>{{ $slot }}</div>
 
-                    @if(!$withoutTrapFocus)
-                        x-trap="open" x-bind:inert="!open"
-                    @endif
-                >
-                    <div class="modal-box {{ $boxClass }}">
-                        @if(!$persistent)
-                            <form method="dialog" tabindex="-1">
-                                @if ($id)
-                                    <c-button class="btn-circle btn-sm btn-ghost absolute end-2 top-2 z-999" icon="x" type="submit" tabindex="-1" />
-                                @else
-                                    <c-button class="btn-circle btn-sm btn-ghost absolute end-2 top-2 z-999" icon="x" @click="$wire.{{ $attributes->wire('model')->value() }} = false" tabindex="-1" />
-                                @endif
-                            </form>
-                        @endif
-
-                        @if($title)
-                            <c-header :title="$title" :subtitle="$subtitle" size="text-xl" :separator="$separator" class="mb-5!" />
-                        @endif
-
-                        <div>
-                            {{ $slot }}
-                        </div>
-
-                        @if($separator && $actions)
-                            <hr class="border-t-(length:--border) border-base-content/15 mt-5" />
-                        @endif
-
-                        @if($actions)
-                            <div class="modal-action">
-                                {{ $actions }}
-                            </div>
-                        @endif
-                    </div>
-
-                    @if(!$persistent)
-                        <form class="modal-backdrop" method="dialog">
-                            @if ($id)
-                                <button type="submit">close</button>
-                            @else
-                                <button @click="$wire.{{ $attributes->wire('model')->value() }} = false" type="button">close</button>
-                            @endif
+                    @if ($actions)
+                        <form method="dialog" @if (is_string($actions)) class="modal-action" @else {{ $actions?->attributes?->merge(['class' => 'modal-action']) }} @endif>
+                            {{ $actions }}
                         </form>
                     @endif
-                </dialog>
-                HTML;
+                </div>
+
+                @if (!$persist)
+                    <form method="dialog" class="modal-backdrop" >
+                        <button>close</button>
+                    </form>
+                @endif
+            </dialog>
+        BLADE;
     }
 }

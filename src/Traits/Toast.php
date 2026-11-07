@@ -7,13 +7,13 @@ use Blade;
 trait Toast
 {
     public function toast(
-        string $type,
-        string $title,
+        ?string $title = null,
+        string $type = 'default',
         ?string $description = null,
         ?string $position = null,
         string $icon = 'info',
-        string $css = 'alert-info',
-        int $timeout = 3000,
+        ?string $css = null,
+        int $timeout = 5000,
         ?string $redirectTo = null,
         bool $noProgress = false,
         ?string $progressClass = null,
@@ -23,7 +23,7 @@ trait Toast
             'title' => $title,
             'description' => $description,
             'position' => $position,
-            'icon' => Blade::render("<c-icon class='w-7 h-7' name='" . $icon . "' />"),
+            'icon' => Blade::render("<c-icon name='$icon' />"),
             'css' => $css,
             'timeout' => $timeout,
             'noProgress' => $noProgress,
@@ -46,12 +46,12 @@ trait Toast
         ?string $position = null,
         string $icon = 'check-circle',
         string $css = 'alert-success',
-        int $timeout = 3000,
+        int $timeout = 5000,
         ?string $redirectTo = null,
         bool $noProgress = false,
-        ?string $progressClass = null,
+        ?string $progressClass = 'progress-neutral opacity-50',
     ) {
-        return $this->toast('success', $title, $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
+        return $this->toast($title, 'success', $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
     }
 
     public function warning(
@@ -60,12 +60,12 @@ trait Toast
         ?string $position = null,
         string $icon = 'exclamation-triangle',
         string $css = 'alert-warning',
-        int $timeout = 3000,
+        int $timeout = 5000,
         ?string $redirectTo = null,
         bool $noProgress = false,
-        ?string $progressClass = null,
+        ?string $progressClass = 'progress-neutral opacity-50',
     ) {
-        return $this->toast('warning', $title, $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
+        return $this->toast($title, 'warning', $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
     }
 
     public function error(
@@ -74,12 +74,12 @@ trait Toast
         ?string $position = null,
         string $icon = 'x-circle',
         string $css = 'alert-error',
-        int $timeout = 3000,
+        int $timeout = 5000,
         ?string $redirectTo = null,
         bool $noProgress = false,
-        ?string $progressClass = null,
+        ?string $progressClass = 'progress-neutral opacity-50',
     ) {
-        return $this->toast('error', $title, $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
+        return $this->toast($title, 'error', $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
     }
 
     public function info(
@@ -88,11 +88,11 @@ trait Toast
         ?string $position = null,
         string $icon = 'info',
         string $css = 'alert-info',
-        int $timeout = 3000,
+        int $timeout = 5000,
         ?string $redirectTo = null,
         bool $noProgress = false,
-        ?string $progressClass = null,
+        ?string $progressClass = 'progress-neutral opacity-50',
     ) {
-        return $this->toast('info', $title, $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
+        return $this->toast($title, 'info', $description, $position, $icon, $css, $timeout, $redirectTo, $noProgress, $progressClass);
     }
 }
