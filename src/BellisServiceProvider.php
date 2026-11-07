@@ -24,6 +24,8 @@ use Bellis\View\Components\Bellis\DatePicker;
 use Bellis\View\Components\Bellis\DateTime;
 use Bellis\View\Components\Bellis\Diff;
 use Bellis\View\Components\Bellis\Divider;
+use Bellis\View\Components\Bellis\Dock;
+use Bellis\View\Components\Bellis\DockItem;
 use Bellis\View\Components\Bellis\Drawer;
 use Bellis\View\Components\Bellis\Dropdown;
 use Bellis\View\Components\Bellis\Editor;
@@ -126,6 +128,8 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.datepicker', DatePicker::class);
         Blade::component('bellis.datetime', DateTime::class);
         Blade::component('bellis.diff', Diff::class);
+        Blade::component('bellis.dock', Dock::class);
+        Blade::component('bellis.dock-item', DockItem::class);
         Blade::component('bellis.divider', Divider::class);
         Blade::component('bellis.drawer', Drawer::class);
         Blade::component('bellis.dropdown', Dropdown::class);

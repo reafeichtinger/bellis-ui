@@ -13,7 +13,6 @@ class Navbar extends Component
     public function __construct(
         public ?string $id = null,
         public ?bool $sticky = false,
-        public ?bool $fullWidth = false,
         public ?string $class = 'bg-base-100 border-base-content/15 border-b-(length:--border)',
         // Slots
         public mixed $start = null,
