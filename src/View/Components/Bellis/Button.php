@@ -108,7 +108,7 @@ class Button extends Component
 
                     {{-- LABEL / SLOT --}}
                     @if($label)
-                        <span @class(["hidden lg:block" => $responsive ])>
+                        <span @class(["hidden lg:block" => $responsive ]) @if($spinner && !$icon && !$iconRight) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
                             {{ $label }}
                         </span>
                     @else
