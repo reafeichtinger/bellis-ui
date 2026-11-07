@@ -89,12 +89,12 @@ class DockItem extends Component
         }
 
         return <<<'BLADE'
-            @aware(['activeByRoute' => false, 'exact' => false])
+            @aware(['activeClass' => '', 'activeByRoute' => false, 'exact' => false])
             @if ($href = $getHref()) <a href="{{ $href }}" @else <button {{ $disabled ? 'disabled' : '' }} @endif
                 @if($external) target="_blank" @endif
                 @if(!$external && !$noWireNavigate) {{ $attributes->wire('navigate')->value() ? $attributes->wire('navigate') : 'wire:navigate' }} @endif
                 id="{{ $uuid }}" {{ $attributes->merge(['class' => 
-                ($active || ($activeByRoute && $routeMatches($exact)) ? 'dock-active' : '') . 
+                ($active || ($activeByRoute && $routeMatches($exact)) ? 'dock-active ' . $activeClass : '') . 
                 ($disabled && $href ? ' pointer-events-none opacity-10' : '') .
                 ($badge ? ' indicator' : ''),
                 'tabindex=-1' => $disabled && $href,
