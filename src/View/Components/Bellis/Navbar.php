@@ -25,7 +25,7 @@ class Navbar extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <nav id="{{ $uuid }}" @class(['navbar', $class, "sticky top-0 z-10" => $sticky])>
+            <nav id="{{ $uuid }}" {{ $attributes->class(['navbar', $class, "sticky top-0 z-10" => $sticky]) }}>
                 @if ($start)
                     <div {{ $start?->attributes->class(["navbar-start"]) }}>
                         {{ $start }}
