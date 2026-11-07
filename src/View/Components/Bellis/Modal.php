@@ -10,7 +10,7 @@ use Illuminate\View\Component;
 /**
  * A Modal is used to show a dialog or a box.
  *
- * @property string $name A unique name, used to derive event names and $id. [required]
+ * @property string $name A unique name, used to derive event names and $id. [required,default="modal"]
  * @property ?string $title A header title.
  * @property ?string $titleClass The class to apply to the header title.
  * @property ?string $subtitle A header subtitle.
