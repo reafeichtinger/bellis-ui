@@ -58,7 +58,7 @@ trait Toast
         string $title,
         ?string $description = null,
         ?string $position = null,
-        string $icon = 'exclamation-triangle',
+        string $icon = 'triangle-exclamation-point',
         string $css = 'alert-warning',
         int $timeout = 5000,
         ?string $redirectTo = null,
