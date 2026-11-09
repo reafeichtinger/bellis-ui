@@ -13,32 +13,33 @@ class Input extends Component
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
+        public ?string $labelClass = null,
         public ?string $icon = null,
-        public ?string $iconRight = null,
-        public ?string $hint = null,
-        public ?string $hintClass = 'fieldset-label',
+        public ?string $iconEnd = null,
+        public ?string $placeholder = null,
+        public ?string $description = null,
+        public ?string $descriptionClass = 'fieldset-label',
         public ?string $prefix = null,
         public ?string $suffix = null,
+        public ?string $containerClass = null,
+        public ?bool $required = false,
         public ?bool $inline = false,
         public ?bool $clearable = false,
-        public ?bool $money = false,
-        public ?string $locale = 'en-US',
-
-        // Popover
-        public ?string $popover = null,
-        public ?string $popoverIcon = 'circle-question-mark',
-        public ?string $popoverTriggerClass = '',
-        public ?string $popoverContentClass = '',
-
-        // Slots
-        public mixed $prepend = null,
-        public mixed $append = null,
-
+        // Info popover
+        public ?string $info = null,
+        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoTriggerClass = 'text-base-content/50',
+        public ?string $infoClass = '',
         // Validations
-        public ?string $errorField = null,
-        public ?string $errorClass = 'text-error',
-        public ?bool $omitError = false,
-        public ?bool $firstErrorOnly = false,
+        public null|string|array $validationFor = null,
+        public ?string $validationClass = 'pt-1',
+        public bool $validationDismissible = false,
+        public bool $validationOmit = false,
+        public bool $validationFirst = false,
+        public bool $validationReserved = false,
+        // Slots
+        public mixed $start = null,
+        public mixed $end = null,
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -48,9 +49,9 @@ class Input extends Component
         return $this->attributes->whereStartsWith('wire:model')->first();
     }
 
-    public function errorFieldName(): ?string
+    public function validationFor(): null|string|array
     {
-        return $this->errorField ?? $this->modelName();
+        return $this->validationFor ?? $this->modelName();
     }
 
     public function isReadonly(): bool
@@ -63,183 +64,95 @@ class Input extends Component
         return $this->attributes->has('disabled') && $this->attributes->get('disabled') == true;
     }
 
-    public function moneySettings(): string
-    {
-        return json_encode([
-            'init' => true,
-            'maskOpts' => [
-                'locales' => $this->locale,
-            ],
-        ]);
-    }
-
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div>
+            <div @class(['w-full', $containerClass])>
                 @php
-                    // We need this extra step to support models arrays. Ex: wire:model="emails.0"  , wire:model="emails.1"
-                    $uuid = $uuid . $modelName()
+                    $uuid = $uuid . $modelName(); // Helper for wire:model to array, e. g. wire:model="emails.0"
                 @endphp
-
-                <fieldset class="fieldset py-0">
-                    {{-- STANDARD LABEL --}}
-                    @if($label && !$inline)
-                        <legend class="fieldset-legend mb-0.5">
-                            {{ $label }}
-
-                            @if($attributes->get('required'))
-                                <span class="text-error">*</span>
-                            @endif
-
-                            {{-- INPUT POPOVER --}}
-                            @if($popover)
-                                <c-popover offset="5" position="top-start">
-                                    <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                        <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
-                                    </x-slot:trigger>
-                                    <x-slot:content class="{{ $popoverContentClass }}">
-                                        {{ $popover }}
-                                    </x-slot:content>
-                                </c-popover>
-                            @endif
-                        </legend>
+                {{-- Label --}}
+                @if($label && !$inline)
+                <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
+                    <label for="{{ $uuid }}" @class(['w-fit', 'opacity-75' => $isDisabled(), $labelClass])>
+                        {{ $label }}
+                        @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
+                    </label>
+                    {{-- Info --}}
+                    @if(is_string($info))
+                        <c-popover offset="4" position="top">
+                            <x-slot name="trigger" class="{{ $infoTriggerClass }}">
+                                <c-icon :name="$infoIcon" class="w-4 h-4" />
+                            </x-slot>
+                            <x-slot name="content" class="{{ $infoClass }}">
+                                {{ $info }}
+                            </x-slot>
+                        </c-popover>
+                    @elseif ($info)
+                        <div {{ $info->attributes->merge() }}>{{ $info }}</div>
                     @endif
+                    </div>
+                @endif
 
-                    <label @class(["floating-label" => $label && $inline])>
-                        {{-- FLOATING LABEL--}}
+                <div @class(["w-full", "join" => $start || $end])>
+                    {{-- Start --}}
+                    @if($start) {{ $start }} @endif
+                    <label @class(['w-full block', "floating-label" => $label && $inline])>
+                        {{-- Floating label --}}
                         @if ($label && $inline)
-                            <span class="font-semibold">
+                            <span @class(['font-semibold', $labelClass])>
                                 {{ $label }}
-
-                                @if($attributes->get('required'))
-                                    <span class="text-error">*</span>
-                                @endif
+                                @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
                             </span>
                         @endif
-
-                        <div @class(["w-full", "join" => $prepend || $append])>
-                            {{-- PREPEND --}}
-                            @if($prepend)
-                                {{ $prepend }}
-                            @endif
-
-                            {{-- THE LABEL THAT HOLDS THE INPUT --}}
-                            <label
-                                @if($isDisabled())
-                                    disabled
-                                @endif
-
+                        <div
+                            {{
+                                $attributes->whereStartsWith('class')->class([
+                                    "input w-full gap-0",
+                                    "join-item" => $start || $end,
+                                    "border-dashed" => $isReadonly(),
+                                    "!input-error" => $validationFor() && $errors->has($validationFor()) && !$validationOmit
+                                ])
+                            }}
+                         >
+                            {{-- Prefix --}}
+                            @if($prefix) <span class="label">{{ $prefix }}</span> @endif
+                            {{-- Icon left --}}
+                            @if($icon) <c-icon :name="$icon" class="pointer-events-none w-4 h-4 opacity-40" /> @endif
+                            {{-- Input --}}
+                            <input @class(['ms-2' => $icon, 'me-2' => $iconEnd || $clearable ])
                                 {{
-                                    $attributes->whereStartsWith('class')->class([
-                                        "input w-full",
-                                        "join-item" => $prepend || $append,
-                                        "border-dashed" => $isReadonly(),
-                                        "!input-error" => $errorFieldName() && $errors->has($errorFieldName()) && !$omitError
+                                    $attributes->merge([
+                                        'id' => $uuid,
+                                        'type' => 'text',
+                                        'placeholder' => $placeholder
                                     ])
                                 }}
-                             >
-                                {{-- PREFIX --}}
-                                @if($prefix)
-                                    <span class="label">{{ $prefix }}</span>
-                                @endif
-
-                                {{-- ICON LEFT --}}
-                                @if($icon)
-                                    <c-icon :name="$icon" class="pointer-events-none w-4 h-4 opacity-40" />
-                                @endif
-
-                                {{-- MONEY SETUP --}}
-                                @if($money)
-                                    <div
-                                        class="w-full"
-                                        x-data="{
-                                            amount: $wire.get('{{ $modelName() }}'),
-                                            currency: null,
-                                            init() {
-                                                $nextTick(() => this.currency = new Currency($refs.myInput, {{ $moneySettings() }}))
-                                                $watch('$wire.{{ $modelName() }}', (value) => {
-                                                    // When the model is updated from outside
-                                                    if (this.currency.getUnmasked() != value) {
-                                                        this.$refs.myInput.value = value
-                                                        this.currency.mask()
-                                                    }
-                                                });
-                                            }
-                                        }"
-                                    >
-                                @endif
-
-                                    {{-- INPUT --}}
-                                    <input
-                                        id="{{ $uuid }}"
-                                        placeholder="{{ $attributes->get('placeholder') }} "
-
-                                        @if($attributes->has('autofocus') && $attributes->get('autofocus') == true)
-                                            autofocus
-                                        @endif
-
-                                        @if($money)
-                                            x-ref="myInput"
-                                            x-model="amount"
-                                            x-on:input="$nextTick(() => $wire.set('{{ $modelName() }}', currency.getUnmasked(), {{ json_encode($attributes->wire('model')->hasModifier('live')) }}))"
-                                            x-on:blur="$nextTick(() => $wire.set('{{ $modelName() }}', currency.getUnmasked(), {{ json_encode($attributes->wire('model')->hasModifier('blur')) }}))"
-                                            inputmode="numeric"
-                                        @endif
-
-                                        {{
-                                            $attributes
-                                                ->merge(['type' => 'text'])
-                                                ->except($money ? ['wire:model', 'wire:model.live', 'wire:model.blur'] : '')
-                                        }}
-                                    />
-
-                                {{-- HIDDEN MONEY INPUT + END MONEY SETUP --}}
-                                @if($money)
-                                        <input type="hidden" {{ $attributes->wire('model') }} />
-                                    </div>
-                                @endif
-
-                                {{-- CLEAR ICON  --}}
+                            />
+                            <div class="flex items-center gap-2">
+                                {{-- Clear icon  --}}
                                 @if($clearable)
-                                    <c-icon x-on:click="$wire.set('{{ $modelName() }}', '', {{ json_encode($attributes->wire('model')->hasModifier('live')) }})"  name="x" class="cursor-pointer w-4 h-4 opacity-40"/>
+                                    <c-button icon="x" class="btn-xs btn-circle btn-ghost" icon-class="h-4 w-4"
+                                        x-on:click="$wire.set('{{ $modelName() }}', '', {{ json_encode($attributes->wire('model')->hasModifier('live')) }})" />
                                 @endif
-
-                                {{-- ICON RIGHT --}}
-                                @if($iconRight)
-                                    <c-icon :name="$iconRight" class="pointer-events-none w-4 h-4 opacity-40" />
-                                @endif
-
-                                {{-- SUFFIX --}}
-                                @if($suffix)
-                                    <span class="label">{{ $suffix }}</span>
-                                @endif
-                            </label>
-
-                            {{-- APPEND --}}
-                            @if($append)
-                                {{ $append }}
-                            @endif
+                                {{-- Icon right --}}
+                                @if($iconEnd) <c-icon :name="$iconEnd" class="pointer-events-none w-4 h-4 opacity-40" /> @endif
+                            </div>
+                            {{-- Suffix --}}
+                            @if($suffix) <span class="label">{{ $suffix }}</span> @endif
                         </div>
                     </label>
+                    {{-- End --}}
+                    @if($end) {{ $end }} @endif
+                </div>
 
-                    {{-- ERROR --}}
-                    @if(!$omitError && $errors->has($errorFieldName()))
-                        @foreach($errors->get($errorFieldName()) as $message)
-                            @foreach(Arr::wrap($message) as $line)
-                                <div class="{{ $errorClass }}" x-class="text-error">{{ $line }}</div>
-                                @break($firstErrorOnly)
-                            @endforeach
-                            @break($firstErrorOnly)
-                        @endforeach
-                    @endif
-
-                    {{-- HINT --}}
-                    @if($hint)
-                        <div class="{{ $hintClass }}" x-classes="fieldset-label">{{ $hint }}</div>
-                    @endif
-                </fieldset>
+                {{-- Validation & description --}}
+                <c-validation :for="$validationFor()" 
+                    :class="$validationClass" :container-class="$validationReserved ? 'min-h-6' : null"
+                    :description="$description" :description-class="$descriptionClass" 
+                    :omit="$validationOmit" :first-only="$validationFirst"
+                    :dismissible="$validationDismissible" />
             </div>
-            BLADE;
+        BLADE;
     }
 }

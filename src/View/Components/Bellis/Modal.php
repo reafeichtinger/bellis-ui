@@ -18,6 +18,7 @@ use Illuminate\View\Component;
  * @property ?string $containerClass The class to apply to the wrapping dialog. Usefull for backdrop blur.
  * @property bool $persist If clicking outside the modal should keep it open. [default=false]
  * @property bool $divider If a divider shoud be shown after the header.
+ * @property bool $open If the modal should be open initially.
  *
  * @slot mixed $top Content before the header, usefull for adding an `x` button for closing.
  * @slot mixed $actions Content at the bottom of the modal for action buttons.
@@ -33,6 +34,7 @@ class Modal extends Component
         public ?string $containerClass = null,
         public bool $persist = false,
         public bool $divider = false,
+        public bool $open = false,
         // Slots
         public ?string $top = null,
         public ?string $actions = null,
@@ -50,7 +52,7 @@ class Modal extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <dialog id="{{ $getId() }}" wire:ignore.self wire:key="{{ $getId() }}" 
+            <dialog id="{{ $getId() }}" wire:ignore.self wire:key="{{ $getId() }}"
                 @class(['modal', $containerClass]) x-data="{
                     show() { {{ $getId() }}.showModal(); },
                     close() { {{ $getId() }}.close(); },
@@ -60,6 +62,7 @@ class Modal extends Component
                 x-on:close-{{ $getId(true) }}.window="close();"
                 x-on:toggle-{{ $getId(true) }}.window="toggle();"
                 x-on:close="$dispatch('close-{{ $getId(true) }}');"
+                {{ $open ? 'open' : '' }}
             >
                 <div {{ $attributes->merge(['class' => 'modal-box w-full']) }}>
                     {{  $top  }}

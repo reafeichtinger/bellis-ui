@@ -86,6 +86,7 @@ use Bellis\View\Components\Bellis\ThemeToggle;
 use Bellis\View\Components\Bellis\TimelineItem;
 use Bellis\View\Components\Bellis\Toast;
 use Bellis\View\Components\Bellis\Toggle;
+use Bellis\View\Components\Bellis\Validation;
 use Bellis\View\Support\CTagBladeCompiler;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
@@ -192,6 +193,7 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.toast', Toast::class);
         Blade::component('bellis.toggle', Toggle::class);
         Blade::component('bellis.carousel', Carousel::class);
+        Blade::component('bellis.validation', Validation::class);
     }
 
     public function registerBladeDirectives(): void
