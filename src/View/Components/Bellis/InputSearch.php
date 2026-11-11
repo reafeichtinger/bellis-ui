@@ -100,7 +100,10 @@ class InputSearch extends Component
                 :validation-first="$validationFirst"
                 :validation-reserved="$validationReserved"
                 {{ $attributes }} 
-            />
+            >
+                @if($start) <c-slot name="start"> {{ $start }} </c-slot> @endif
+                @if($end) <c-slot name="end"> {{ $end }} </c-slot> @endif
+            </c-input>
         BLADE;
     }
 }

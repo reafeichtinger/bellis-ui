@@ -111,18 +111,7 @@ class InputPassword extends Component
                 :validation-reserved="$validationReserved"
                 {{ $attributes }} 
             >
-                @if(!$passwordEnd)
-                    <c-slot name="suffix">
-                        <c-button
-                            x-on:click="hidden = !hidden"
-                            class="btn-ghost btn-xs btn-circle -m-1"
-                        >
-                            <c-icon name="{{ $hiddenIcon }}" x-show="hidden" class="w-4 h-4 opacity-50" />
-                            <c-icon name="{{ $visibleIcon }}" x-show="!hidden" x-cloak class="w-4 h-4 opacity-50" />
-                        </c-button>
-                    </c-slot>
-                @endif
-                @if($passwordEnd)
+                @if(!$passwordEnd && !$prefix)
                     <c-slot name="prefix">
                         <c-button
                             x-on:click="hidden = !hidden"
@@ -133,6 +122,19 @@ class InputPassword extends Component
                         </c-button>
                     </c-slot>
                 @endif
+                @if($passwordEnd && !$suffix)
+                    <c-slot name="suffix">
+                        <c-button
+                            x-on:click="hidden = !hidden"
+                            class="btn-ghost btn-xs btn-circle -m-1"
+                        >
+                            <c-icon name="{{ $hiddenIcon }}" x-show="hidden" class="w-4 h-4 opacity-50" />
+                            <c-icon name="{{ $visibleIcon }}" x-show="!hidden" x-cloak class="w-4 h-4 opacity-50" />
+                        </c-button>
+                    </c-slot>
+                @endif
+                @if($start) <c-slot name="start"> {{ $start }} </c-slot> @endif
+                @if($end) <c-slot name="end"> {{ $end }} </c-slot> @endif
             </c-input>
         BLADE;
     }

@@ -23,7 +23,7 @@ use Illuminate\View\Component;
  * @property bool $required If the input is required. Shows a '*' next to the label. [default=false]
  * @property bool $inline If the label should be shown in inline style. [default=false]
  * @property bool $clearable If an 'x' icon that clears the input should be shown. [default=false]
- * @property bool $end If the color picker should be shown at the end instead the start. [default=false]
+ * @property bool $flip If the color picker should be shown at the end instead the start. [default=false]
  * @property ?string $info The content to show in the info popover.
  * @property ?string $infoIcon THe icon to use as the trigger for the info popover.
  * @property ?string $infoTriggerClass The class to apply to the trigger icon.
@@ -34,6 +34,9 @@ use Illuminate\View\Component;
  * @property bool $validationOmit If the validation errors should be hidden. [default=false]
  * @property bool $validationFirst If only the first validation should be shown. [default=false]
  * @property bool $validationReserved .If the space for a single validation message should be reserved. [default=false]
+ *
+ * @slot  mixed  $start  Slot to join to the start of the input.
+ * @slot  mixed  $end  Slot to join to the end of the input.
  */
 class InputColor extends Component
 {
@@ -52,7 +55,7 @@ class InputColor extends Component
         public ?bool $required = false,
         public ?bool $inline = false,
         public ?bool $clearable = false,
-        public bool $end = false,
+        public bool $flip = false,
         // Info popover
         public ?string $info = null,
         public ?string $infoIcon = 'circle-question-mark',
@@ -65,6 +68,9 @@ class InputColor extends Component
         public bool $validationOmit = false,
         public bool $validationFirst = false,
         public bool $validationReserved = false,
+        // Slots
+        public mixed $start = null,
+        public mixed $end = null,
     ) {}
 
     public function modelName(): ?string
@@ -112,34 +118,35 @@ class InputColor extends Component
                 :validation-reserved="$validationReserved"
                 {{ $attributes }} 
             >
-                @if(!$end)
-                <c-slot name="start">
-                    <label
-                        @class(["input join-item w-12 p-0", "border border-dashed" => $isReadonly()])
-                        x-bind:class="!$wire.{{ $modelName() }} && 'bg-[repeating-linear-gradient(45deg,#ddd_0px,#ddd_1px,transparent_1px,transparent_5px)]'"
-                        x-bind:style="{ backgroundColor: $wire.{{ $modelName() }} }"
-                    >
-                        <input type="color" class="opacity-0 cursor-pointer"
-                            {{ $attributes->wire('model') }}
-                            @if($isDisabled() || $isReadonly()) disabled @endif
-                        />
-                    </label>
-                </c-slot>
+                @if(!$flip && !$start)
+                    <c-slot name="start">
+                        <label
+                            @class(["input join-item w-12 p-0", "border border-dashed" => $isReadonly()])
+                            x-bind:class="!$wire.{{ $modelName() }} && 'bg-[repeating-linear-gradient(45deg,#ddd_0px,#ddd_1px,transparent_1px,transparent_5px)]'"
+                            x-bind:style="{ backgroundColor: $wire.{{ $modelName() }} }"
+                        >
+                            <input type="color" class="opacity-0 cursor-pointer"
+                                {{ $attributes->wire('model') }}
+                                @if($isDisabled() || $isReadonly()) disabled @endif
+                            />
+                        </label>
+                    </c-slot>
                 @endif
-
-                @if($end)
-                <c-slot name="end">
-                    <label
-                        @class(["input join-item w-12 p-0", "border border-dashed" => $isReadonly()])
-                        x-bind:class="!$wire.{{ $modelName() }} && 'bg-[repeating-linear-gradient(45deg,#ddd_0px,#ddd_1px,transparent_1px,transparent_5px)]'"
-                        x-bind:style="{ backgroundColor: $wire.{{ $modelName() }} }"
-                    >
-                        <input type="color" class="opacity-0 cursor-pointer"
-                            {{ $attributes->wire('model') }}
-                            @if($isDisabled() || $isReadonly()) disabled @endif
-                        />
-                    </label>
-                </c-slot>
+                @if($start) <c-slot name="start"> {{ $start }} </c-slot> @endif
+                @if($end) <c-slot name="end"> {{ $end }} </c-slot> @endif
+                @if($flip && !$end)
+                    <c-slot name="end">
+                        <label
+                            @class(["input join-item w-12 p-0", "border border-dashed" => $isReadonly()])
+                            x-bind:class="!$wire.{{ $modelName() }} && 'bg-[repeating-linear-gradient(45deg,#ddd_0px,#ddd_1px,transparent_1px,transparent_5px)]'"
+                            x-bind:style="{ backgroundColor: $wire.{{ $modelName() }} }"
+                        >
+                            <input type="color" class="opacity-0 cursor-pointer"
+                                {{ $attributes->wire('model') }}
+                                @if($isDisabled() || $isReadonly()) disabled @endif
+                            />
+                        </label>
+                    </c-slot>
                 @endif
             </c-input>
         BLADE;

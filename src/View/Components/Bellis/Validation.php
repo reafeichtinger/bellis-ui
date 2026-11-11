@@ -30,7 +30,7 @@ class Validation extends Component
                 {{-- For each property - if $for is not already an array it is wrapped into one --}}
                 @foreach (Illuminate\Support\Arr::wrap($omit ? [] : ($for ?? [])) as $i => $field)
                     {{-- For each error of the property --}}
-                    @foreach ($errors->get($field, []) as $j => $messages)
+                    @foreach ($errors->get($field) ?? [] as $j => $messages)
                         {{-- For each message of the error of the property - if $messages is not already an array it is wrapped into one --}}
                         @foreach (Illuminate\Support\Arr::wrap($messages) as $k => $message)
                             <p {{ $attributes->merge(['id' => $uuid . $i . $j . $k, 'class' => 'flex items-center gap-1 text-sm text-error']) }}>
