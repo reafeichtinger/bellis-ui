@@ -127,13 +127,13 @@ class Pin extends Component
                         this.value = this.inputs.join('')
 
                         this.value.length === {{ $digits }}
-                            ? this.$dispatch('pin-complete', this.value)
-                            : this.$dispatch('pin-incomplete', this.value)
+                            ? this.$dispatch('pin-complete', { value: this.value, field: '{{ $attributes->wire('model')->value }}'})
+                            : this.$dispatch('pin-incomplete', { value: this.value, field: '{{ $attributes->wire('model')->value }}'})
                     }
                 }"
             >
                 <div
-                    @class(["flex", "join" => !$gap, $gapClass => $gap])
+                    @class(["flex flex-wrap", "join" => !$gap, $gapClass => $gap])
                     id="pin{{ $uuid }}"
                 >
                     @foreach(range(0, $digits - 1) as $i)
@@ -154,7 +154,7 @@ class Pin extends Component
                             @if($numeric) inputmode="numeric" x-mask="9" @endif
                             {{
                                 $attributes->whereDoesntStartWith('wire')->class([
-                                    "input input-border min-w-6 max-w-12 p-0 font-bold text-xl text-center",
+                                    "input aspect-square w-min p-0 font-bold text-xl text-center",
                                     "join-item" => !$gap,
                                     "input-error!" => $validationFor() && $errors->has($validationFor()) && !$validationOmit
                                 ])
