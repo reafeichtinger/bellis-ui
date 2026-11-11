@@ -74,7 +74,7 @@ class InputUrl extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <c-input type="tel"
+            <c-input type="url"
                 :id="$id" 
                 :label="$label"
                 :label-class="$labelClass"
