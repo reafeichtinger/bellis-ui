@@ -104,24 +104,24 @@ class Input extends Component
                 @endphp
                 {{-- Label --}}
                 @if($label && !$inline)
-                <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
-                    <label for="{{ $uuid }}" @class(['w-fit', 'opacity-75' => $isDisabled(), $labelClass])>
-                        {{ $label }}
-                        @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
-                    </label>
-                    {{-- Info --}}
-                    @if(is_string($info))
-                        <c-popover offset="4" position="top">
-                            <x-slot name="trigger" class="{{ $infoTriggerClass }}">
-                                <c-icon :name="$infoIcon" class="w-4 h-4" />
-                            </x-slot>
-                            <x-slot name="content" class="{{ $infoClass }}">
-                                {{ $info }}
-                            </x-slot>
-                        </c-popover>
-                    @elseif ($info)
-                        <div {{ $info->attributes->merge() }}>{{ $info }}</div>
-                    @endif
+                    <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
+                        <label for="{{ $uuid }}" @class(['w-fit', 'opacity-75' => $isDisabled(), $labelClass])>
+                            {{ $label }}
+                            @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
+                        </label>
+                        {{-- Info --}}
+                        @if(is_string($info))
+                            <c-popover offset="4" position="top">
+                                <x-slot name="trigger" class="{{ $infoTriggerClass }}">
+                                    <c-icon :name="$infoIcon" class="w-4 h-4" />
+                                </x-slot>
+                                <x-slot name="content" class="{{ $infoClass }}">
+                                    {{ $info }}
+                                </x-slot>
+                            </c-popover>
+                        @elseif ($info)
+                            <div {{ $info->attributes->merge() }}>{{ $info }}</div>
+                        @endif
                     </div>
                 @endif
 

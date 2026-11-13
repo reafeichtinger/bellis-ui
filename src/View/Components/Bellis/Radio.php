@@ -7,6 +7,35 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\View\Component;
 
+/**
+ * A radio input group.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $label The label above the input.
+ * @property ?string $labelClass The class to apply to the label.
+ * @property ?string $icon An icon inside the start of the input.
+ * @property ?string $iconEnd An icon inside the end of the input.
+ * @property ?string $placeholder The placeholder to show inside the input if empty.
+ * @property ?string $description The description below the input.
+ * @property ?string $descriptionClass The class to apply to the description.
+ * @property ?string $containerClass The class to apply to the container.
+ * @property Collection|array $options The options to build radio buttons for.
+ * @property ?string $optionValue The option key to use for the value of the selection. [default="id"]
+ * @property ?string $optionLabel The option key to use for the label of the selection. [default="name"]
+ * @property ?string $optionDescription The option key to use for the placeholder of the selection. [default="name"]
+ * @property bool $required If the input is required. Shows a '*' next to the label. [default=false]
+ * @property bool $inline If the options should be shown in inline style. [default=false]
+ * @property ?string $info The content to show in the info popover.
+ * @property ?string $infoIcon THe icon to use as the trigger for the info popover.
+ * @property ?string $infoTriggerClass The class to apply to the trigger icon.
+ * @property ?string $infoClass The class to apply to the info popover.
+ * @property null|string|array $validationFor The property to use for validation. [default=wire:model value]
+ * @property ?string $validationClass The class to apply to the validation.
+ * @property bool $validationDismissible If the validation messages should be dismissable.
+ * @property bool $validationOmit If the validation errors should be hidden. [default=false]
+ * @property bool $validationFirst If only the first validation should be shown. [default=false]
+ * @property bool $validationReserved .If the space for a single validation message should be reserved. [default=false]
+ */
 class Radio extends Component
 {
     public string $uuid;
@@ -14,25 +43,28 @@ class Radio extends Component
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
-        public ?string $hint = null,
-        public ?string $hintClass = 'fieldset-label',
+        public ?string $labelClass = null,
+        public ?string $description = null,
+        public ?string $descriptionClass = 'fieldset-label',
         public ?string $optionValue = 'id',
         public ?string $optionLabel = 'name',
-        public ?string $optionHint = 'hint',
+        public ?string $optionDescription = 'description',
         public Collection|array $options = new Collection,
-        public ?bool $inline = false,
-
-        // Popover
-        public ?string $popover = null,
-        public ?string $popoverIcon = 'circle-question-mark',
-        public ?string $popoverTriggerClass = '',
-        public ?string $popoverContentClass = '',
-
+        public ?string $containerClass = null,
+        public bool $required = false,
+        public bool $inline = false,
+        // Info popover
+        public ?string $info = null,
+        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
+        public ?string $infoClass = null,
         // Validations
-        public ?string $errorField = null,
-        public ?string $errorClass = 'text-error',
-        public ?bool $omitError = false,
-        public ?bool $firstErrorOnly = false,
+        public null|string|array $validationFor = null,
+        public ?string $validationClass = 'pt-1',
+        public bool $validationDismissible = false,
+        public bool $validationOmit = false,
+        public bool $validationFirst = false,
+        public bool $validationReserved = false,
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -42,88 +74,79 @@ class Radio extends Component
         return $this->attributes->whereStartsWith('wire:model')->first();
     }
 
-    public function errorFieldName(): ?string
+    public function validationFor(): null|string|array
     {
-        return $this->errorField ?? $this->modelName();
+        return $this->validationFor ?? $this->modelName();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-                <div>
-                    <fieldset class="fieldset py-0">
-                    {{-- STANDARD LABEL --}}
-                    @if($label)
-                        <legend class="fieldset-legend mb-2">
+            <div @class(['w-full', $containerClass]) {{ $attributes->whereStartsWith('x-data') }}>
+                @php
+                    $uuid = $uuid . $modelName(); // Helper for wire:model to array, e. g. wire:model="emails.0"
+                @endphp
+                {{-- Label --}}
+                @if($label)
+                    <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
+                        <label for="{{ $uuid }}" @class(['w-fit', $labelClass])>
                             {{ $label }}
+                            @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
+                        </label>
+                        {{-- Info --}}
+                        @if(is_string($info))
+                            <c-popover offset="4" position="top">
+                                <x-slot name="trigger" class="{{ $infoTriggerClass }}">
+                                    <c-icon :name="$infoIcon" class="w-4 h-4" />
+                                </x-slot>
+                                <x-slot name="content" class="{{ $infoClass }}">
+                                    {{ $info }}
+                                </x-slot>
+                            </c-popover>
+                        @elseif ($info)
+                            <div {{ $info->attributes->merge() }}>{{ $info }}</div>
+                        @endif
+                    </div>
+                @endif
 
-                            @if($attributes->get('required'))
-                                <span class="text-error">*</span>
-                            @endif
-                            
-                            {{-- INPUT POPOVER --}}
-                            @if($popover)
-                                <c-popover offset="5" position="top-start">
-                                    <x-slot:trigger class="{{ $popoverTriggerClass }}">
-                                        <c-icon :name="$popoverIcon" class="w-4 h-4 opacity-40 mb-0.5" />
-                                    </x-slot:trigger>
-                                    <x-slot:content class="{{ $popoverContentClass }}">
-                                        {{ $popover }}
-                                    </x-slot:content>
-                                </c-popover>
-                            @endif
-                        </legend>
-                    @endif
+                <div @class(["gap-4 grid", "sm:flex sm:gap-6" => $inline])>
+                    @foreach ($options as $option)
+                        <label>
+                            <div @class(["flex items-center gap-3 cursor-pointer", "!items-start" => data_get($option, $optionDescription)])>
+                                <input
+                                    type="radio"
+                                    name="{{ $modelName() }}"
+                                    value="{{ data_get($option, $optionValue) }}"
+                                    @if(data_get($option, 'disabled')) disabled @endif
+                                    {{ $attributes->whereStartsWith('wire:model') }}
+                                    {{ $attributes->class(["radio"]) }}
+                                />
 
-                        <div @class(["gap-4 grid", "sm:flex sm:gap-6" => $inline])>
-                            @foreach ($options as $option)
-                                <label>
-                                    <div @class(["flex items-center gap-3 cursor-pointer", "!items-start" => data_get($option, $optionHint)])>
-                                        <input
-                                            type="radio"
-                                            name="{{ $modelName() }}"
-                                            value="{{ data_get($option, $optionValue) }}"
-                                            @if(data_get($option, 'disabled')) disabled @endif
-
-                                            {{ $attributes->whereStartsWith('wire:model') }}
-                                            {{ $attributes->class(["radio"]) }}
-                                        />
-
-                                        <div>
-                                            {{-- NAME --}}
-                                            <div class="text-sm font-medium">
-                                                {{ data_get($option, $optionLabel) }}
-                                            </div>
-
-                                            {{-- HINT --}}
-                                            @if(data_get($option, $optionHint))
-                                                <div class="{{ $hintClass }} mt-1" x-classes="fieldset-label">
-                                                    {{ data_get($option, $optionHint) }}
-                                                </div>
-                                            @endif
-                                        </div>
+                                <div>
+                                    {{-- Name --}}
+                                    <div class="text-sm font-medium">
+                                        {{ data_get($option, $optionLabel) }}
                                     </div>
-                                </label>
-                            @endforeach
-                        </div>
 
-                        {{-- ERROR --}}
-                        @if(!$omitError && $errors->has($errorFieldName()))
-                            @foreach($errors->get($errorFieldName()) as $message)
-                                @foreach(Arr::wrap($message) as $line)
-                                    <div class="{{ $errorClass }}" x-class="text-error">{{ $line }}</div>
-                                    @break($firstErrorOnly)
-                                @endforeach
-                                @break($firstErrorOnly)
-                            @endforeach
-                        @endif
+                                    {{-- Description --}}
+                                    @if(data_get($option, $optionDescription))
+                                        <div class="{{ $descriptionClass }} mt-1">
+                                            {{ data_get($option, $optionDescription) }}
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </label>
+                    @endforeach
+                </div>
 
-                        {{-- HINT --}}
-                        @if($hint)
-                            <div class="{{ $hintClass }}" x-classes="fieldset-label">{{ $hint }}</div>
-                        @endif
-                </fieldset>
+                {{-- Validation & description --}}
+                <c-validation :for="$validationFor()" 
+                    :class="$validationClass" :container-class="$validationReserved ? 'min-h-6' : null"
+                    :description="$description" :description-class="$descriptionClass" 
+                    :omit="$validationOmit" :first-only="$validationFirst"
+                    :dismissible="$validationDismissible" />
             </div>
-            BLADE;
+        BLADE;
     }
 }

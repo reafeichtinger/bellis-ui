@@ -12,14 +12,21 @@ use Livewire\WireDirective;
  *
  * @property int $digits The number of single digit inputs to use.
  * @property ?string $id A unique identifier.
+ * @property ?string $label The label above the input.
+ * @property ?string $labelClass The class to apply to the label.
  * @property ?string $description The description below the input.
  * @property ?string $descriptionClass The class to apply to the description.
  * @property ?string $containerClass The class to apply to the container.
  * @property ?string $hiddenSymbol The symbol to use when the hidden flag is enabled. [default="disc"]
  * @property bool $hidden If the content should be shown with placeholders like a password. [default=false]
+ * @property bool $required If the input is required. Shows a '*' next to the label. [default=false]
  * @property bool $numeric If only numbers are allowed. [default=false]
  * @property bool $gap If a gap should be shown between the digits. [default=false]
  * @property ?string $gapClass The class to apply to the gap if enabled. [default="gap-3"]
+ * @property ?string $info The content to show in the info popover.
+ * @property ?string $infoIcon THe icon to use as the trigger for the info popover.
+ * @property ?string $infoTriggerClass The class to apply to the trigger icon.
+ * @property ?string $infoClass The class to apply to the info popover.
  * @property null|string|array $validationFor The property to use for validation. [default=wire:model value]
  * @property ?string $validationClass The class to apply to the validation.
  * @property bool $validationDismissible If the validation messages should be dismissable.
@@ -34,14 +41,22 @@ class Pin extends Component
     public function __construct(
         public int $digits = 6,
         public ?string $id = null,
+        public ?string $label = null,
+        public ?string $labelClass = null,
         public ?string $description = null,
         public ?string $descriptionClass = 'fieldset-label',
         public ?string $containerClass = null,
         public ?string $hiddenSymbol = 'disc',
+        public bool $required = false,
         public bool $hidden = false,
         public bool $numeric = false,
         public bool $gap = false,
         public ?string $gapClass = 'gap-3',
+        // Info popover
+        public ?string $info = null,
+        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
+        public ?string $infoClass = null,
         // Validations
         public null|string|array $validationFor = null,
         public ?string $validationClass = 'pt-1',
@@ -132,6 +147,28 @@ class Pin extends Component
                     }
                 }"
             >
+                {{-- Label --}}
+                @if($label)
+                    <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
+                        <label for="{{ $uuid }}-pin-0" @class(['w-fit', $labelClass])>
+                            {{ $label }}
+                            @if($required) <span class="text-error">*</span> @endif
+                        </label>
+                        {{-- Info --}}
+                        @if(is_string($info))
+                            <c-popover offset="4" position="top">
+                                <x-slot name="trigger" class="{{ $infoTriggerClass }}">
+                                    <c-icon :name="$infoIcon" class="w-4 h-4" />
+                                </x-slot>
+                                <x-slot name="content" class="{{ $infoClass }}">
+                                    {{ $info }}
+                                </x-slot>
+                            </c-popover>
+                        @elseif ($info)
+                            <div {{ $info->attributes->merge() }}>{{ $info }}</div>
+                        @endif
+                    </div>
+                @endif
                 <div
                     @class(["flex flex-wrap", "join" => !$gap, $gapClass => $gap])
                     id="pin{{ $uuid }}"

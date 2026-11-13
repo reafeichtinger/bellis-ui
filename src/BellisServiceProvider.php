@@ -246,7 +246,11 @@ class BellisServiceProvider extends ServiceProvider
              */
             $name = str_replace('.', '___', $name);
 
-            return "<?php \$__bladeCompiler = \$__bladeCompiler ?? null; \$loop = null; \$__env->slot({$name}, function({$functionArguments}) use ({$uses}) { \$loop = (object) \$__env->getLoopStack()[0] ?>";
+            return "<?php 
+                \$__bladeCompiler = \$__bladeCompiler ?? null; 
+                \$__env->slot({$name}, function({$functionArguments}) use ({$uses}) { 
+                    \$loop = (isset(\$__env->getLoopStack()[0])) ? \$__env->getLoopStack()[0] : null; 
+            ?>";
         });
 
         Blade::directive('endscope', function () {

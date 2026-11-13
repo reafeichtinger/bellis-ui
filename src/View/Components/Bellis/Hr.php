@@ -31,8 +31,8 @@ class Hr extends Component
         return <<<'HTML'
                 <div {{ $attributes->class("h-[2px] border-t-[length:var(--border)] border-t-base-content/15 my-5") }}>
                     <progress
-                        class="progress progress-primary hidden h-[1px]"
-                        wire:loading.class="!h-[length:var(--border)] !block"
+                        class="progress progress-primary hidden h-px"
+                        wire:loading.class="h-[length:var(--border)]! block!"
 
                         @if($progressTarget())
                             wire:target="{{ $progressTarget() }}"
