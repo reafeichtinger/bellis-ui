@@ -12,7 +12,8 @@ class Rating extends Component
 
     public function __construct(
         public ?string $id = null,
-        public int $total = 5
+        public int $total = 5,
+        public bool $allowHalves = false,
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -27,29 +28,36 @@ class Rating extends Component
         return str($this->attributes->get('class'))->match('/(rating-(..))/');
     }
 
+    public function halvesClass(int $index): string
+    {
+        return $this->allowHalves ?
+            ($index % 2 === 1 ? ' mask-half-1' : ' mask-half-2') :
+            '';
+    }
+
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
-                <div class="rating gap-1 {{ $size }}" x-cloak>
-                    <!-- NO RATING-->
+        return <<<'BLADE'
+            <div @class(['rating', 'gap-1' => !$allowHalves, $size, 'rating-half' => $allowHalves])>
+                {{-- Value zero rating --}}
+                <input
+                    type="radio"
+                    name="{{ $modelName() }}"
+                    value="0"
+                    class="rating-hidden hidden"
+                    {{ $attributes->whereStartsWith('wire:model') }}
+                />
+
+                @for ($i = 1; $i <= $total * ($allowHalves ? 2 : 1); $i++)
                     <input
                         type="radio"
                         name="{{ $modelName() }}"
-                        value="0"
-                        class="rating-hidden hidden"
+                        value="{{ $i }}"
                         {{ $attributes->whereStartsWith('wire:model') }}
+                        {{ $attributes->class(["mask mask-star-2" . $halvesClass($i)]) }}
                     />
-
-                    @for ($i = 1; $i <= $total; $i++)
-                        <input
-                            type="radio"
-                            name="{{ $modelName() }}"
-                            value="{{ $i }}"
-                            {{ $attributes->whereStartsWith('wire:model') }}
-                            {{ $attributes->class(["mask mask-star-2"]) }}
-                        />
-                    @endfor
-                </div>
-            HTML;
+                @endfor
+            </div>
+        BLADE;
     }
 }

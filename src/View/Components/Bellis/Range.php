@@ -121,7 +121,7 @@ class Range extends Component
                         min="{{ $min }}"
                         max="{{ $max }}"
                         step="{{ $step }}"
-                        {{ $attributes->merge(["class" => "range w-full", "id" => $uuid])->except('label', 'description', 'min', 'max') }}
+                        {{ $attributes->merge(["class" => "range " . ($vertical ? 'range-vertical' : 'w-full'), "id" => $uuid])->except('label', 'description', 'min', 'max') }}
                     />
                     @if ($indicator && $step)
                         <div class="flex justify-between px-2.5 mt-2 text-xs">
