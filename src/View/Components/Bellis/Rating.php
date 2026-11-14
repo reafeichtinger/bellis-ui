@@ -43,19 +43,25 @@ class Rating extends Component
             '';
     }
 
+    public function isDisabled(): bool
+    {
+        return $this->attributes->has('disabled') && $this->attributes->get('disabled') == true;
+    }
+
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div @class(['rating', 'gap-1' => !$half, 'rating-half' => $half, $size])>
+            <div @class(['rating', 'gap-1' => !$half, 'rating-half' => $half, 'opacity-50' => $isDisabled(), $size])>
                 <input type="radio" name="{{ $modelName() }}" value="0"
-                    @class(["rating-hidden", 'hidden' => !$nullable])
+                    @class(["rating-hidden disabled:cursor-not-allowed", 'hidden' => !$nullable])
+                    @if($isDisabled()) disabled @endif
                     {{ $attributes->whereStartsWith('wire:model') }}
                 />
-
                 @for ($i = 1; $i <= $total * ($half ? 2 : 1); $i++)
                     <input type="radio" name="{{ $modelName() }}" value="{{ $i * ($half ? 0.5 : 1) }}"
+                        @if($isDisabled()) disabled @endif
                         {{ $attributes->whereStartsWith('wire:model') }}
-                        {{ $attributes->class(["mask mask-star-2" . $halfClass($i)]) }}
+                        {{ $attributes->class(["mask mask-star-2 disabled:cursor-not-allowed" . $halfClass($i)]) }}
                     />
                 @endfor
             </div>
