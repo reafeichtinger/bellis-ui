@@ -6,6 +6,17 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+/**
+ * Rating is a set of radio buttons that allow the user to rate something.
+ *
+ * @property ?string $id A unique identifier.
+ * @property int $total The number of elements and max. value.
+ * @property ?string $size The class to apply to the container, usually used for size.
+ * @property bool $half If selecting half values should be allowed. [default=false]
+ * @property bool $nullable If setting the value to 0 should be possible. [default=false]
+ *
+ * @slot  mixed  $indicator  If an indicator should be shown, a custom indicator or a custom @slot.
+ */
 class Rating extends Component
 {
     public string $uuid;
@@ -13,7 +24,9 @@ class Rating extends Component
     public function __construct(
         public ?string $id = null,
         public int $total = 5,
-        public bool $allowHalves = false,
+        public ?string $size = null,
+        public bool $half = false,
+        public bool $nullable = false,
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -23,14 +36,9 @@ class Rating extends Component
         return $this->attributes->whereStartsWith('wire:model')->first();
     }
 
-    public function size(): ?string
+    public function halfClass(int $index): string
     {
-        return str($this->attributes->get('class'))->match('/(rating-(..))/');
-    }
-
-    public function halvesClass(int $index): string
-    {
-        return $this->allowHalves ?
+        return $this->half ?
             ($index % 2 === 1 ? ' mask-half-1' : ' mask-half-2') :
             '';
     }
@@ -38,23 +46,16 @@ class Rating extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div @class(['rating', 'gap-1' => !$allowHalves, $size, 'rating-half' => $allowHalves])>
-                {{-- Value zero rating --}}
-                <input
-                    type="radio"
-                    name="{{ $modelName() }}"
-                    value="0"
-                    class="rating-hidden hidden"
+            <div @class(['rating', 'gap-1' => !$half, 'rating-half' => $half, $size])>
+                <input type="radio" name="{{ $modelName() }}" value="0"
+                    @class(["rating-hidden", 'hidden' => !$nullable])
                     {{ $attributes->whereStartsWith('wire:model') }}
                 />
 
-                @for ($i = 1; $i <= $total * ($allowHalves ? 2 : 1); $i++)
-                    <input
-                        type="radio"
-                        name="{{ $modelName() }}"
-                        value="{{ $i }}"
+                @for ($i = 1; $i <= $total * ($half ? 2 : 1); $i++)
+                    <input type="radio" name="{{ $modelName() }}" value="{{ $i * ($half ? 0.5 : 1) }}"
                         {{ $attributes->whereStartsWith('wire:model') }}
-                        {{ $attributes->class(["mask mask-star-2" . $halvesClass($i)]) }}
+                        {{ $attributes->class(["mask mask-star-2" . $halfClass($i)]) }}
                     />
                 @endfor
             </div>
