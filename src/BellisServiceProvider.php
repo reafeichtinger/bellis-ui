@@ -93,6 +93,7 @@ use Bellis\View\Components\Bellis\ThemeToggle;
 use Bellis\View\Components\Bellis\TimelineItem;
 use Bellis\View\Components\Bellis\Toast;
 use Bellis\View\Components\Bellis\Toggle;
+use Bellis\View\Components\Bellis\ToggleIcon;
 use Bellis\View\Components\Bellis\Validation;
 use Bellis\View\Components\Bellis\ValidationGroup;
 use Bellis\View\Support\CTagBladeCompiler;
@@ -207,6 +208,7 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.timeline-item', TimelineItem::class);
         Blade::component('bellis.toast', Toast::class);
         Blade::component('bellis.toggle', Toggle::class);
+        Blade::component('bellis.toggle-icon', ToggleIcon::class);
         Blade::component('bellis.validation-group', ValidationGroup::class);
         Blade::component('bellis.validation', Validation::class);
     }

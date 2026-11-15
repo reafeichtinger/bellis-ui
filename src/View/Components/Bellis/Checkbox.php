@@ -7,17 +7,26 @@ use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 /**
- * A checkbox component, usually used in forms.
+ * Checkboxes are used to select or deselect a value.
  *
  * @property ?string $id A unique identifier.
- * @property ?string $label The label of the checkbox.
- * @property ?string $description The description of the checkbox.
+ * @property ?string $label The label above the input.
+ * @property ?string $labelClass The class to apply to the label.
+ * @property ?string $description The description below the input.
  * @property ?string $descriptionClass The class to apply to the description.
- * @property bool $right If the checkbox should be placed on the right. [default=false]
- * @property ?string $errorField The field to show validation errors for – wire:model value by default
- * @property ?string $errorClass The class to apply to the validation errors.
- * @property bool $omitError If the validation errors should be hidden. [default=false]
- * @property bool $firstErrorOnly If only the first validation error should be shown. [default=false]
+ * @property ?string $containerClass The class to apply to the container.
+ * @property bool $flip If the checkbox should be shown on the opposite site. [default=false]
+ * @property bool $vertical If the checkbox should be shown in vertical alignment. [default=false]
+ * @property ?string $info The content to show in the info popover.
+ * @property ?string $infoIcon THe icon to use as the trigger for the info popover.
+ * @property ?string $infoTriggerClass The class to apply to the trigger icon.
+ * @property ?string $infoClass The class to apply to the info popover.
+ * @property null|string|array $validationFor The property to use for validation. [default=wire:model value]
+ * @property ?string $validationClass The class to apply to the validation.
+ * @property bool $validationDismissible If the validation messages should be dismissable.
+ * @property bool $validationOmit If the validation errors should be hidden. [default=false]
+ * @property bool $validationFirst If only the first validation should be shown. [default=false]
+ * @property bool $validationReserved .If the space for a single validation message should be reserved. [default=false]
  */
 class Checkbox extends Component
 {
@@ -26,15 +35,24 @@ class Checkbox extends Component
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
+        public ?string $labelClass = 'text-sm font-medium text-wrap',
         public ?string $description = null,
-        public ?string $descriptionClass = 'fieldset-label',
-        public ?bool $right = false,
-
+        public ?string $descriptionClass = 'label text-sm text-wrap',
+        public ?string $containerClass = null,
+        public bool $flip = false,
+        public bool $vertical = false,
+        // Info popover
+        public ?string $info = null,
+        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
+        public ?string $infoClass = null,
         // Validations
-        public ?string $errorField = null,
-        public ?string $errorClass = 'text-error',
-        public ?bool $omitError = false,
-        public ?bool $firstErrorOnly = false,
+        public null|string|array $validationFor = null,
+        public ?string $validationClass = 'pt-1',
+        public bool $validationDismissible = false,
+        public bool $validationOmit = false,
+        public bool $validationFirst = false,
+        public bool $validationReserved = false,
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
@@ -44,59 +62,53 @@ class Checkbox extends Component
         return $this->attributes->whereStartsWith('wire:model')->first();
     }
 
-    public function errorFieldName(): ?string
+    public function validationFor(): null|string|array
     {
-        return $this->errorField ?? $this->modelName();
+        return $this->validationFor ?? $this->modelName();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div>
-                <fieldset class="fieldset">
-                    <div class="w-full">
-                        <label @class(["flex gap-3 items-center cursor-pointer", "justify-between" => $right, "!items-start" => $description])>
-
-                            {{-- Checkbox --}}
-                            <input
-                                id="{{ $uuid }}"
-                                type="checkbox"
-                                {{
-                                    $attributes->whereDoesntStartWith("id")
-                                        ->class(["order-2" => $right])
-                                        ->merge(["class" => "checkbox checked:checkbox-primary"])
-                                 }}
-                            />
-
-                            {{-- Label --}}
-                             <div @class(["order-1" => $right])>
-                                <div class="text-sm font-medium">
-                                    {{ $label }}
-
-                                    @if($attributes->get('required'))
-                                        <span class="text-error">*</span>
-                                    @endif
-                                </div>
-
-                                {{-- Description --}}
-                                @if($description)
-                                    <div class="{{ $descriptionClass }}" x-classes="fieldset-label">{{ $description }}</div>
+            <div @class([$containerClass])>
+                <div class="w-full">
+                    <label @class([
+                        "flex gap-3 items-center cursor-pointer items-start", 
+                        "flex-col-reverse" => $vertical, 
+                        "flex-col" => $vertical && $flip, 
+                        "justify-between" => $flip && !$vertical, 
+                        ])>
+                        {{-- checkbox --}}
+                        <input
+                            {{ $attributes->whereDoesntStartWith('id')
+                                ->class([
+                                    'checkbox', 
+                                    'checked:checkbox-primary' => !str_contains($attributes->get('class'), 'checkbox-'), 
+                                    "order-2" => $flip
+                                ])
+                                ->merge(['id' => $uuid, 'type' => 'checkbox'])
+                        }} />
+                        {{-- LABEL --}}
+                         <div @class(["order-1" => $flip])>
+                            <div @class([$labelClass])>
+                                {{ $label }}
+                                @if($attributes->get('required'))
+                                    <span class="text-error">*</span>
                                 @endif
                             </div>
-                        </label>
-                    </div>
+                            {{-- Description --}}
+                            @if($description)
+                                <p class="{{ $descriptionClass }}">{{ $description }}</p>
+                            @endif
+                        </div>
+                    </label>
+                </div>
 
-                    {{-- Validation --}}
-                    @if(!$omitError && $errors->has($errorFieldName()))
-                        @foreach($errors->get($errorFieldName()) as $message)
-                            @foreach(Arr::wrap($message) as $line)
-                                <div class="{{ $errorClass }}" x-class="text-error">{{ $line }}</div>
-                                @break($firstErrorOnly)
-                            @endforeach
-                            @break($firstErrorOnly)
-                        @endforeach
-                    @endif
-                </fieldset>
+                {{-- Validation --}}
+                <c-validation :for="$validationFor()" 
+                    :class="$validationClass" :container-class="$validationReserved ? 'min-h-6' : null"
+                    :omit="$validationOmit" :first-only="$validationFirst"
+                    :dismissible="$validationDismissible" />
             </div>
         BLADE;
     }
