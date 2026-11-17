@@ -32,8 +32,7 @@ trait Toast
 
         $this->js('toast(' . json_encode(['toast' => $toast]) . ')');
 
-        session()->flash('bellis.toast.title', $title);
-        session()->flash('bellis.toast.description', $description);
+        session()->flash('bellis.toast', $toast);
 
         if ($redirectTo) {
             return $this->redirect($redirectTo, navigate: true);
