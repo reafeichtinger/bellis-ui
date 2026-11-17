@@ -97,7 +97,7 @@ class Header extends Component
                         @if($divider) <hr @class(["absolute inset-0 w-full col-span-full inline-flex mbs-0 border-none h-(--border) bg-base-content/15 rounded-(--border)", $dividerClass])/> @endif
                         @if($progress)
                             <progress wire:loading @if(is_string($progress)) wire:target="{{ $progress }}" @endif
-                                @class(["progress h-(--border) absolute inset-0 w-full col-span-full inline-flex mbs-0", $progressClass])>
+                                @class(["absolute inset-0 w-full col-span-full inline-flex mbs-0 progress h-(--border)", $progressClass])>
                             </progress>
                         @endif
                     </div>
