@@ -5,7 +5,16 @@ namespace Bellis\View\Components\Bellis;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Livewire\WireDirective;
 
+/**
+ * Tabs can be used to easily swap content depending on selection.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $labelClass The classes that should be applied to each label.
+ * @property ?string $activeClass The classes that should be applied to each label if active.
+ * @property ?string $contentClass The classes that should be applied to each content.
+ */
 class Tabs extends Component
 {
     public string $uuid;
@@ -14,28 +23,28 @@ class Tabs extends Component
         public ?string $id = null,
         public ?string $labelClass = null,
         public ?string $activeClass = null,
-        public ?string $contentClass = null,
-        public string $tabsClass = 'scrollbar-none flex-nowrap overflow-x-auto',
+        public ?string $contentClass = 'bg-base-100 p-6',
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
     }
 
-    public function uuid(): string
+    public function entangle(?WireDirective $model = null): string
     {
-        return $this->uuid . $this->attributes->wire('model')->value();
+        return "\$wire.entangle('{$model->value}')" . (str_contains($model->directive, 'live') ? '.live' : '');
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
             <div
-                x-data="{ selected: $wire.entangle($attributes->wire('model')) }"
-                x-class="scrollbar-none flex-nowrap overflow-x-auto"
-            >
-                {{-- Tabs --}}
-                 <div id="{{ $uuid() }}-labels" wire:ignore {{ $attributes->except(['wire:model', 'wire:model.live'])->class(["tabs tabs-border", $tabsClass]) }}></div>
-                {{-- ORIGINAL DATA --}}
-                 <div>{{ $slot }}</div>
+                {{ $attributes->whereDoesntStartWith('x-data')->merge([
+                    'id' => $uuid,
+                    'class' => 'tabs',
+                    'role' => 'tablist',
+                ]) }}
+                x-data="{ selected: {{ $entangle($attributes->wire('model')) }} }"
+            > 
+                {{ $slot }}
             </div>
         BLADE;
     }
