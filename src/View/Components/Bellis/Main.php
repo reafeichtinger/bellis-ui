@@ -18,7 +18,7 @@ class Main extends Component
         public ?bool $fullWidth = false,
         public ?bool $withNav = false,
         public ?string $collapseText = 'Collapse',
-        public ?string $collapseIcon = 'bars-3-bottom-right',
+        public ?string $collapseIcon = 'menu',
         public ?bool $collapsible = false,
     ) {
         $this->url = route('bellis.toogle-sidebar', absolute: false);

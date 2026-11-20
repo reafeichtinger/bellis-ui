@@ -24,12 +24,10 @@ use Bellis\View\Components\Bellis\Diff;
 use Bellis\View\Components\Bellis\Divider;
 use Bellis\View\Components\Bellis\Dock;
 use Bellis\View\Components\Bellis\DockItem;
-use Bellis\View\Components\Bellis\Drawer;
 use Bellis\View\Components\Bellis\Dropdown;
 use Bellis\View\Components\Bellis\Editor;
 use Bellis\View\Components\Bellis\Fab;
 use Bellis\View\Components\Bellis\FabItem;
-use Bellis\View\Components\Bellis\File;
 use Bellis\View\Components\Bellis\Form;
 use Bellis\View\Components\Bellis\Group;
 use Bellis\View\Components\Bellis\H1;
@@ -140,7 +138,6 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.divider', Divider::class);
         Blade::component('bellis.dock-item', DockItem::class);
         Blade::component('bellis.dock', Dock::class);
-        Blade::component('bellis.drawer', Drawer::class);
         Blade::component('bellis.dropdown', Dropdown::class);
         Blade::component('bellis.editor', Editor::class);
         Blade::component('bellis.fab-item', FabItem::class);
@@ -250,8 +247,8 @@ class BellisServiceProvider extends ServiceProvider
 
             return "<?php 
                 \$__bladeCompiler = \$__bladeCompiler ?? null; 
-                \$__env->slot({$name}, function({$functionArguments}) use ({$uses}) { 
-                    \$loop = (isset(\$__env->getLoopStack()[0])) ? \$__env->getLoopStack()[0] : null; 
+                \$__env->slot({$name}, function({$functionArguments}) use ({$uses}) {
+                    \$loop = (isset(\$__env->getLoopStack()[0])) ? (object) \$__env->getLoopStack()[0] : null; 
             ?>";
         });
 

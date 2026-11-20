@@ -11,12 +11,13 @@ use Illuminate\View\Component;
  * A menu item for use in menues.
  *
  * @property ?string $id A unique identifier.
- * @property ?string $title The text content of the component.
- * @property ?string $icon An icon to display before the title.
+ * @property ?string $label The text content of the component.
+ * @property ?string $labelClass The class to apply to the label.
+ * @property ?string $icon An icon to display before the label.
  * @property ?string $iconClass The class to apply to the icon.
- * @property ?string $activeIcon An icon to display before the title if the menu item is active.
+ * @property ?string $activeIcon An icon to display before the label if the menu item is active.
  * @property ?string $activeIconClass The class to apply to the active icon.
- * @property ?string $badge A badge to display after the title.
+ * @property ?string $badge A badge to display after the label.
  * @property ?string $badgeClass The class to apply to the badge.
  * @property ?string $spinner If a spinner should be shown while loading or the target function.
  * @property ?string $tooltip The tooltip to be shown on hover.
@@ -35,7 +36,8 @@ class MenuItem extends Component
 
     public function __construct(
         public ?string $id = null,
-        public ?string $title = null,
+        public ?string $label = null,
+        public ?string $labelClass = null,
         public ?string $icon = null,
         public ?string $iconClass = null,
         public ?string $activeIcon = null,
@@ -122,14 +124,14 @@ class MenuItem extends Component
                         <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner loading-xs w-5 h-5 @if($icon) my-1 @endif"></span>
                     @endif
                     @if(($active || ($activeByRoute && $routeMatches($exact))) && $activeIcon)
-                        <c-icon :name="$activeIcon" @class(["-my-px", $activeIconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />
+                        <c-icon :name="$activeIcon" @class(["my-px -mx-0.5", $activeIconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />
                     @elseif($icon)
-                        <c-icon :name="$icon" @class(["-my-px", $iconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />
+                        <c-icon :name="$icon" @class(["my-px -mx-0.5", $iconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />
                     @endif
-                    @if ($title || $slot->hasActualContent() || $badge)
-                        <span @class(["bellis-hideable whitespace-nowrap", "truncate" => !$horizontal])>
-                            @if($title)
-                                {{ $title }}
+                    @if ($label || $slot->hasActualContent() || $badge)
+                        <span @class(["bellis-hideable whitespace-nowrap is-drawer-close:hidden", "truncate" => !$horizontal, $labelClass])>
+                            @if($label)
+                                {{ $label }}
                             @else
                                 {{ $slot }}
                             @endif

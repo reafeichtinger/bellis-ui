@@ -10,8 +10,8 @@ use Illuminate\View\Component;
  * A submenu for use in menues.
  *
  * @property ?string $id A unique identifier.
- * @property ?string $title The text content of the component.
- * @property ?string $icon An icon to display before the title.
+ * @property ?string $label The text content of the component.
+ * @property ?string $icon An icon to display before the label.
  * @property ?string $iconClass The class to apply to the icon.
  * @property bool $activeByChild If the submenu should be marked as active if a child is active. [default=true]
  * @property bool $openByChild If the submenu should be marked as open if a child is active. [default=true]
@@ -25,7 +25,7 @@ class MenuSub extends Component
 
     public function __construct(
         public ?string $id = null,
-        public ?string $title = null,
+        public ?string $label = null,
         public ?string $icon = null,
         public ?string $iconClass = null,
         public bool $activeByChild = true,
@@ -70,9 +70,9 @@ class MenuSub extends Component
                             @if($horizontal) x-ref="sub" @endif
                         >
                             @if($icon) <c-icon :name="$icon" @class(['inline-flex my-0.5', $iconClass]) /> @endif
-                            <span class="bellis-hideable whitespace-nowrap truncate">{{ $title }}</span>
+                            <span class="bellis-hideable whitespace-nowrap truncate is-drawer-close:hidden">{{ $label }}</span>
                         </summary>
-                        <ul @class(["bellis-hideable",  "z-10 mt-1" => $horizontal]) @if($horizontal) x-anchor.bottom-start="$refs.sub" @endif>
+                        <ul @class(["bellis-hideable is-drawer-close:hidden",  "z-10 mt-1" => $horizontal]) @if($horizontal) x-anchor.bottom-start="$refs.sub" @endif>
                             {{ $slot }}
                         </ul>
                     </details>
