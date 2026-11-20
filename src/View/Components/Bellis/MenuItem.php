@@ -19,6 +19,7 @@ use Illuminate\View\Component;
  * @property ?string $badge A badge to display after the title.
  * @property ?string $badgeClass The class to apply to the badge.
  * @property ?string $spinner If a spinner should be shown while loading or the target function.
+ * @property ?string $tooltip The tooltip to be shown on hover.
  * @property ?string $link The link of the menu item.
  * @property bool $external If the $link is an external website or not. [default=false]
  * @property ?string $route The route name to link to. Overwrites $link.
@@ -42,6 +43,7 @@ class MenuItem extends Component
         public ?string $badge = null,
         public ?string $badgeClass = null,
         public ?string $spinner = null,
+        public ?string $tooltip = null,
         public ?string $link = null,
         public ?bool $external = false,
         public ?string $route = null,
@@ -103,8 +105,12 @@ class MenuItem extends Component
             <li id="{{ $uuid }}" @class(['menu-disabled' => $disabled])>
                 <a {{ $attributes->class([
                             "py-1.5 px-3 hover:text-inherit whitespace-nowrap",
-                            "bellis-active-menu $activeClass" => ($active || ($activeByRoute && $routeMatches($exact)))
+                            "bellis-active-menu $activeClass" => ($active || ($activeByRoute && $routeMatches($exact))),
+                            "tooltip" => $tooltip,
+                            "tooltip-right rtl:tooltip-left" => $tooltip && !$horizontal,
+                            "tooltip-bottom" => $tooltip && $horizontal,
                     ]) }}
+                    @if($tooltip) data-tip="{{ $tooltip }}" @endif
                     @if($getHref())
                         href="{{ $getHref() }}"
                         @if($external) target="_blank" @endif
@@ -120,14 +126,16 @@ class MenuItem extends Component
                     @elseif($icon)
                         <c-icon :name="$icon" @class(["-my-px", $iconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />
                     @endif
-                    <span @class(["bellis-hideable whitespace-nowrap", "truncate" => !$horizontal])>
-                        @if($title)
-                            {{ $title }}
-                        @else
-                            {{ $slot }}
-                        @endif
-                        @if($badge) <span @class(['badge badge-sm', $badgeClass])>{{ $badge }}</span> @endif
-                    </span>
+                    @if ($title || $slot->hasActualContent() || $badge)
+                        <span @class(["bellis-hideable whitespace-nowrap", "truncate" => !$horizontal])>
+                            @if($title)
+                                {{ $title }}
+                            @else
+                                {{ $slot }}
+                            @endif
+                            @if($badge) <span @class(['badge badge-sm', $badgeClass])>{{ $badge }}</span> @endif
+                        </span>
+                    @endif
                 </a>
             </li>
         BLADE;
