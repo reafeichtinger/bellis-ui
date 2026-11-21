@@ -127,7 +127,7 @@ class Carousel extends Component
                                       ])
                                 >
                                     {{-- Title --}}
-                                    <h3 class="w-full text-2xl lg:text-3xl font-bold text-white">{{ data_get($slide, 'title') }}</h3>
+                                    <h3 class="w-full text-2xl lg:text-3xl font-bold text-white" data-toc-hide>{{ data_get($slide, 'title') }}</h3>
 
                                     {{-- Description --}}
                                     <div class="w-full text-sm text-white mb-5">{{ data_get($slide, 'description') }}</div>

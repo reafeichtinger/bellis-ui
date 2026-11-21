@@ -90,6 +90,7 @@ use Bellis\View\Components\Bellis\Textarea;
 use Bellis\View\Components\Bellis\ThemeToggle;
 use Bellis\View\Components\Bellis\TimelineItem;
 use Bellis\View\Components\Bellis\Toast;
+use Bellis\View\Components\Bellis\Toc;
 use Bellis\View\Components\Bellis\Toggle;
 use Bellis\View\Components\Bellis\ToggleIcon;
 use Bellis\View\Components\Bellis\Validation;
@@ -203,6 +204,7 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.textarea', Textarea::class);
         Blade::component('bellis.theme-toggle', ThemeToggle::class);
         Blade::component('bellis.timeline-item', TimelineItem::class);
+        Blade::component('bellis.toc', Toc::class);
         Blade::component('bellis.toast', Toast::class);
         Blade::component('bellis.toggle', Toggle::class);
         Blade::component('bellis.toggle-icon', ToggleIcon::class);
