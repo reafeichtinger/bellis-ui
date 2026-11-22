@@ -74,6 +74,7 @@ use Bellis\View\Components\Bellis\ProgressRadial;
 use Bellis\View\Components\Bellis\Radio;
 use Bellis\View\Components\Bellis\Range;
 use Bellis\View\Components\Bellis\Rating;
+use Bellis\View\Components\Bellis\Resizable;
 use Bellis\View\Components\Bellis\Select;
 use Bellis\View\Components\Bellis\SelectGroup;
 use Bellis\View\Components\Bellis\Signature;
@@ -189,6 +190,7 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.radio', Radio::class);
         Blade::component('bellis.range', Range::class);
         Blade::component('bellis.rating', Rating::class);
+        Blade::component('bellis.resizable', Resizable::class);
         Blade::component('bellis.select-group', SelectGroup::class);
         Blade::component('bellis.select', Select::class);
         Blade::component('bellis.signature', Signature::class);
