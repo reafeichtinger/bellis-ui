@@ -39,50 +39,70 @@ class Resizable extends Component
                     width: null,
                     height: null,
                     edge: null,
-                    sx: 0,
-                    sy: 0,
-                    sw: 0,
-                    sh: 0,
+                    sx: 0, sy: 0, sw: 0, sh: 0,
+                    lastTap: 0,
+                    rafId: null,
                     init() {
                         this.onResize = this.onResize.bind(this);
                         this.onResizeEnd = this.onResizeEnd.bind(this);
                     },
                     onResizeStart(e, edge) {
-                        e.preventDefault(); e.stopPropagation();
-                        this.resizing = true;
                         this.edge = edge;
+                        const now = Date.now();
+                        if (now - this.lastTap < 300) {
+                            this.width = this.edge === 'end' || this.edge === 'start' ? null : this.width;
+                            this.height = this.edge === 'top' || this.edge === 'bottom' ? null : this.height;
+                            this.lastTap = 0;
+                        } else {
+                            this.lastTap = now;
+                        }
+                        e.preventDefault();
+                        e.stopPropagation();
+                        this.resizing = true;
                         this.sx = e.pageX;
                         this.sy = e.pageY;
                         this.sw = this.el.clientWidth;
                         this.sh = this.el.clientHeight;
+                        this.el.setPointerCapture(e.pointerId);
                         window.addEventListener('pointermove', this.onResize, { passive: false });
                         window.addEventListener('pointerup', this.onResizeEnd);
+                        window.addEventListener('pointercancel', this.onResizeEnd);
+                        document.documentElement.classList.add('resizing');
                     },
                     onResize(e) {
                         e.preventDefault();
-                        const dx = e.pageX - this.sx;
-                        const dy = e.pageY - this.sy;
-                        switch (this.edge) {
-                            case 'end':
-                                this.width = Math.max(1, this.sw + dx) + 'px';
-                                break;
-                            case 'start':
-                                this.width = Math.max(1, this.sw - dx) + 'px';
-                                break;
-                            case 'bottom':
-                                this.height = Math.max(1, this.sh + dy) + 'px';
-                                break;
-                            case 'top':
-                                this.height = Math.max(1, this.sh - dy) + 'px';
-                                break;
-                        }
+                        if (this.rafId) return;
+                        this.rafId = requestAnimationFrame(() => {
+                            this.rafId = null;
+                            const dx = e.pageX - this.sx;
+                            const dy = e.pageY - this.sy;
+                            switch (this.edge) {
+                                case 'end':
+                                    this.width = Math.max(1, this.sw + dx) + 'px';
+                                    break;
+                                case 'start':
+                                    this.width = Math.max(1, this.sw - dx) + 'px';
+                                    break;
+                                case 'bottom':
+                                    this.height = Math.max(1, this.sh + dy) + 'px';
+                                    break;
+                                case 'top':
+                                    this.height = Math.max(1, this.sh - dy) + 'px';
+                                    break;
+                            }
+                        });
                     },
-                    onResizeEnd() {
+                    onResizeEnd(e) {
+                        if (this.rafId) {
+                            cancelAnimationFrame(this.rafId);
+                            this.rafId = null;
+                        }
                         this.resizing = false;
                         this.edge = null;
                         window.removeEventListener('pointermove', this.onResize);
                         window.removeEventListener('pointerup', this.onResizeEnd);
-                        document.documentElement.classList.remove('resizing');
+                        window.removeEventListener('pointercancel', this.onResizeEnd);
+                        this.$dispatch('rezisable-updated', { id: '{{ $id }}', width: this.width ?? `${this.el.clientWidth}px`, height: this.height ?? `${this.el.clientHeight}px` });
                     },
                     get style() {
                         const parts = [];
@@ -95,12 +115,12 @@ class Resizable extends Component
                 {{-- Top --}}
                 @if ($top && !$topIcon)
                     <div
-                        class="absolute -top-1.5 left-0 right-0 h-3 flex items-center justify-center cursor-n-resize group z-5"
+                        class="absolute touch-none -top-1.5 left-0 right-0 h-3 flex items-center justify-center cursor-n-resize group z-5"
                         x-on:pointerdown="onResizeStart($event, 'top')"
                     > <span @class(['block w-full rounded-full bg-transparent transition-colors duration-150 h-(--border) group-hover:bg-primary', $topClass])></span>
                     </div>
                 @elseif ($top && $topIcon)
-                    <div class="absolute left-0 right-0 -top-2 flex items-center justify-center">
+                    <div class="absolute touch-none left-0 right-0 -top-2 flex items-center justify-center">
                         <div x-on:pointerdown="onResizeStart($event, 'top')" 
                             @class(['cursor-n-resize z-5 flex items-center justify-center px-1 bg-base-200 hover:bg-neutral rounded-field border border-neutral text-base-content/50', $topClass])>
                             <c-icon :name="$topIcon" class="h-4 w-4"/>
@@ -111,12 +131,12 @@ class Resizable extends Component
                 {{-- End (right) --}}
                 @if ($end && !$endIcon)
                     <div
-                        class="absolute -right-1.5 top-0 bottom-0 w-3 flex items-center justify-center cursor-e-resize group z-5"
+                        class="absolute touch-none -right-1.5 top-0 bottom-0 w-3 flex items-center justify-center cursor-e-resize group z-5"
                         x-on:pointerdown="onResizeStart($event, 'end')"
                     > <span @class(['block h-full rounded-full bg-transparent transition-colors duration-150 w-(--border) group-hover:bg-primary', $endClass])></span>
                     </div>
                 @elseif ($end && $endIcon)
-                    <div class="absolute -right-2 top-0 bottom-0 flex items-center justify-center">
+                    <div class="absolute touch-none -right-2 top-0 bottom-0 flex items-center justify-center">
                         <div x-on:pointerdown="onResizeStart($event, 'end')" 
                             @class(['cursor-e-resize z-5 flex items-center justify-center py-1 bg-base-200 hover:bg-neutral rounded-field border border-neutral text-base-content/50', $endClass])>
                             <c-icon :name="$endIcon" class="h-4 w-4"/>
@@ -127,12 +147,12 @@ class Resizable extends Component
                 {{-- Bottom --}}
                 @if ($bottom && !$bottomIcon)
                     <div
-                        class="absolute -bottom-1.5 left-0 right-0 h-3 flex items-center justify-center cursor-s-resize group z-5"
+                        class="absolute touch-none -bottom-1.5 left-0 right-0 h-3 flex items-center justify-center cursor-s-resize group z-5"
                         x-on:pointerdown="onResizeStart($event, 'bottom')"
                     > <span @class(['block w-full rounded-full bg-transparent transition-colors duration-150 h-(--border) group-hover:bg-primary', $bottomClass])></span>
                     </div>
                 @elseif ($bottom && $bottomIcon)
-                    <div class="absolute left-0 right-0 -bottom-2 flex items-center justify-center">
+                    <div class="absolute touch-none left-0 right-0 -bottom-2 flex items-center justify-center">
                         <div x-on:pointerdown="onResizeStart($event, 'bottom')" 
                             @class(['cursor-s-resize z-5 flex items-center justify-center px-1 bg-base-200 hover:bg-neutral rounded-field border border-neutral text-base-content/50', $bottomClass])>
                             <c-icon :name="$bottomIcon" class="h-4 w-4"/>
@@ -143,12 +163,12 @@ class Resizable extends Component
                 {{-- Start (left) --}}
                 @if ($start && !$startIcon)
                     <div
-                        class="absolute -left-1.5 top-0 bottom-0 w-3 flex items-center justify-center cursor-w-resize group z-5"
+                        class="absolute touch-none -left-1.5 top-0 bottom-0 w-3 flex items-center justify-center cursor-w-resize group z-5"
                         x-on:pointerdown="onResizeStart($event, 'start')"
                     > <span @class(['block h-full rounded-full bg-transparent transition-colors duration-150 w-(--border) group-hover:bg-primary', $startClass])></span>
                     </div>
                 @elseif ($start && $startIcon)
-                    <div class="absolute -left-2 top-0 bottom-0 flex items-center justify-center">
+                    <div class="absolute touch-none -left-2 top-0 bottom-0 flex items-center justify-center">
                         <div x-on:pointerdown="onResizeStart($event, 'start')" 
                             @class(['cursor-w-resize z-5 flex items-center justify-center py-1 bg-base-200 hover:bg-neutral rounded-field border border-neutral text-base-content/50', $startClass])>
                             <c-icon :name="$startIcon" class="h-4 w-4"/>
