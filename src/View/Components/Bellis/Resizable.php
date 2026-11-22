@@ -23,6 +23,7 @@ class Resizable extends Component
         public ?string $startClass = null,
         public ?string $startIcon = null,
         public ?string $contentClass = 'overflow-auto',
+        public bool $persist = false,
     ) {
         $this->id ??= $this->generateUuid();
     }
@@ -36,8 +37,8 @@ class Resizable extends Component
                 x-data="{
                     el: $el,
                     resizing: false,
-                    width: null,
-                    height: null,
+                    width: localStorage.getItem('bellis-resizable-{{ $id }}-width') ?? null,
+                    height: localStorage.getItem('bellis-resizable-{{ $id }}-height') ?? null,
                     edge: null,
                     sx: 0, sy: 0, sw: 0, sh: 0,
                     lastTap: 0,
@@ -47,6 +48,8 @@ class Resizable extends Component
                         this.onResizeEnd = this.onResizeEnd.bind(this);
                     },
                     onResizeStart(e, edge) {
+                        e.preventDefault();
+                        e.stopPropagation();
                         this.edge = edge;
                         const now = Date.now();
                         if (now - this.lastTap < 300) {
@@ -56,8 +59,6 @@ class Resizable extends Component
                         } else {
                             this.lastTap = now;
                         }
-                        e.preventDefault();
-                        e.stopPropagation();
                         this.resizing = true;
                         this.sx = e.pageX;
                         this.sy = e.pageY;
@@ -103,6 +104,10 @@ class Resizable extends Component
                         window.removeEventListener('pointerup', this.onResizeEnd);
                         window.removeEventListener('pointercancel', this.onResizeEnd);
                         this.$dispatch('rezisable-updated', { id: '{{ $id }}', width: this.width ?? `${this.el.clientWidth}px`, height: this.height ?? `${this.el.clientHeight}px` });
+                        @if ($persist) 
+                        localStorage.setItem('bellis-resizable-{{ $id }}-width', this.width);
+                        localStorage.setItem('bellis-resizable-{{ $id }}-height', this.height);
+                        @endif
                     },
                     get style() {
                         const parts = [];
