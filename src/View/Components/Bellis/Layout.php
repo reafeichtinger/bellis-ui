@@ -51,7 +51,7 @@ class Layout extends Component
 
                     @if($sidebar) <div {{$sidebar->attributes->merge([])}}>{{ $sidebar }}</div> @endif
 
-                    <main {{ $attributes->merge(['class' => 'flex-1 min-h-screen']) }}>
+                    <main {{ $attributes->merge(['class' => 'relative min-h-screen max-h-screen overflow-y-auto flex-1']) }}>
                         {{ $slot }}
                     </main>
                     
