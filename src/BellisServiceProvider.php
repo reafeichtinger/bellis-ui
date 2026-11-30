@@ -54,6 +54,7 @@ use Bellis\View\Components\Bellis\InputTel;
 use Bellis\View\Components\Bellis\InputTime;
 use Bellis\View\Components\Bellis\InputUrl;
 use Bellis\View\Components\Bellis\Kbd;
+use Bellis\View\Components\Bellis\Layout;
 use Bellis\View\Components\Bellis\ListItem;
 use Bellis\View\Components\Bellis\Loading;
 use Bellis\View\Components\Bellis\Main;
@@ -170,6 +171,7 @@ class BellisServiceProvider extends ServiceProvider
         Blade::component('bellis.input-url', InputUrl::class);
         Blade::component('bellis.input', Input::class);
         Blade::component('bellis.kbd', Kbd::class);
+        Blade::component('bellis.layout', Layout::class);
         Blade::component('bellis.list-item', ListItem::class);
         Blade::component('bellis.loading', Loading::class);
         Blade::component('bellis.main', Main::class);
