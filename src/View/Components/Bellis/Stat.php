@@ -26,7 +26,7 @@ use Illuminate\View\Component;
 class Stat extends Component
 {
     public string $uuid;
-    public string $tooltipPosition = 'lg:tooltip-top';
+    public string $tooltipPosition = 'tooltip-top';
 
     public function __construct(
         public ?string $id = null,
@@ -47,10 +47,10 @@ class Stat extends Component
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
         $this->tooltip ??= $this->tooltipLeft ?? $this->tooltipRight ?? $this->tooltipBottom;
         $this->tooltipPosition = match (true) {
-            $this->tooltipLeft !== null => 'lg:tooltip-left',
-            $this->tooltipRight !== null => 'lg:tooltip-right',
-            $this->tooltipBottom !== null => 'lg:tooltip-bottom',
-            default => 'lg:tooltip-top',
+            $this->tooltipLeft !== null => 'tooltip-left',
+            $this->tooltipRight !== null => 'tooltip-right',
+            $this->tooltipBottom !== null => 'tooltip-bottom',
+            default => 'tooltip-top',
         };
     }
 
@@ -66,7 +66,7 @@ class Stat extends Component
                     <div
                 @endif
 
-                    {{ $attributes->class(["bg-base-100 rounded-lg px-5 py-4  w-full", "lg:tooltip $tooltipPosition" => $tooltip]) }}
+                    {{ $attributes->class(["bg-base-100 rounded-lg px-5 py-4  w-full", "tooltip $tooltipPosition" => $tooltip]) }}
 
                     @if($tooltip)
                         data-tip="{{ $tooltip }}"

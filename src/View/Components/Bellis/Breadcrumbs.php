@@ -41,10 +41,10 @@ class Breadcrumbs extends Component
     public function tooltipPosition(array $element): string
     {
         return match (true) {
-            isset($element['tooltip-left']) => 'lg:tooltip-left',
-            isset($element['tooltip-right']) => 'lg:tooltip-right',
-            isset($element['tooltip-bottom']) => 'lg:tooltip-bottom',
-            default => 'lg:tooltip-top',
+            isset($element['tooltip-left']) => 'tooltip-left',
+            isset($element['tooltip-right']) => 'tooltip-right',
+            isset($element['tooltip-bottom']) => 'tooltip-bottom',
+            default => 'tooltip-top',
         };
     }
 
@@ -54,7 +54,7 @@ class Breadcrumbs extends Component
             <ul id="{{ $uuid }}" {{ $attributes->merge(['class' => 'flex items-center']) }}>
                 @foreach($items as $element)
                     <li
-                        @class(["lg:tooltip {$tooltipPosition($element)}" => $tooltip($element), "hidden sm:block" => !$loop->first && !$loop->last])
+                        @class(["tooltip {$tooltipPosition($element)}" => $tooltip($element), "hidden sm:block" => !$loop->first && !$loop->last])
                         @if($tooltip($element)) data-tip="{{ $tooltip($element) }}" @endif
                     >
                         @if ($element['link'] ?? null)

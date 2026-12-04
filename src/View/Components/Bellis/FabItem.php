@@ -51,7 +51,7 @@ class FabItem extends Component
         return <<<'BLADE'
             @if ($tooltip || $tooltipLeft)
                 <c-button :label="$label" :icon="$icon" :tooltip="$tooltip" :tooltip-left="$tooltipLeft" :spinner="$spinner"
-                    {{ $attributes->class(['btn-lg lg:tooltip', 'btn-circle' => !$noCircle]) }} />
+                    {{ $attributes->class(['btn-lg tooltip', 'btn-circle' => !$noCircle]) }} />
             @else
                 @if($label || $close || $main)<div @class(['fab-close' => $close, 'fab-main-action' => $main])>{{ $label ?? '' }} @endif
                     @if ($close) <span @else <button @endif

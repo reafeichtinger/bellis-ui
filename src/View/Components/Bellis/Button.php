@@ -29,7 +29,7 @@ use Illuminate\View\Component;
 class Button extends Component
 {
     public string $uuid;
-    public string $tooltipPosition = 'lg:tooltip-top';
+    public string $tooltipPosition = 'tooltip-top';
 
     public function __construct(
         public ?string $id = null,
@@ -51,7 +51,7 @@ class Button extends Component
     ) {
         $this->uuid = 'bellis' . md5(serialize($this)) . $id;
         $this->tooltip = $this->tooltip ?? $this->tooltipLeft ?? $this->tooltipRight ?? $this->tooltipBottom;
-        $this->tooltipPosition = $this->tooltipLeft ? 'lg:tooltip-left' : ($this->tooltipRight ? 'lg:tooltip-right' : ($this->tooltipBottom ? 'lg:tooltip-bottom' : 'lg:tooltip-top'));
+        $this->tooltipPosition = $this->tooltipLeft ? 'tooltip-left' : ($this->tooltipRight ? 'tooltip-right' : ($this->tooltipBottom ? 'tooltip-bottom' : 'tooltip-top'));
     }
 
     public function spinnerTarget(): ?string
@@ -74,7 +74,7 @@ class Button extends Component
 
                     wire:key="{{ $uuid }}"
                     {{ $attributes->whereDoesntStartWith('class')->merge(['type' => 'button']) }}
-                    {{ $attributes->class(['btn', "!inline-flex lg:tooltip $tooltipPosition" => $tooltip]) }}
+                    {{ $attributes->class(['btn', "!inline-flex tooltip $tooltipPosition" => $tooltip]) }}
 
                     @if($link && $external)
                         target="_blank"
