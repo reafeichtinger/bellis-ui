@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * Dropdowns plays nice with the Menu component. Under the hood It uses the Alpine's anchor plugin to control the position.
@@ -22,8 +22,6 @@ use Illuminate\View\Component;
  */
 class Dropdown extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -36,7 +34,7 @@ class Dropdown extends Component
         // Slots
         public mixed $trigger = null
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
@@ -79,7 +77,7 @@ class Dropdown extends Component
                         x-anchor.{{ $end ? 'bottom-end' : 'bottom-start' }}="$refs.button"
                     @endif
                 >
-                    <div wire:key="dropdown-slot-{{ $uuid }}">
+                    <div wire:key="dropdown-slot-{{ $id }}">
                         {{ $slot }}
                     </div>
                 </ul>

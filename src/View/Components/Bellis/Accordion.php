@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 use Livewire\WireDirective;
 
 /**
@@ -15,13 +15,11 @@ use Livewire\WireDirective;
  */
 class Accordion extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?bool $noJoin = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function entangle(?WireDirective $model = null): string
@@ -35,7 +33,7 @@ class Accordion extends Component
                 <div
                     x-data="{ model: {{ $entangle($attributes->wire('model')) }} }"
                     {{ $attributes->whereDoesntStartWith('wire:model')->merge([
-                        'id' => $uuid,
+                        'id' => $id,
                         'class' => ($noJoin ? '' : 'join join-vertical w-full')
                     ]) }}
                 >

@@ -2,14 +2,12 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 class Tags extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -38,7 +36,7 @@ class Tags extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string
@@ -207,7 +205,7 @@ class Tags extends Component
 
                                 <div class="w-full py-1 min-h-9.5 content-center text-wrap">
                                     {{-- TAGS --}}
-                                    <span wire:key="tags-{{ $uuid }}">
+                                    <span wire:key="tags-{{ $id }}">
                                         <template :key="index" x-for="(tag, index) in tags">
                                             <span class="bellis-tags-element cursor-pointer badge badge-soft m-0.5 !inline-block">
                                                 <span x-text="tag"></span>
@@ -223,7 +221,7 @@ class Tags extends Component
 
                                     {{-- INPUT --}}
                                     <input
-                                        id="{{ $uuid }}"
+                                        id="{{ $id }}"
                                         type="text"
                                         enterkeyhint="done"
                                         class="w-1 !inline-block"

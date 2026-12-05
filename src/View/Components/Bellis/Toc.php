@@ -2,10 +2,10 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
-use Illuminate\View\Component;
 
 /**
  * A table of contents that automatically finds, links to and marks headers.
@@ -21,8 +21,6 @@ use Illuminate\View\Component;
  */
 class Toc extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public array $headings = ['h2', 'h3', 'h4'],
@@ -33,14 +31,14 @@ class Toc extends Component
         public ?string $labelClass = 'border-s-3 border-transparent hover:border-base-content/50 text-base-content/65',
         public ?string $activeClass = 'border-s-3 border-primary',
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
         $this->ignore = $ignore ? Arr::wrap($ignore) : null;
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <nav id="{{ $uuid }}"
+            <nav id="{{ $id }}"
                 x-data="{
                     items: [],
                     activeId: null,
@@ -144,6 +142,7 @@ class Toc extends Component
                                 :aria-current="item.id === activeId ? 'location' : null"
                                 x-on:click.prevent="scrollTo(item.id)"
                                 x-text="item.text"
+                                x-bind:title="item.text"
                             ></a>
                         </li>
                     </template>

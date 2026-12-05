@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 use Livewire\WireDirective;
 
 /**
@@ -36,8 +36,6 @@ use Livewire\WireDirective;
  */
 class Pin extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public int $digits = 6,
         public ?string $id = null,
@@ -66,7 +64,7 @@ class Pin extends Component
         public bool $validationReserved = false,
 
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string
@@ -106,7 +104,7 @@ class Pin extends Component
                         })
 
                         // Copy & Paste
-                        document.getElementById('pin{{ $uuid }}').addEventListener('paste', (e) => {
+                        document.getElementById('pin{{ $id }}').addEventListener('paste', (e) => {
                             const paste = (e.clipboardData || window.clipboardData).getData('text');
 
                              for (var i = 0; i < {{ $digits }}; i++) {
@@ -150,7 +148,7 @@ class Pin extends Component
                 {{-- Label --}}
                 @if($label)
                     <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
-                        <label for="{{ $uuid }}-pin-0" @class(['w-fit', $labelClass])>
+                        <label for="{{ $id }}-pin-0" @class(['w-fit', $labelClass])>
                             {{ $label }}
                             @if($required) <span class="text-error">*</span> @endif
                         </label>
@@ -171,7 +169,7 @@ class Pin extends Component
                 @endif
                 <div
                     @class(["flex flex-wrap", "join" => !$gap, $gapClass => $gap])
-                    id="pin{{ $uuid }}"
+                    id="pin{{ $id }}"
                 >
                     @foreach(range(0, $digits - 1) as $i)
                         <input
@@ -181,7 +179,7 @@ class Pin extends Component
                                         -moz-text-security $hiddenSymbol;
                                         " : "",
                             ])
-                            id="{{ $uuid }}-pin-{{ $i }}"
+                            id="{{ $id }}-pin-{{ $i }}"
                             type="text"
                             maxlength="1"
                             x-model="inputs[{{ $i }}]"

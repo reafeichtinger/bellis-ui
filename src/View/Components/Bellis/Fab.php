@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * FAB (Floating Action Button) stays in the bottom corner of screen. It includes a focusable and accessible element with button role. Clicking or focusing it shows additional buttons (known as Speed Dial buttons) in a vertical arrangement or a flower shape (quarter circle).
@@ -20,8 +20,6 @@ use Illuminate\View\Component;
  */
 class Fab extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -32,7 +30,7 @@ class Fab extends Component
         public bool $noCircle = false,
         public bool $flower = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function spinnerTarget(): ?string

@@ -2,10 +2,10 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
-use Illuminate\View\Component;
 
 /**
  * A dock item for use in docks / bottom navigation bar.
@@ -27,8 +27,6 @@ use Illuminate\View\Component;
  */
 class DockItem extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -45,7 +43,7 @@ class DockItem extends Component
         public bool $hidden = false,
         public bool $disabled = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function getHref(): ?string
@@ -93,7 +91,7 @@ class DockItem extends Component
             @if ($href = $getHref()) <a href="{{ $href }}" @else <button {{ $disabled ? 'disabled' : '' }} @endif
                 @if($external) target="_blank" @endif
                 @if(!$external && !$noWireNavigate) {{ $attributes->wire('navigate')->value() ? $attributes->wire('navigate') : 'wire:navigate' }} @endif
-                id="{{ $uuid }}" {{ $attributes->merge(['class' => 
+                id="{{ $id }}" {{ $attributes->merge(['class' => 
                 ($active || ($activeByRoute && $routeMatches($exact)) ? 'dock-active ' . $activeClass : '') . 
                 ($disabled && $href ? ' pointer-events-none opacity-10' : '') .
                 ($badge ? ' indicator' : ''),

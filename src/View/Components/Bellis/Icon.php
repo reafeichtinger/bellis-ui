@@ -2,11 +2,11 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
-use Illuminate\View\Component;
 
 /**
  * An easy to use icon component.
@@ -18,15 +18,13 @@ use Illuminate\View\Component;
  */
 class Icon extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public string $name,
         public ?string $id = null,
         public ?string $label = null,
         public ?string $labelClass = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function icon(): string|Stringable

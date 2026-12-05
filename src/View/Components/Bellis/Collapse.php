@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * This component can be used for showing and hiding content.
@@ -17,8 +17,6 @@ use Illuminate\View\Component;
  */
 class Collapse extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $name = null,
@@ -32,7 +30,7 @@ class Collapse extends Component
         public mixed $heading = null,
         public mixed $content = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function progressTarget(): ?string
@@ -58,13 +56,13 @@ class Collapse extends Component
                             'collapse-plus' => $collapsePlusMinus && !$noIcon,
                         ])->except(['open'])
                     }}
-                    wire:key="collapse-{{ $uuid }}"
+                    wire:key="collapse-{{ $id }}"
                 >
                         {{-- Detects if it is inside an accordion.  --}}
                         @if(isset($noJoin))
-                            <input id="radio-{{ $uuid }}" type="radio" value="{{ $name }}" x-model="model" />
+                            <input id="radio-{{ $id }}" type="radio" value="{{ $name }}" x-model="model" />
                         @else
-                            <input id="checkbox-{{ $uuid }}" {{ $attributes->wire('model') }} @if($open) checked @endif type="checkbox" />
+                            <input id="checkbox-{{ $id }}" {{ $attributes->wire('model') }} @if($open) checked @endif type="checkbox" />
                         @endif
 
                         <div
@@ -77,7 +75,7 @@ class Collapse extends Component
                         >
                             {{ $heading }}
                         </div>
-                        <div {{ is_string($content) ? 'class=collapse-content' :  $content->attributes->merge(["class" => "collapse-content"]) }} wire:key="content-{{ $uuid }}">
+                        <div {{ is_string($content) ? 'class=collapse-content' :  $content->attributes->merge(["class" => "collapse-content"]) }} wire:key="content-{{ $id }}">
                             @if($separator)
                                 <hr class="mb-3 border-t-(length:--border) border-base-content/15" />
 

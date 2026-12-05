@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A FAB item to be used inside the FAB component.
@@ -21,8 +21,6 @@ use Illuminate\View\Component;
  */
 class FabItem extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -34,7 +32,7 @@ class FabItem extends Component
         public bool $close = false,
         public bool $main = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function spinnerTarget(): ?string

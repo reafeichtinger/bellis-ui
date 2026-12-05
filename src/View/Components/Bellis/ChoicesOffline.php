@@ -2,16 +2,14 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
-use Illuminate\View\Component;
 
 class ChoicesOffline extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -61,7 +59,7 @@ class ChoicesOffline extends Component
         public mixed $prepend = null,
         public mixed $append = null
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
 
         if (($this->allowAll || $this->compact) && ($this->single || $this->searchable)) {
             throw new Exception('`allow-all` and `compact` does not work combined with `single` or `searchable`.');
@@ -119,7 +117,7 @@ class ChoicesOffline extends Component
                         @keyup.esc = "clear()"
 
                         x-data="{
-                            id: $id('{{ $uuid }}'),
+                            id: $id('{{ $id }}'),
                             options: {{ json_encode($options) }},
                             isSingle: {{ json_encode($single) }},
                             isSearchable: {{ json_encode($searchable) }},
@@ -321,17 +319,17 @@ class ChoicesOffline extends Component
                                         <div class="w-full py-0.5 min-h-3 content-center text-wrap">
 
                                             {{-- SELECTED OPTIONS --}}
-                                            <span wire:key="selected-options-{{ $uuid }}">
+                                            <span wire:key="selected-options-{{ $id }}">
                                                 @if($compact)
                                                     <div class="badge badge-soft">
                                                         <span class="font-black" x-text="selectedOptions.length"></span> {{ $compactText }}
                                                     </div>
                                                 @else
                                                     <template x-for="(option, index) in selectedOptions" :key="index">
-                                                        <span class="bellis-choices-element cursor-pointer badge badge-soft m-0.5 !inline-block !h-auto">
+                                                        <span class="bellis-choices-element cursor-pointer badge badge-soft m-0.5 inline-block! h-auto!">
                                                             {{-- SELECTION SLOT --}}
                                                             @if($selection)
-                                                                <span x-html="document.getElementById('selection-{{ $uuid . '-\' + option.'. $optionValue }}).innerHTML"></span>
+                                                                <span x-html="document.getElementById('selection-{{ $id . '-\' + option.'. $optionValue }}).innerHTML"></span>
                                                             @else
                                                                 <span x-text="option?.{{ $optionLabel }}"></span>
                                                             @endif
@@ -358,7 +356,7 @@ class ChoicesOffline extends Component
                                                 @input="focus(); resize();"
                                                 @keydown.arrow-down.prevent="focus()"
                                                 :required="isRequired && isSelectionEmpty"
-                                                class="w-1 !inline-block outline-hidden"
+                                                class="w-1 inline-block! outline-hidden"
 
                                                 {{ $attributes->whereStartsWith('@') }}
 
@@ -416,9 +414,9 @@ class ChoicesOffline extends Component
                         </fieldset>
 
                         {{-- OPTIONS LIST --}}
-                        <div x-cloak x-show="focused" class="relative" wire:key="options-list-main-{{ $uuid }}" >
+                        <div x-cloak x-show="focused" class="relative" wire:key="options-list-main-{{ $id }}" >
                                 <div
-                                    wire:key="options-list-{{ $uuid }}"
+                                    wire:key="options-list-{{ $id }}"
                                     class="{{ $height }} w-full absolute z-10 shadow-xl bg-base-100 border border-base-content/15 rounded-lg cursor-pointer overflow-y-auto"
                                     x-anchor.bottom-start="$refs.container"
                                 >
@@ -446,7 +444,7 @@ class ChoicesOffline extends Component
                                     <div x-ref="choicesOptions">
                                         @foreach($options as $option)
                                             <div
-                                                id="option-{{ $uuid }}-{{ data_get($option, $optionValue) }}"
+                                                id="option-{{ $id }}-{{ data_get($option, $optionValue) }}"
                                                 wire:key="option-{{ data_get($option, $optionValue) }}"
                                                 @click="toggle({{ $getOptionValue($option) }}, true)"
                                                 @keydown.enter="toggle({{ $getOptionValue($option) }}, true)"
@@ -464,7 +462,7 @@ class ChoicesOffline extends Component
 
                                                 {{-- SELECTION SLOT --}}
                                                 @if($selection)
-                                                    <span id="selection-{{ $uuid }}-{{ data_get($option, $optionValue) }}" class="hidden">
+                                                    <span id="selection-{{ $id }}-{{ data_get($option, $optionValue) }}" class="hidden">
                                                         {{ $selection($option) }}
                                                     </span>
                                                 @endif

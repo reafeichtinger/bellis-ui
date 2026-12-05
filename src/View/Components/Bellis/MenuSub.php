@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A submenu for use in menues.
@@ -21,8 +21,6 @@ use Illuminate\View\Component;
  */
 class MenuSub extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -34,7 +32,7 @@ class MenuSub extends Component
         public bool $hidden = false,
         public bool $disabled = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
@@ -47,7 +45,7 @@ class MenuSub extends Component
             @aware(['horizontal' => false, 'activeClass' => 'bg-base-300'])
             @php $submenuActive = Str::contains($slot, 'bellis-active-menu'); @endphp
             @if ($slot->isNotEmpty())
-                <li id="{{ $uuid }}" {{ $attributes->class(['menu-disabled' => $disabled, 'static!' => $horizontal]) }}
+                <li id="{{ $id }}" {{ $attributes->class(['menu-disabled' => $disabled, 'static!' => $horizontal]) }}
                     x-data="{
                         show: @if(($openByChild && $submenuActive || $open) && !$horizontal) true @else false @endif,
                         toggle(){

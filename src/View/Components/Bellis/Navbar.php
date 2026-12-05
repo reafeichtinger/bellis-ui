@@ -2,14 +2,12 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 class Navbar extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?bool $sticky = false,
@@ -19,13 +17,13 @@ class Navbar extends Component
         public mixed $center = null,
         public mixed $end = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <nav id="{{ $uuid }}" {{ $attributes->class(['navbar', $class, "sticky top-0 z-10" => $sticky]) }}>
+            <nav id="{{ $id }}" {{ $attributes->class(['navbar', $class, "sticky top-0 z-10" => $sticky]) }}>
                 @if ($start)
                     <div {{ $start?->attributes->class(["navbar-start"]) }}>
                         {{ $start }}

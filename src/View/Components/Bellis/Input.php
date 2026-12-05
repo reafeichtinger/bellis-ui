@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A flexible input component with loads of customization options.
@@ -39,8 +39,6 @@ use Illuminate\View\Component;
  */
 class Input extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -72,7 +70,7 @@ class Input extends Component
         public mixed $start = null,
         public mixed $end = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string
@@ -100,12 +98,12 @@ class Input extends Component
         return <<<'BLADE'
             <div @class(['w-full', $containerClass]) {{ $attributes->whereStartsWith('x-data') }}>
                 @php
-                    $uuid = $uuid . $modelName(); // Helper for wire:model to array, e. g. wire:model="emails.0"
+                    $id = $id . $modelName(); // Helper for wire:model to array, e. g. wire:model="emails.0"
                 @endphp
                 {{-- Label --}}
                 @if($label && !$inline)
                     <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
-                        <label for="{{ $uuid }}" @class(['w-fit', 'opacity-75' => $isDisabled(), $labelClass])>
+                        <label for="{{ $id }}" @class(['w-fit', 'opacity-75' => $isDisabled(), $labelClass])>
                             {{ $label }}
                             @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
                         </label>
@@ -154,7 +152,7 @@ class Input extends Component
                             <input @class(['ms-2' => $icon, 'me-2' => $iconEnd || $clearable ])
                                 {{
                                     $attributes->whereDoesntStartWith('x-data')->merge([
-                                        'id' => $uuid,
+                                        'id' => $id,
                                         'type' => 'text',
                                         'placeholder' => $placeholder
                                     ])

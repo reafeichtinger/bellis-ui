@@ -2,11 +2,11 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ViewErrorBag;
-use Illuminate\View\Component;
 
 /**
  * An alert that groups validation errors.
@@ -24,8 +24,6 @@ use Illuminate\View\Component;
  */
 class ValidationGroup extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $title = null,
@@ -38,7 +36,7 @@ class ValidationGroup extends Component
         public bool $firstOnly = false,
         public bool $omit = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function getMessages(ViewErrorBag $errors): array

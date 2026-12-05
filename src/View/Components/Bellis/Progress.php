@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * Progress bar can be used to show the progress of a task or to show the passing of time.
@@ -16,8 +16,6 @@ use Illuminate\View\Component;
  */
 class Progress extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?float $value = 0,
@@ -30,7 +28,7 @@ class Progress extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <progress id="{{ $uuid }}" 
+            <progress id="{{ $id }}" 
                 {{ $attributes->class("progress") }}
                 @if(!$indeterminate) value="{{ $value }}" max="{{ $max }}" @endif
             ></progress>

@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A chip, usually indicating a status, category or count of some sort.
@@ -17,8 +17,6 @@ use Illuminate\View\Component;
  */
 class Badge extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -26,7 +24,7 @@ class Badge extends Component
         public ?string $iconRight = null,
         public ?string $iconClass = 'h-4 w-4',
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string

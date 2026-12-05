@@ -2,10 +2,10 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\View\Component;
 
 /**
  * A step element to be used as a child of the Steps component.
@@ -21,8 +21,6 @@ use Illuminate\View\Component;
  */
 class Step extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public int $step,
         public ?string $id = null,
@@ -31,7 +29,7 @@ class Step extends Component
         public ?string $dataContent = null,
         public ?string $stepClass = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function iconHTML(): ?string

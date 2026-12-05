@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * Toggle is a checkbox that is styled to look like a switch button.
@@ -30,8 +30,6 @@ use Illuminate\View\Component;
  */
 class Toggle extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -54,7 +52,7 @@ class Toggle extends Component
         public bool $validationFirst = false,
         public bool $validationReserved = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string
@@ -86,7 +84,7 @@ class Toggle extends Component
                                     'toggle-primary' => !str_contains($attributes->get('class'), 'toggle-'), 
                                     "order-2" => $flip
                                 ])
-                                ->merge(['id' => $uuid, 'type' => 'checkbox'])
+                                ->merge(['id' => $id, 'type' => 'checkbox'])
                         }} />
                         {{-- LABEL --}}
                          <div @class(["order-1" => $flip])>

@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * This component toggles between selected light/dark themes and persists state.
@@ -17,8 +17,6 @@ use Illuminate\View\Component;
  */
 class ThemeToggle extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $lightTheme = 'light',
@@ -26,14 +24,14 @@ class ThemeToggle extends Component
         public ?string $lightClass = 'light',
         public ?string $darkClass = 'dark',
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
             <label
-                for="{{ $uuid }}"
+                for="{{ $id }}"
                 x-data="{
                     theme: $persist(window.matchMedia('(prefers-color-scheme: dark)').matches ? '{{ $darkTheme }}' : '{{ $lightTheme }}').as('bellis-theme'),
                     class: $persist(window.matchMedia('(prefers-color-scheme: dark)').matches ? '{{ $darkClass }}' : '{{ $lightClass }}').as('bellis-class'),
@@ -61,7 +59,7 @@ class ThemeToggle extends Component
                 x-on:bellis-toggle-theme.window="toggle()"
                 {{ $attributes->class("swap swap-rotate") }}
             >
-                <input id="{{ $uuid }}" type="checkbox" class="theme-controller opacity-0" x-on:click="toggle()" :value="theme" />
+                <input id="{{ $id }}" type="checkbox" class="theme-controller opacity-0" x-on:click="toggle()" :value="theme" />
                 <c-icon x-ref="sun" name="sun" class="swap-on" />
                 <c-icon x-ref="moon" name="moon" class="swap-off"  />
             </label>

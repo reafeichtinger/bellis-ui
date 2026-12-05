@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A tab element to be used inside the Tabs component.
@@ -37,7 +37,7 @@ class Tab extends Component
             @aware(['uuid', 'labelClass', 'contentClass', 'activeClass'])
             <label {{ $attributes->class(['tab z-1 indicator', 'pointer-events-none opacity-50' => $disabled, 'hidden' => $hidden, $labelClass]) }} 
                 x-bind:class="selected === '{{ $value }}' && 'tab-active opacity-100 {{ $activeClass }}'">
-                <input type="radio" name="{{ $uuid }}" value="{{ $value }}" aria-label="{{ $label }}" x-model="selected" 
+                <input type="radio" name="{{ $id }}" value="{{ $value }}" aria-label="{{ $label }}" x-model="selected" 
                     {{ $disabled ? 'disabled' : '' }}
                 />
                 @if ($icon) <c-icon :name="$icon" :class="$iconClass" /> @endif

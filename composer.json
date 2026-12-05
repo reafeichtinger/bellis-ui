@@ -1,6 +1,7 @@
 {
     "name": "reafeichtinger/bellis-ui",
     "description": "Beautiful interactive UI components for Livewire 4 powered by daisyUI and Tailwindcss",
+    "version": "0.0.1",
     "license": "MIT",
     "authors": [
         {
@@ -35,14 +36,16 @@
         "tailwindcss",
         "components",
         "daisyUI",
-        "alpinejs"
+        "alpinejs",
+        "helpers",
+        "laravel helpers",
+        "livewire helpers"
     ],
+    "type": "library",
     "require": {
         "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
-        "jfcherng/php-diff": "^6.15",
         "laravel/prompts": "^0|^1",
-        "livewire/livewire": "^4.4",
-        "mallardduck/blade-lucide-icons": "^2.0"
+        "livewire/livewire": "^4.4"
     },
     "require-dev": {
         "phpunit/phpunit": "^10|^11|^12.5.12",
@@ -68,5 +71,7 @@
                 "Bellis": "Bellis\\Facades\\Bellis"
             }
         }
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

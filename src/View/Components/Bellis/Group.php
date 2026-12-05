@@ -2,10 +2,10 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
-use Illuminate\View\Component;
 
 /**
  * A button based radio input group.
@@ -25,8 +25,6 @@ use Illuminate\View\Component;
  */
 class Group extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public Collection|array $options = new Collection,
         public ?string $id = null,
@@ -42,7 +40,7 @@ class Group extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string

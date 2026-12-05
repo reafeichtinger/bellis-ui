@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * Breadcrumbs helps users to navigate through the website.
@@ -19,8 +19,6 @@ use Illuminate\View\Component;
  */
 class Breadcrumbs extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public array $items = [],
@@ -30,7 +28,7 @@ class Breadcrumbs extends Component
         public ?string $textItemClass = 'text-sm',
         public ?string $iconClass = 'h-4 w-4',
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function tooltip(array $element): ?string
@@ -51,7 +49,7 @@ class Breadcrumbs extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <ul id="{{ $uuid }}" {{ $attributes->merge(['class' => 'flex items-center']) }}>
+            <ul id="{{ $id }}" {{ $attributes->merge(['class' => 'flex items-center']) }}>
                 @foreach($items as $element)
                     <li
                         @class(["tooltip {$tooltipPosition($element)}" => $tooltip($element), "hidden sm:block" => !$loop->first && !$loop->last])

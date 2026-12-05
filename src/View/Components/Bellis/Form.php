@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A form component used to wrap different inputs to submit them in a bundled request.
@@ -17,8 +17,6 @@ use Illuminate\View\Component;
  */
 class Form extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public bool $divider = false,
@@ -26,13 +24,13 @@ class Form extends Component
         // Slots
         public mixed $actions = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <form id="{{ $uuid }}" {{ $attributes->merge(['class' => 'grid grid-flow-row auto-rows-min gap-3']) }}>
+            <form id="{{ $id }}" {{ $attributes->merge(['class' => 'grid grid-flow-row auto-rows-min gap-3']) }}>
                 @if (!$noCsrf) @csrf @endif
                 {{ $slot }}
                 @if ($actions)

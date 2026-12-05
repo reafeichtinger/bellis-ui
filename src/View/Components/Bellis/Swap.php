@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * This component allows you to swap between two states (true / false) using two elements with animations.
@@ -21,8 +21,6 @@ use Illuminate\View\Component;
  */
 class Swap extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $true = null,
@@ -31,14 +29,14 @@ class Swap extends Component
         public ?string $falseIcon = 'moon',
         public ?string $iconClass = 'h-5 w-5',
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
                 <label
-                    for="{{ $uuid }}"
+                    for="{{ $id }}"
                     {{ $attributes->whereDoesntStartWith('wire:model') }}>
 
                     {{-- Before --}}
@@ -51,7 +49,7 @@ class Swap extends Component
                     <div class="swap">
 
                         {{-- Hidden checkbox for state --}}
-                        <input id="{{ $uuid }}" type="checkbox" {{ $attributes->wire('model') }} />
+                        <input id="{{ $id }}" type="checkbox" {{ $attributes->wire('model') }} />
 
                         {{-- True Element --}}
                         @isset ($true)

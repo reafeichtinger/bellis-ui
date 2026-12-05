@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A simple trigger that shows a popover similar to a dropdown or tooltip.
@@ -23,8 +23,6 @@ use Illuminate\View\Component;
  */
 class Popover extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $position = 'top',
@@ -38,7 +36,7 @@ class Popover extends Component
         public mixed $content = null,
         public ?string $contentClass = 'z-1 shadow-md border-(length:--border) border-base-content/15 w-fit p-2 rounded-md bg-base-100',
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function buildDirective(): string
@@ -51,7 +49,7 @@ class Popover extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div id="{{ $uuid }}" x-cloak x-data="{
+            <div id="{{ $id }}" x-cloak x-data="{
                 open: false,
                 timer: null,
                 show() {

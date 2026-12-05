@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * Renders an object as a pretty row. Perfect for lists.
@@ -21,8 +21,6 @@ use Illuminate\View\Component;
  */
 class ListItem extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public object|array $item,
         public ?string $id = null,
@@ -37,13 +35,13 @@ class ListItem extends Component
         // Slots
         public mixed $actions = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div wire:key="{{ $uuid }}">
+            <div wire:key="{{ $id }}">
                 <div
                     {{ $attributes->class([
                             "flex justify-start items-center gap-4 px-3 py-3",

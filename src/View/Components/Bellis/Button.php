@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A versatile button component containing icons, loading-states, badges, tooltips and more.
@@ -28,7 +28,6 @@ use Illuminate\View\Component;
  */
 class Button extends Component
 {
-    public string $uuid;
     public string $tooltipPosition = 'tooltip-top';
 
     public function __construct(
@@ -49,7 +48,7 @@ class Button extends Component
         public ?string $tooltipRight = null,
         public ?string $tooltipBottom = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
         $this->tooltip = $this->tooltip ?? $this->tooltipLeft ?? $this->tooltipRight ?? $this->tooltipBottom;
         $this->tooltipPosition = $this->tooltipLeft ? 'tooltip-left' : ($this->tooltipRight ? 'tooltip-right' : ($this->tooltipBottom ? 'tooltip-bottom' : 'tooltip-top'));
     }
@@ -72,7 +71,7 @@ class Button extends Component
                     <button
                 @endif
 
-                    wire:key="{{ $uuid }}"
+                    wire:key="{{ $id }}"
                     {{ $attributes->whereDoesntStartWith('class')->merge(['type' => 'button']) }}
                     {{ $attributes->class(['btn', "!inline-flex tooltip $tooltipPosition" => $tooltip]) }}
 

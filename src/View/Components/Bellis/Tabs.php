@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 use Livewire\WireDirective;
 
 /**
@@ -17,15 +17,13 @@ use Livewire\WireDirective;
  */
 class Tabs extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $labelClass = null,
         public ?string $activeClass = null,
         public ?string $contentClass = 'bg-base-100 p-6',
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function entangle(?WireDirective $model = null): string
@@ -38,7 +36,7 @@ class Tabs extends Component
         return <<<'BLADE'
             <div
                 {{ $attributes->whereDoesntStartWith('x-data')->merge([
-                    'id' => $uuid,
+                    'id' => $id,
                     'class' => 'tabs',
                     'role' => 'tablist',
                 ]) }}

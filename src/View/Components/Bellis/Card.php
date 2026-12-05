@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A card for quickly showing data or providing interaction.
@@ -23,8 +23,6 @@ use Illuminate\View\Component;
  */
 class Card extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $title = null,
@@ -39,7 +37,7 @@ class Card extends Component
         public mixed $actions = null,
         public mixed $figure = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function progressTarget(): ?string
@@ -57,7 +55,7 @@ class Card extends Component
                 <div
                     {{
                         $attributes
-                            ->merge(['wire:key' => $uuid ])
+                            ->merge(['wire:key' => $id])
                             ->class(['card bg-base-100 p-5', 'shadow' => $shadow])
                     }}
                 >

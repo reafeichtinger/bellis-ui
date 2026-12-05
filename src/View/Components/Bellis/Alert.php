@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 use Livewire\WireDirective;
 
 /**
@@ -20,8 +20,6 @@ use Livewire\WireDirective;
  */
 class Alert extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $title = null,
@@ -32,7 +30,7 @@ class Alert extends Component
         // Slots
         public mixed $actions = null
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function entangle(?WireDirective $model = null): string
@@ -43,7 +41,7 @@ class Alert extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div {{ $attributes->merge(['id' => $uuid, 'role' => 'alert', 'class' => 'alert' . ($dismissible ? ' relative pe-6' : '')]) }}
+            <div {{ $attributes->merge(['id' => $id, 'role' => 'alert', 'class' => 'alert' . ($dismissible ? ' relative pe-6' : '')]) }}
                 x-data="{ show: {{ $entangle($attributes->wire('model')) }} }" x-show="show"
             >
                 @if($icon) <c-icon :name="$icon" class="shrink-0" /> @endif

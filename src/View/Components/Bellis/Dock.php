@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A dock / bottom navigation bar, usually used on mobile devices.
@@ -16,21 +16,19 @@ use Illuminate\View\Component;
  */
 class Dock extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $activeClass = null,
         public bool $activeByRoute = false,
         public bool $exact = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <div id="{{ $uuid }}" {{ $attributes->merge(['class' => 'dock z-10'])}}>
+            <div id="{{ $id }}" {{ $attributes->merge(['class' => 'dock z-10'])}}>
                 {{ $slot }}    
             </div>
         BLADE;

@@ -2,8 +2,8 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
-use Illuminate\View\Component;
 use Illuminate\View\View;
 
 /**
@@ -18,8 +18,6 @@ use Illuminate\View\View;
  */
 class Carousel extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public array $slides,
         public ?string $id = null,
@@ -31,7 +29,7 @@ class Carousel extends Component
         // Slots
         public mixed $content = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string

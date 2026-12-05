@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * Rating is a set of radio buttons that allow the user to rate something.
@@ -19,8 +19,6 @@ use Illuminate\View\Component;
  */
 class Rating extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public int $total = 5,
@@ -28,7 +26,7 @@ class Rating extends Component
         public bool $half = false,
         public bool $nullable = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string

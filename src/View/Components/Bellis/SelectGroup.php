@@ -2,15 +2,13 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
-use Illuminate\View\Component;
 
 class SelectGroup extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -41,7 +39,7 @@ class SelectGroup extends Component
         public ?bool $omitError = false,
         public ?bool $firstErrorOnly = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string
@@ -60,7 +58,7 @@ class SelectGroup extends Component
             <div>
                 @php
                     // We need this extra step to support models arrays. Ex: wire:model="emails.0"  , wire:model="emails.1"
-                    $uuid = $uuid . $modelName()
+                    $id = $id . $modelName()
                 @endphp
 
                 <fieldset class="fieldset py-0">
@@ -123,7 +121,7 @@ class SelectGroup extends Component
                                 @endif
 
                                 {{-- SELECT --}}
-                                <select id="{{ $uuid }}" {{ $attributes->whereDoesntStartWith('class') }}>
+                                <select id="{{ $id }}" {{ $attributes->whereDoesntStartWith('class') }}>
                                     @if($placeholder)
                                         <option value="{{ $placeholderValue }}">{{ $placeholder }}</option>
                                     @endif

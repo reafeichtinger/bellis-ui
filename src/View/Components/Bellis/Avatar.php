@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A circular image, usually used to show profile pictures.
@@ -20,8 +20,6 @@ use Illuminate\View\Component;
  */
 class Avatar extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $image = null,
@@ -32,7 +30,7 @@ class Avatar extends Component
         public ?string $title = null,
         public ?string $subtitle = null
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string

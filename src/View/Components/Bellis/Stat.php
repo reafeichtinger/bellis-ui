@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A convenient statistics card inculding an icon.
@@ -25,7 +25,6 @@ use Illuminate\View\Component;
  */
 class Stat extends Component
 {
-    public string $uuid;
     public string $tooltipPosition = 'tooltip-top';
 
     public function __construct(
@@ -44,7 +43,7 @@ class Stat extends Component
         public ?string $tooltipBottom = null,
 
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
         $this->tooltip ??= $this->tooltipLeft ?? $this->tooltipRight ?? $this->tooltipBottom;
         $this->tooltipPosition = match (true) {
             $this->tooltipLeft !== null => 'tooltip-left',

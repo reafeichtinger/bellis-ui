@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A simple section title for use in menues.
@@ -16,21 +16,19 @@ use Illuminate\View\Component;
  */
 class MenuTitle extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $title = null,
         public ?string $icon = null,
         public ?string $iconClass = null,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <li {{ $attributes->merge(['id' => $uuid, 'class' => "menu-title"]) }}>
+            <li {{ $attributes->merge(['id' => $id, 'class' => "menu-title"]) }}>
                 <div class="flex items-center gap-2">
                     @if($icon) <c-icon :name="$icon" @class([$iconClass]) /> @endif
                     {{ $title }}

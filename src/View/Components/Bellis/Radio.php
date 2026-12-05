@@ -2,10 +2,10 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
-use Illuminate\View\Component;
 
 /**
  * A radio input group.
@@ -38,8 +38,6 @@ use Illuminate\View\Component;
  */
 class Radio extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -66,7 +64,7 @@ class Radio extends Component
         public bool $validationFirst = false,
         public bool $validationReserved = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function modelName(): ?string
@@ -84,12 +82,12 @@ class Radio extends Component
         return <<<'BLADE'
             <div @class(['w-full', $containerClass]) {{ $attributes->whereStartsWith('x-data') }}>
                 @php
-                    $uuid = $uuid . $modelName(); // Helper for wire:model to array, e. g. wire:model="emails.0"
+                    $id = $id . $modelName(); // Helper for wire:model to array, e. g. wire:model="emails.0"
                 @endphp
                 {{-- Label --}}
                 @if($label)
                     <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
-                        <label for="{{ $uuid }}" @class(['w-fit', $labelClass])>
+                        <label for="{{ $id }}" @class(['w-fit', $labelClass])>
                             {{ $label }}
                             @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
                         </label>

@@ -3,17 +3,16 @@
 namespace Bellis\View\Components\Bellis;
 
 use ArrayAccess;
+use Bellis\View\Component;
 use Closure;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
-use Illuminate\View\Component;
 
 class Table extends Component
 {
-    public string $uuid;
     public mixed $loop = null;
 
     public function __construct(
@@ -65,7 +64,7 @@ class Table extends Component
         unset($this->headers);
 
         // Serialize
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
 
         // Put them back
         $this->rowDecoration = $rowDecoration;
@@ -280,9 +279,9 @@ class Table extends Component
                             <tr x-ref="headers">
                                 <!-- CHECKALL -->
                                 @if($selectable)
-                                    <th class="w-1" wire:key="{{ $uuid }}-checkall-{{ implode(',', $getAllIds()) }}">
+                                    <th class="w-1" wire:key="{{ $id }}-checkall-{{ implode(',', $getAllIds()) }}">
                                         <input
-                                            id="checkAll-{{ $uuid }}"
+                                            id="checkAll-{{ $id }}"
                                             type="checkbox"
                                             class="checkbox checkbox-sm"
                                             x-ref="mainCheckbox"
@@ -332,7 +331,7 @@ class Table extends Component
                         <tbody>
                             @foreach($rows as $k => $row)
                                 <tr
-                                    wire:key="{{ $uuid }}-{{ $k }}"
+                                    wire:key="{{ $id }}-{{ $k }}"
                                     @class([$rowClasses($row), "hover:bg-base-200" => !$noHover])
                                     @if($attributes->has('@row-click'))
                                         @click="$dispatch('row-click', {{ json_encode($row) }});"
@@ -342,7 +341,7 @@ class Table extends Component
                                     @if($selectable)
                                         <td class="w-1">
                                             <input
-                                                id="checkbox-{{ $uuid }}-{{ $k }}"
+                                                id="checkbox-{{ $id }}-{{ $k }}"
                                                 type="checkbox"
                                                 class="checkbox checkbox-sm"
                                                 value="{{ data_get($row, $selectableKey) }}"
@@ -411,7 +410,7 @@ class Table extends Component
 
                                 <!-- EXPANSION SLOT -->
                                 @if($expandable)
-                                    <tr wire:key="{{ $uuid }}-{{ $k }}--expand" class="!bg-inherit" :class="isExpanded({{ $getKeyValue($row, 'expandableKey') }}) || 'hidden'">
+                                    <tr wire:key="{{ $id }}-{{ $k }}--expand" class="!bg-inherit" :class="isExpanded({{ $getKeyValue($row, 'expandableKey') }}) || 'hidden'">
                                         <td :colspan="colspanSize">
                                             {{ $expansion($fluent ? fluent($row) : $row) }}
                                         </td>

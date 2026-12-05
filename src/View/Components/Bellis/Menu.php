@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A simple container for all kinds of menues.
@@ -17,8 +17,6 @@ use Illuminate\View\Component;
  */
 class Menu extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $activeClass = 'bg-base-300',
@@ -26,13 +24,13 @@ class Menu extends Component
         public bool $exact = false,
         public bool $horizontal = false
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <ul id="{{ $uuid }}" {{ $attributes->class(["menu w-full", "menu-horizontal flex-nowrap overflow-x-auto scrollbar-none" => $horizontal]) }} >
+            <ul id="{{ $id }}" {{ $attributes->class(["menu w-full", "menu-horizontal flex-nowrap overflow-x-auto scrollbar-none" => $horizontal]) }} >
                 {{ $slot }}
             </ul>
         BLADE;

@@ -2,10 +2,10 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
-use Illuminate\View\Component;
 
 /**
  * A menu item for use in menues.
@@ -32,8 +32,6 @@ use Illuminate\View\Component;
  */
 class MenuItem extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
@@ -55,7 +53,7 @@ class MenuItem extends Component
         public ?bool $hidden = false,
         public ?bool $disabled = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function spinnerTarget(): ?string
@@ -99,12 +97,12 @@ class MenuItem extends Component
     public function render(): View|Closure|string
     {
         if ($this->hidden === true) {
-            return "<li id=\"{$this->uuid}\" class=\"hidden\"></li>";
+            return "<li id=\"{$this->id}\" class=\"hidden\"></li>";
         }
 
         return <<<'BLADE'
             @aware(['horizontal' => false, 'activeByRoute' => false, 'exact' => false, 'activeClass' => 'bg-base-300'])
-            <li id="{{ $uuid }}" @class(['menu-disabled' => $disabled])>
+            <li id="{{ $id }}" @class(['menu-disabled' => $disabled])>
                 <a {{ $attributes->class([
                             "py-1.5 px-3 hover:text-inherit whitespace-nowrap",
                             "bellis-active-menu $activeClass" => ($active || ($activeByRoute && $routeMatches($exact))),

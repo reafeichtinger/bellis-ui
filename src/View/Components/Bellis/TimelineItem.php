@@ -2,9 +2,9 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 /**
  * A vertical step item.
@@ -24,8 +24,6 @@ use Illuminate\View\Component;
  */
 class TimelineItem extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public ?string $id = null,
         public ?string $title = null,
@@ -42,7 +40,7 @@ class TimelineItem extends Component
         public ?string $bulletDoneClass = 'bg-primary text-primary-content',
 
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string

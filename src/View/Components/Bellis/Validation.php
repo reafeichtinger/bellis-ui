@@ -2,14 +2,12 @@
 
 namespace Bellis\View\Components\Bellis;
 
+use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 
 class Validation extends Component
 {
-    public string $uuid;
-
     public function __construct(
         public null|string|array $for = null,
         public ?string $id = null,
@@ -20,7 +18,7 @@ class Validation extends Component
         public bool $firstOnly = false,
         public bool $omit = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize($this)) . $id;
+        $this->id ??= $this->generateUuid();
     }
 
     public function render(): View|Closure|string
@@ -33,7 +31,7 @@ class Validation extends Component
                     @foreach ($errors->get($field) ?? [] as $j => $messages)
                         {{-- For each message of the error of the property - if $messages is not already an array it is wrapped into one --}}
                         @foreach (Illuminate\Support\Arr::wrap($messages) as $k => $message)
-                            <p {{ $attributes->merge(['id' => $uuid . $i . $j . $k, 'class' => 'flex items-center gap-1 text-sm text-error']) }}>
+                            <p {{ $attributes->merge(['id' => $id . $i . $j . $k, 'class' => 'flex items-center gap-1 text-sm text-error']) }}>
                                 {{-- Reset validation button if description is given --}}
                                 @if ($dismissible)
                                     <c-button icon="x" icon-class="h-4 w-4" 
@@ -48,7 +46,7 @@ class Validation extends Component
 
                 {{-- When there are no errors and a description is provided show it --}}
                 @if ($description && ($omit || !$errors->hasAny($for)))
-                    <p id="{{ $uuid }}" {{ $attributes->class(['label text-sm', $descriptionClass]) }}>
+                    <p id="{{ $id }}" {{ $attributes->class(['label text-sm', $descriptionClass]) }}>
                         {{ $description }}
                     </p>
                 @endif
