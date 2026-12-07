@@ -22,7 +22,7 @@ class Progress extends Component
         public ?float $max = 100,
         public bool $indeterminate = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize(['id' => $id, 'max' => $max, 'indeterminate' => $indeterminate])) . $id;
+        $this->id ??= $this->generateUuid(['id' => $id, 'max' => $max, 'indeterminate' => $indeterminate]);
     }
 
     public function render(): View|Closure|string

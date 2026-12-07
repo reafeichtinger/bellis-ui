@@ -22,7 +22,7 @@ class ProgressRadial extends Component
         public ?string $unit = '%',
         public bool $hideContent = false,
     ) {
-        $this->uuid = 'bellis' . md5(serialize(['id' => $id, 'unit' => $unit, 'hideContent' => $hideContent])) . $id;
+        $this->id ??= $this->generateUuid(['id' => $id, 'unit' => $unit, 'hideContent' => $hideContent]);
     }
 
     public function render(): View|Closure|string

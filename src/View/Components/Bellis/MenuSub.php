@@ -38,7 +38,7 @@ class MenuSub extends Component
     public function render(): View|Closure|string
     {
         if ($this->hidden === true) {
-            return "<li id=\"{$this->uuid}\" class=\"hidden\"></li>";
+            return "<li id=\"{$this->id}\" class=\"hidden\"></li>";
         }
 
         return <<<'BLADE'

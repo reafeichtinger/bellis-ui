@@ -83,7 +83,7 @@ class DockItem extends Component
     public function render(): View|Closure|string
     {
         if ($this->hidden === true) {
-            return "<button id=\"{$this->uuid}\" class=\"hidden\"></button>";
+            return "<button id=\"{$this->id}\" class=\"hidden\"></button>";
         }
 
         return <<<'BLADE'
