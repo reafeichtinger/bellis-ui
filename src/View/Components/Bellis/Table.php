@@ -227,7 +227,7 @@ class Table extends Component
                 isSelectable: {{ json_encode($selectable) }},
                 colspanSize: 0,
                 init() {
-                    this.colspanSize = $refs?.headers?.childElementCount ?? 0;
+                    this.colspanSize = this.$refs.headers?.childElementCount ?? 0;
 
                     if (this.isSelectable) {
                         this.handleCheckAll();
@@ -240,11 +240,11 @@ class Table extends Component
                     return this.pageIds?.length && [...(this.selection ?? [])]
                                 .sort((a, b) => b - a)
                                 .toString()
-                                .includes([...(this.pageIds ?? []).sort((a, b) => b - a)?.toString())
+                                .includes([...this.pageIds].sort((a, b) => b - a)?.toString());
                 },
                 toggleCheck(checked, content) {
                     this.$dispatch('row-selection', { row: content, selected: checked });
-                    this.handleCheckAll()
+                    this.handleCheckAll();
                 },
                 toggleCheckAll(checked) {
                     this.$dispatch('row-selection-all', { selected: checked });
@@ -252,7 +252,7 @@ class Table extends Component
                 },
                 toggleExpand(key) {
                      this.selection?.includes(key)
-                        ? this.selection = this.selection?.filter(i => i !== key);
+                        ? this.selection = this.selection?.filter(i => i !== key)
                         : this.selection?.push(key);
                 },
                 pushIds() {
@@ -263,10 +263,8 @@ class Table extends Component
                 },
                 handleCheckAll() {
                     this.$nextTick(() => {
-                            this.isPageFullSelected()
-                                ? this.$refs.mainCheckbox?.checked = true;
-                                : this.$refs.mainCheckbox?.checked = false;
-                        })
+                        this.$refs.mainCheckbox.checked = this.isPageFullSelected();
+                    });
                 }
             }">
                 <div @class(['overflow-x-auto', $containerClass])>
