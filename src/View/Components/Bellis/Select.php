@@ -7,6 +7,42 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 
+/**
+ * A flexible select input component with loads of customization options.
+ *
+ * @property ?string $id A unique identifier.
+ * @property ?string $label The label above the input.
+ * @property ?string $labelClass The class to apply to the label.
+ * @property ?string $icon An icon inside the start of the input.
+ * @property ?string $iconEnd An icon inside the end of the input.
+ * @property ?string $placeholder The placeholder to show inside the input if empty.
+ * @property ?string $placeholderValue The value that should be set on placeholder selection.
+ * @property ?string $placeholderClass The class to apply to the placeholder item. [default="opacity-50"]
+ * @property ?string $description The description below the input.
+ * @property ?string $descriptionClass The class to apply to the description.
+ * @property ?string $optionValue The key to load the options value from. [default="id"]
+ * @property ?string $optionLabel The key to load the options label from. [default="name"]
+ * @property Collection|array $options The options to display in the select dropdown.
+ * @property ?string $prefix A text inside the start of the input, before the icon.
+ * @property ?string $suffix A text inside the end of the input, after the icon.
+ * @property ?string $containerClass The class to apply to the container.
+ * @property bool $required If the input is required. Shows a '*' next to the label. [default=false]
+ * @property bool $inline If the label should be shown in inline style. [default=false]
+ * @property bool $clearable If an 'x' icon that clears the input should be shown. [default=false]
+ * @property ?string $info The content to show in the info popover.
+ * @property ?string $infoIcon THe icon to use as the trigger for the info popover.
+ * @property ?string $infoTriggerClass The class to apply to the trigger icon.
+ * @property ?string $infoClass The class to apply to the info popover.
+ * @property null|string|array $validationFor The property to use for validation. [default=wire:model value]
+ * @property ?string $validationClass The class to apply to the validation.
+ * @property bool $validationDismissible If the validation messages should be dismissable.
+ * @property bool $validationOmit If the validation errors should be hidden. [default=false]
+ * @property bool $validationFirst If only the first validation should be shown. [default=false]
+ * @property bool $validationReserved .If the space for a single validation message should be reserved. [default=false]
+ *
+ * @slot  mixed  $start  Slot to join to the start of the input.
+ * @slot  mixed  $end  Slot to join to the end of the input.
+ */
 class Select extends Component
 {
     public function __construct(

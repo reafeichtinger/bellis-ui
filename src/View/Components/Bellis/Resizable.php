@@ -6,6 +6,25 @@ use Bellis\View\Component;
 use Closure;
 use Illuminate\Contracts\View\View;
 
+/**
+ * A resizable container. Supports dragging borders or handles.
+ *
+ * @property ?string $id A unique identifier.
+ * @property bool $top If the top border should be resizable.
+ * @property ?string $topClass The class to apply to the top border.
+ * @property ?string $topIcon The icon to use for the handle of the top border.
+ * @property bool $end If the end border should be resizable.
+ * @property ?string $endClass The class to apply to the end border.
+ * @property ?string $endIcon The icon to use for the handle of the end border.
+ * @property bool $bottom If the bottom border should be resizable.
+ * @property ?string $bottomClass The class to apply to the bottom border.
+ * @property ?string $bottomIcon The icon to use for the handle of the bottom border.
+ * @property bool $start If the start border should be resizable.
+ * @property ?string $startClass The class to apply to the start border.
+ * @property ?string $startIcon The icon to use for the handle of the start border.
+ * @property ?string $contentClass The class to apply to the content. [default="overflow-auto"]
+ * @property bool $persist If the size should be persisted in localStorage. [default=false]
+ */
 class Resizable extends Component
 {
     public function __construct(

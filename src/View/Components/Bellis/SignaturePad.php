@@ -9,6 +9,33 @@ use Livewire\WireDirective;
 
 use function is_string;
 
+/**
+ * An area to draw (a signature) on.
+ *
+ * @property array $config The config options to pass to the signature_pad.
+ * @property int $height The height of the signature pad. [default=128]
+ * @property string|array $format The data format of the content. [default="image/png"]
+ * @property ?float $quality The quality of the output image for jpeg and webp.
+ * @property ?string $id A unique identifier.
+ * @property ?string $label The label above the input.
+ * @property ?string $labelClass The class to apply to the label.
+ * @property ?string $description The description below the input.
+ * @property ?string $descriptionClass The class to apply to the description.
+ * @property ?string $containerClass The class to apply to the container.
+ * @property ?string $toolbarClass The class to apply to the toolbar.
+ * @property bool $toolbar If the toolbar should be shown. [default=false]
+ * @property bool $required If the input is required. Shows a '*' next to the label. [default=false]
+ * @property ?string $info The content to show in the info popover.
+ * @property ?string $infoIcon THe icon to use as the trigger for the info popover.
+ * @property ?string $infoTriggerClass The class to apply to the trigger icon.
+ * @property ?string $infoClass The class to apply to the info popover.
+ * @property null|string|array $validationFor The property to use for validation. [default=wire:model value]
+ * @property ?string $validationClass The class to apply to the validation.
+ * @property bool $validationDismissible If the validation messages should be dismissable.
+ * @property bool $validationOmit If the validation errors should be hidden. [default=false]
+ * @property bool $validationFirst If only the first validation should be shown. [default=false]
+ * @property bool $validationReserved .If the space for a single validation message should be reserved. [default=false]
+ */
 class SignaturePad extends Component
 {
     public function __construct(
