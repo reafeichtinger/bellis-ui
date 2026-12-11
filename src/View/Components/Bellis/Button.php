@@ -73,7 +73,7 @@ class Button extends Component
 
                     wire:key="{{ $id }}"
                     {{ $attributes->whereDoesntStartWith('class')->merge(['type' => 'button']) }}
-                    {{ $attributes->class(['btn', "!inline-flex tooltip $tooltipPosition" => $tooltip]) }}
+                    {{ $attributes->class(['btn', "!inline-flex {$componentConfig('tooltip_class', 'tooltip')} $tooltipPosition" => $tooltip]) }}
 
                     @if($link && $external)
                         target="_blank"
@@ -93,19 +93,19 @@ class Button extends Component
                     @endif
                 >
 
-                    {{-- SPINNER LEFT --}}
+                    {{-- Spinner left --}}
                     @if($spinner && !$iconRight)
-                        <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner w-5 h-5"></span>
+                        <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading {{ $componentConfig('spinner_class', 'loading-spinner') }} w-5 h-5"></span>
                     @endif
 
-                    {{-- ICON --}}
+                    {{-- Icon --}}
                     @if($icon)
                         <span class="block" @if($spinner) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
                             <c-icon :name="$icon" @class($iconClass) />
                         </span>
                     @endif
 
-                    {{-- LABEL / SLOT --}}
+                    {{-- Label / slot --}}
                     @if($label)
                         <span @class(["hidden lg:block" => $responsive ]) @if($spinner && !$icon && !$iconRight) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
                             {{ $label }}
@@ -118,16 +118,16 @@ class Button extends Component
                         <span class="badge badge-sm {{ $badgeClass }}">{{ $badge }}</span>
                     @endif
 
-                    {{-- ICON RIGHT --}}
+                    {{-- Icon right --}}
                     @if($iconRight)
                         <span class="block" @if($spinner) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>
                             <c-icon :name="$iconRight" @class($iconClass) />
                         </span>
                     @endif
 
-                    {{-- SPINNER RIGHT --}}
+                    {{-- Spinner right --}}
                     @if($spinner && $iconRight)
-                        <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner w-5 h-5"></span>
+                        <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading {{ $componentConfig('spinner_class', 'loading-spinner') }} w-5 h-5"></span>
                     @endif
 
                 @if(!$link)

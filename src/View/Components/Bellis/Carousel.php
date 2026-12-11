@@ -81,14 +81,14 @@ class Carousel extends Component
                 @if(!$withoutArrows)
                     {{-- Previous button --}}
                     <c-button
-                        icon="chevron-left"
+                        :icon="$componentConfig('prev_icon', 'chevron-left')"
                         aria-label="Previous image"
                         x-on:click="previous()"
                         class="absolute cursor-pointer left-5 top-1/2 z-10 btn-circle btn-sm"
                     />
                     {{-- Next button --}}
                     <c-button
-                        icon="chevron-right"
+                        :icon="$componentConfig('next_icon', 'chevron-right')"
                         aria-label="Next image"
                         x-on:click="next()"
                         class="absolute cursor-pointer right-5 top-1/2 z-10 btn-circle btn-sm"

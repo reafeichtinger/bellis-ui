@@ -22,13 +22,14 @@ class Breadcrumbs extends Component
     public function __construct(
         public ?string $id = null,
         public array $items = [],
-        public string $separator = 'chevron-right',
+        public ?string $separator = null,
         public ?string $separatorClass = 'h-3 w-3 mx-1 text-base-content/40',
         public ?string $linkItemClass = 'hover:underline text-sm',
         public ?string $textItemClass = 'text-sm',
         public ?string $iconClass = 'h-4 w-4',
     ) {
         $this->id ??= $this->generateUuid();
+        $this->separator ??= $this->componentConfig('separator_icon', 'chevron-right');
     }
 
     public function tooltip(array $element): ?string
