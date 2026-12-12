@@ -54,7 +54,7 @@ class SignaturePad extends Component
         public ?bool $required = false,
         // Info popover
         public ?string $info = null,
-        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoIcon = null,
         public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
         public ?string $infoClass = null,
         // Validations
@@ -66,6 +66,7 @@ class SignaturePad extends Component
         public bool $validationReserved = false,
     ) {
         $this->id ??= $this->generateUuid();
+        $this->infoIcon ??= config('bellis-ui.components.shared.info_icon', 'circle-question-mark');
 
         // Quality is only supported for jpeg and webp
         if (!is_string($format) || (!str_contains($format, 'jpeg') && !str_contains($format, 'webp'))) {

@@ -29,18 +29,28 @@ class Group extends Component
         public Collection|array $options = new Collection,
         public ?string $id = null,
         public ?string $label = null,
+        public ?string $labelClass = null,
         public ?string $description = null,
         public ?string $descriptionClass = 'fieldset-label',
         public ?string $optionValue = 'id',
         public ?string $optionLabel = 'name',
         public ?string $containerClass = null,
+        public ?bool $required = false,
+        // Info popover
+        public ?string $info = null,
+        public ?string $infoIcon = null,
+        public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
+        public ?string $infoClass = null,
         // Validations
-        public ?string $errorField = null,
-        public ?string $errorClass = 'text-error',
-        public ?bool $omitError = false,
-        public ?bool $firstErrorOnly = false,
+        public null|string|array $validationFor = null,
+        public ?string $validationClass = 'pt-1',
+        public bool $validationDismissible = false,
+        public bool $validationOmit = false,
+        public bool $validationFirst = false,
+        public bool $validationReserved = false,
     ) {
         $this->id ??= $this->generateUuid();
+        $this->infoIcon ??= config('bellis-ui.components.shared.info_icon', 'circle-question-mark');
     }
 
     public function modelName(): ?string
@@ -48,23 +58,44 @@ class Group extends Component
         return $this->attributes->whereStartsWith('wire:model')->first();
     }
 
-    public function errorFieldName(): ?string
+    public function validationFor(): null|string|array
     {
-        return $this->errorField ?? $this->modelName();
+        return $this->validationFor ?? $this->modelName();
+    }
+
+    public function isDisabled(): bool
+    {
+        return $this->attributes->has('disabled') && $this->attributes->get('disabled') == true;
     }
 
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <fieldset @class(["fieldset", $containerClass])>
+            <div @class(['w-full', $containerClass]) {{ $attributes->whereStartsWith('x-data') }}>
+                @php
+                    $id = $id . $modelName(); // Helper for wire:model to array, e. g. wire:model="emails.0"
+                @endphp
                 {{-- Label --}}
                 @if($label)
-                    <legend class="fieldset-legend mb-0.5">
-                        {{ $label }}
-                        @if($attributes->get('required'))
-                            <span class="text-error">*</span>
+                    <div @class(['w-full flex justify-start fieldset-legend text-sm mb-px'])>
+                        <label for="{{ $id }}" @class(['w-fit', 'opacity-75' => $isDisabled(), $labelClass])>
+                            {{ $label }}
+                            @if($required && !$isDisabled()) <span class="text-error">*</span> @endif
+                        </label>
+                        {{-- Info --}}
+                        @if(is_string($info))
+                            <c-popover offset="4" position="top">
+                                <x-slot name="trigger" class="{{ $infoTriggerClass }}">
+                                    <c-icon :name="$infoIcon" class="w-4 h-4" />
+                                </x-slot>
+                                <x-slot name="content" class="{{ $infoClass }}">
+                                    {{ $info }}
+                                </x-slot>
+                            </c-popover>
+                        @elseif ($info)
+                            <div {{ $info->attributes->merge() }}>{{ $info }}</div>
                         @endif
-                    </legend>
+                    </div>
                 @endif
 
                 <div class="join">
@@ -76,34 +107,18 @@ class Group extends Component
                             aria-label="{{ data_get($option, $optionLabel) }}"
                             @if(data_get($option, 'disabled')) disabled @endif
                             {{ $attributes->whereStartsWith('wire:model') }}
-                            {{
-                                $attributes->class([
-                                    "join-item btn [&:checked]:btn-neutral",
-                                    "!border-l-base-100" => data_get($option, 'disabled')
-                                ])
-                            }}
+                            {{ $attributes->class(["join-item btn [&:checked]:btn-neutral"]) }}
                         />
                     @endforeach
                 </div>
 
-                {{-- Validation errors --}}
-                @if(!$omitError && $errors->has($errorFieldName()))
-                    @foreach($errors->get($errorFieldName()) as $message)
-                        @foreach(Arr::wrap($message) as $line)
-                            <div class="{{ $errorClass }}" x-class="text-error">{{ $line }}</div>
-                            @break($firstErrorOnly)
-                        @endforeach
-                        @break($firstErrorOnly)
-                    @endforeach
-                @endif
-
-                {{-- Description --}}
-                @if($description)
-                    <div @if (is_string($description)) @class([$descriptionClass]) @else {{ $description->attributes->merge([]) }} @endif>
-                        {{ $description }}
-                    </div>
-                @endif
-            </fieldset>
+                {{-- Validation & description --}}
+                <c-validation :for="$validationFor()" 
+                    :class="$validationClass" :container-class="$validationReserved ? 'min-h-6' : null"
+                    :description="$description" :description-class="$descriptionClass" 
+                    :omit="$validationOmit" :first-only="$validationFirst"
+                    :dismissible="$validationDismissible" />
+            </div>
         BLADE;
     }
 }

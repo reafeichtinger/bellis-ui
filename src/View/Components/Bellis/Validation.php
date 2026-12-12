@@ -34,7 +34,7 @@ class Validation extends Component
                             <p {{ $attributes->merge(['id' => $id . $i . $j . $k, 'class' => 'flex items-center gap-1 text-sm text-error']) }}>
                                 {{-- Reset validation button if description is given --}}
                                 @if ($dismissible)
-                                    <c-button icon="x" icon-class="h-4 w-4" 
+                                    <c-button :icon="$componentConfig('dismiss_icon', 'x')" icon-class="h-4 w-4" 
                                         class="btn-xs btn-circle btn-ghost text-inherit" 
                                         title="Clear validation" x-on:click="$el.parentElement.classList.add('hidden'); $dispatch('validation-dismissed', { field: '{{ $field }}' } )" />
                                 @endif

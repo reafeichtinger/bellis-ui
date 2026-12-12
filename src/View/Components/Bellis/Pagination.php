@@ -30,7 +30,7 @@ class Pagination extends Component
 
     public function render(): View|Closure|string
     {
-        return <<<'HTML'
+        return <<<'BLADE'
             <div class="bellis-table-pagination">
                 <div {{ $attributes->class(["mb-4 border-t-[length:var(--border)] border-t-base-content/5"]) }}></div>
                 <div class="justify-between md:flex md:flex-row w-auto md:w-full items-center overflow-y-auto ps-2 pe-2 relative">
@@ -39,7 +39,7 @@ class Pagination extends Component
                         <select id="{{ $id }}" @if(!empty($modelName())) wire:model.live="{{ $modelName() }}" @endif
                                 class="select select-sm flex sm:text-sm sm:leading-6 w-auto md:mr-5">
                             @foreach ($perPageValues as $option)
-                            <option value="{{ $option }}" @selected($rows->perPage() === $option)>{{ $option }}</option>
+                                <option value="{{ $option }}" @selected($rows->perPage() === $option)>{{ $option }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -53,6 +53,6 @@ class Pagination extends Component
                     </div>
                 </div>
             </div>
-            HTML;
+        BLADE;
     }
 }

@@ -52,7 +52,7 @@ class Pin extends Component
         public ?string $gapClass = 'gap-3',
         // Info popover
         public ?string $info = null,
-        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoIcon = null,
         public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
         public ?string $infoClass = null,
         // Validations
@@ -62,9 +62,9 @@ class Pin extends Component
         public bool $validationOmit = false,
         public bool $validationFirst = false,
         public bool $validationReserved = false,
-
     ) {
         $this->id ??= $this->generateUuid();
+        $this->infoIcon ??= config('bellis-ui.components.shared.info_icon', 'circle-question-mark');
     }
 
     public function modelName(): ?string

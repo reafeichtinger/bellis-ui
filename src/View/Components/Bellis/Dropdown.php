@@ -25,7 +25,7 @@ class Dropdown extends Component
     public function __construct(
         public ?string $id = null,
         public ?string $label = null,
-        public ?string $icon = 'chevron-down',
+        public ?string $icon = null,
         public bool $end = false,
         public bool $top = false,
         public bool $noXAnchor = false,
@@ -35,6 +35,7 @@ class Dropdown extends Component
         public mixed $trigger = null
     ) {
         $this->id ??= $this->generateUuid();
+        $this->icon ??= $this->componentConfig('trigger_icon', 'chevron-down');
     }
 
     public function render(): View|Closure|string
@@ -54,12 +55,12 @@ class Dropdown extends Component
             >
                 {{-- Custom trigger --}}
                 @if($trigger)
-                    <summary x-ref="button" @click.prevent="open = !open" {{ $trigger->attributes->class(['list-none']) }}>
+                    <summary x-ref="button" x-on:click.prevent="open = !open" {{ $trigger->attributes->class(['list-none']) }}>
                         {{ $trigger }}
                     </summary>
                 @else
                     {{-- Default trigger --}}
-                    <summary x-ref="button" @click.prevent="open = !open" {{ $attributes->class(["btn"]) }}>
+                    <summary x-ref="button" x-on:click.prevent="open = !open" {{ $attributes->class(["btn"]) }}>
                         {{ $label }}
                         <c-icon :name="$icon" />
                     </summary>

@@ -49,7 +49,7 @@ class Range extends Component
         public bool $required = false,
         // Info popover
         public ?string $info = null,
-        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoIcon = null,
         public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
         public ?string $infoClass = null,
         // Validations
@@ -63,6 +63,7 @@ class Range extends Component
         public mixed $indicator = null,
     ) {
         $this->id ??= $this->generateUuid();
+        $this->infoIcon ??= config('bellis-ui.components.shared.info_icon', 'circle-question-mark');
     }
 
     public function modelName(): ?string

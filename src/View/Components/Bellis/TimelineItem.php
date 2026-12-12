@@ -47,11 +47,11 @@ class TimelineItem extends Component
     {
         return <<<'BLADE'
                 <div>
-                    {{-- Last Item `Border Cut` --}}
+                    {{-- Last item `border cut` --}}
                     <div @class(["border-s-2 $borderClass h-5 -mb-5" => $last, $borderDoneClass => $done])>
                     </div>
 
-                    {{-- Wrapper That Also Acts A Line Border --}}
+                    {{-- Wrappe rthat also acts a line border --}}
                     <div @class([
                             "border-s-2 $borderClass ps-8 py-3",
                             $borderDoneClass => $done,

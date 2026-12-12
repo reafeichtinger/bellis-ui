@@ -56,7 +56,7 @@ class Input extends Component
         public ?bool $clearable = false,
         // Info popover
         public ?string $info = null,
-        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoIcon = null,
         public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
         public ?string $infoClass = null,
         // Validations
@@ -71,6 +71,7 @@ class Input extends Component
         public mixed $end = null,
     ) {
         $this->id ??= $this->generateUuid();
+        $this->infoIcon ??= config('bellis-ui.components.shared.info_icon', 'circle-question-mark');
     }
 
     public function modelName(): ?string

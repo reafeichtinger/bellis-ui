@@ -106,7 +106,7 @@ class MenuItem extends Component
                 <a {{ $attributes->class([
                             "py-1.5 px-3 hover:text-inherit whitespace-nowrap",
                             "bellis-active-menu $activeClass" => ($active || ($activeByRoute && $routeMatches($exact))),
-                            "tooltip" => $tooltip,
+                            $componentConfig('tooltip_class', 'tooltip') => $tooltip,
                             "tooltip-right rtl:tooltip-left" => $tooltip && !$horizontal,
                             "tooltip-bottom" => $tooltip && $horizontal,
                     ]) }}
@@ -119,7 +119,7 @@ class MenuItem extends Component
                     @if($spinner) wire:target="{{ $spinnerTarget() }}" wire:loading.attr="disabled" @endif
                 >
                     @if($spinner)
-                        <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner loading-xs w-5 h-5 @if($icon) my-1 @endif"></span>
+                        <span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading {{ $componentConfig('spinner_class', 'loading-spinner') }} loading-xs w-5 h-5 @if($icon) my-1 @endif"></span>
                     @endif
                     @if(($active || ($activeByRoute && $routeMatches($exact))) && $activeIcon)
                         <c-icon :name="$activeIcon" @class(["my-px -mx-0.5", $activeIconClass]) wire:loading.class="{{ $spinner ? 'hidden' : '' }}" wire:target="{{ $spinnerTarget() }}" />

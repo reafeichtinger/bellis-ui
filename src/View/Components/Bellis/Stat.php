@@ -65,7 +65,7 @@ class Stat extends Component
                     <div
                 @endif
 
-                    {{ $attributes->class(["bg-base-100 rounded-lg px-5 py-4  w-full", "tooltip $tooltipPosition" => $tooltip]) }}
+                    {{ $attributes->class(["bg-base-100 rounded-lg px-5 py-4  w-full", "{$componentConfig('tooltip_class', 'tooltip')} $tooltipPosition" => $tooltip]) }}
 
                     @if($tooltip)
                         data-tip="{{ $tooltip }}"

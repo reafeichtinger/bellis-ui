@@ -58,7 +58,7 @@ class InputColor extends Component
         public bool $flip = false,
         // Info popover
         public ?string $info = null,
-        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoIcon = null,
         public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
         public ?string $infoClass = null,
         // Validations

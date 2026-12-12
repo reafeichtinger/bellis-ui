@@ -49,14 +49,14 @@ class FabItem extends Component
         return <<<'BLADE'
             @if ($tooltip || $tooltipLeft)
                 <c-button :label="$label" :icon="$icon" :tooltip="$tooltip" :tooltip-left="$tooltipLeft" :spinner="$spinner"
-                    {{ $attributes->class(['btn-lg tooltip', 'btn-circle' => !$noCircle]) }} />
+                    {{ $attributes->class(['btn-lg', $componentConfig('tooltip_class', 'tooltip'), 'btn-circle' => !$noCircle]) }} />
             @else
                 @if($label || $close || $main)<div @class(['fab-close' => $close, 'fab-main-action' => $main])>{{ $label ?? '' }} @endif
                     @if ($close) <span @else <button @endif
                         @if($spinner) wire:target="{{ $spinnerTarget() }}" wire:loading.attr="disabled" @endif
                         {{ $attributes->class(['btn btn-lg', 'btn-circle' => !$noCircle]) }}
                     >
-                        @if($spinner)<span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner w-5 h-5"></span>@endif
+                        @if($spinner)<span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading {{ $componentConfig('spinner_class', 'loading-spinner') }} w-5 h-5"></span>@endif
                         @if ($icon && $spinner) <c-icon :name="$icon" wire:loading.class="hidden!" wire:target="{{ $spinnerTarget() }}" />
                         @elseif ($icon) <c-icon :name="$icon" /> @else <span @if($spinner) wire:loading.class="hidden!" wire:target="{{ $spinnerTarget() }}" @endif> {{ $slot }} </span> @endif
                     @if ($close) </span> @else </button> @endif

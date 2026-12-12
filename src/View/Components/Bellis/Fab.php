@@ -57,7 +57,7 @@ class Fab extends Component
                         @if ($icon && $spinner) <c-icon :name="$icon" @class([$iconClass]) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" />
                         @elseif ($icon) <c-icon :name="$icon" @class([$iconClass]) /> @endif
                         @if($label)<span @if($spinner) wire:loading.class="hidden" wire:target="{{ $spinnerTarget() }}" @endif>{{ $label ?? '' }}</span>@endif
-                        @if($spinner)<span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading loading-spinner w-5 h-5"></span>@endif
+                        @if($spinner)<span wire:loading wire:target="{{ $spinnerTarget() }}" class="loading {{ $componentConfig('spinner_class', 'loading-spinner') }} w-5 h-5"></span>@endif
                     </div>
                     {{-- Buttons that show up when FAB is open  --}}
                     {{ $slot }}

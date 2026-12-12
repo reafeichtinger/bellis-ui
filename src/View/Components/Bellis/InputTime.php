@@ -47,7 +47,7 @@ class InputTime extends Component
         public ?string $iconEnd = null,
         public ?string $placeholder = null,
         public ?string $description = null,
-        public ?string $descriptionClass = 'fieldset-label',
+        public ?string $descriptionClass = null,
         public ?string $prefix = null,
         public ?string $suffix = null,
         public ?string $containerClass = null,

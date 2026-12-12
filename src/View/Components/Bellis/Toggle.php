@@ -41,7 +41,7 @@ class Toggle extends Component
         public bool $vertical = false,
         // Info popover
         public ?string $info = null,
-        public ?string $infoIcon = 'circle-question-mark',
+        public ?string $infoIcon = null,
         public ?string $infoTriggerClass = 'text-base-content/50 hover:text-base-content',
         public ?string $infoClass = null,
         // Validations
@@ -53,6 +53,7 @@ class Toggle extends Component
         public bool $validationReserved = false,
     ) {
         $this->id ??= $this->generateUuid();
+        $this->infoIcon ??= config('bellis-ui.components.shared.info_icon', 'circle-question-mark');
     }
 
     public function modelName(): ?string

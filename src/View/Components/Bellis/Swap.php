@@ -25,11 +25,13 @@ class Swap extends Component
         public ?string $id = null,
         public ?string $true = null,
         public ?string $false = null,
-        public ?string $trueIcon = 'sun',
-        public ?string $falseIcon = 'moon',
+        public ?string $trueIcon = null,
+        public ?string $falseIcon = null,
         public ?string $iconClass = 'h-5 w-5',
     ) {
         $this->id ??= $this->generateUuid();
+        $this->trueIcon ??= $this->componentConfig('true_icon', 'sun');
+        $this->falseIcon ??= $this->componentConfig('false_icon', 'moon');
     }
 
     public function render(): View|Closure|string

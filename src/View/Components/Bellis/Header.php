@@ -46,16 +46,16 @@ class Header extends Component
         // Slots
         public mixed $end = null,
     ) {
-        $this->titleClass = $titleClass ?? 'text-base sm:text-lg font-medium';
+        $this->titleClass ??= 'text-base sm:text-lg font-medium';
         $this->subtitle = $subtitle;
-        $this->subtitleClass = $subtitleClass ?? 'text-sm text-base-content/65 mt-1';
+        $this->subtitleClass ??= 'text-sm text-base-content/65 mt-1';
         $this->containerClass = $containerClass;
         $this->anchor = $anchor;
-        $this->level = $level ?? 'div';
+        $this->level ??= 'div';
         $this->divider = $divider;
         $this->dividerClass = $dividerClass;
         $this->progress = $progress;
-        $this->progressClass = $progressClass ?? 'progress-primary';
+        $this->progressClass ??= 'progress-primary';
         // Icon
         $this->icon = $icon;
         $this->iconClass = $iconClass;

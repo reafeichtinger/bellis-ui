@@ -60,8 +60,8 @@ class ThemeToggle extends Component
                 {{ $attributes->class("swap swap-rotate") }}
             >
                 <input id="{{ $id }}" type="checkbox" class="theme-controller opacity-0" x-on:click="toggle()" :value="theme" />
-                <c-icon x-ref="sun" name="sun" class="swap-on" />
-                <c-icon x-ref="moon" name="moon" class="swap-off"  />
+                <c-icon x-ref="sun" :name="$componentConfig('light_icon', 'sun')" class="swap-on" />
+                <c-icon x-ref="moon" :name="$componentConfig('dark_icon', 'moon')" class="swap-off"  />
             </label>
             @pushonce('bellis')
                 <script>
